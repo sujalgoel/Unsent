@@ -1,5 +1,7 @@
 # gmail-cli
 
+[![check](https://github.com/sujalgoel/gmail-cli/actions/workflows/check.yml/badge.svg)](https://github.com/sujalgoel/gmail-cli/actions/workflows/check.yml)
+
 Read and draft email across **all your Gmail accounts** from one command, through the official Gmail API.
 
 ```sh
