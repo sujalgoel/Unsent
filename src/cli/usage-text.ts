@@ -1,6 +1,6 @@
 // The help text shown by `gmail` with no command.
 export const usageText = `gmail: read and draft email in all your Gmail accounts.
-It makes drafts only. It cannot send email.
+It makes drafts only. It has no send command: you send drafts in Gmail.
 
   gmail accounts
   gmail search "<gmail query>" [--account work] [--max 15]

@@ -11,7 +11,9 @@ gmail thread work 19f1f193de0b7594 --text         # a whole conversation, readab
 gmail draft work --reply 19f1f193de0b7594 --body-file reply.txt   # reply, filed inside that thread
 ```
 
-It can read, search, download attachments and write drafts. **It cannot send.** There is no send command, the code refuses any send request before it reaches Google, and the permission it asks for (`gmail.modify`) doesn't include sending. You review each draft in Gmail and press Send yourself, which makes it safe to wire into scripts and automation.
+It can read, search, download attachments and write drafts. **The tool cannot send.** It has no send command, and its request layer refuses any send call before it reaches Google. You review each draft in Gmail and press Send yourself.
+
+**Know this about the permission:** Google has no permission that allows drafts without also allowing sending. The `gmail.modify` scope this tool asks for is described by Google as "Read, compose, and send emails", and the other scopes that can write drafts (`gmail.compose`, full access) can send too. So the no-send promise comes from this tool's code, not from Google. Treat the saved logins in `~/.config/gmail` like passwords: any program that reads them could send mail as you.
 
 ## Why
 
@@ -38,14 +40,14 @@ npm link
 ### One-time Google setup (about 5 minutes)
 
 1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and **enable the Gmail API**.
-2. Under **APIs & Services → OAuth consent screen**, choose _External_, then **Publish app** (status _In production_). You'll see an "unverified app" warning when signing in, which is fine for personal use. Leave it in _Testing_ and Google expires every login after 7 days.
+2. Under **APIs & Services → OAuth consent screen**, choose _External_, then **Publish app** (status _In production_). Without Google's verification you'll see an "unverified app" warning when signing in, and the app is capped at 100 users, which is fine for your own accounts. Leave it in _Testing_ instead and Google expires every login after 7 days.
 3. Under **Credentials → Create credentials → OAuth client ID**, choose **Desktop app** and download the JSON.
 4. Save it as `~/.config/gmail/client.json`.
 
 ### Link your accounts
 
 ```sh
-gmail link                 # opens a Google sign-in link; pick an account, press Allow
+gmail link                 # prints a Google sign-in link (copied to the clipboard on macOS)
 gmail link me@work.com     # pre-selects that account
 gmail accounts             # what's linked
 ```

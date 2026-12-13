@@ -1,5 +1,6 @@
 import { readClient } from '../config/index.ts';
 import type { Account } from '../types/index.ts';
+import { requestTimeoutMs } from './request-timeout.ts';
 
 interface TokenResponse {
 	access_token?: string;
@@ -23,6 +24,7 @@ export async function accessToken(account: Account): Promise<string> {
 			refresh_token: account.refresh_token,
 			grant_type: 'refresh_token',
 		}),
+		signal: AbortSignal.timeout(requestTimeoutMs),
 	});
 	const json = (await res.json().catch(() => ({}))) as TokenResponse;
 	if (!json.access_token)

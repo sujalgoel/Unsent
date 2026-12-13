@@ -1,3 +1,5 @@
+import { requestTimeoutMs } from '../api/index.ts';
+
 interface Tokens {
 	access_token: string;
 	refresh_token: string;
@@ -20,6 +22,7 @@ export async function exchangeCode(
 			redirect_uri: redirectUri,
 			grant_type: 'authorization_code',
 		}),
+		signal: AbortSignal.timeout(requestTimeoutMs),
 	});
 	const tokens = (await res.json().catch(() => ({}))) as Partial<Tokens>;
 	if (!tokens.refresh_token || !tokens.access_token)

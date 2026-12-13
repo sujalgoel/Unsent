@@ -1,5 +1,6 @@
 import type { Account } from '../types/index.ts';
 import { accessToken } from './access-token.ts';
+import { requestTimeoutMs } from './request-timeout.ts';
 
 const API = 'https://gmail.googleapis.com/gmail/v1/users/me';
 
@@ -28,6 +29,7 @@ export async function gmailRequest<T = unknown>(
 		method,
 		headers,
 		...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+		signal: AbortSignal.timeout(requestTimeoutMs),
 	});
 	if (!res.ok) {
 		const text = (await res.text()).slice(0, 300);
