@@ -1,0 +1,9 @@
+# logins and OAuth client live in ~/.config/gmail, never here; these are belt-and-braces
+client.json
+credentials.json
+token*.json
+accounts/
+*.log
+node_modules/
+.DS_Store
+*.nosync/

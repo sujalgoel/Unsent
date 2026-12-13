@@ -1,0 +1,34 @@
+{
+	"name": "gmail-cli",
+	"version": "1.0.0",
+	"description": "Read and draft email across all your Gmail accounts from one command. Read + draft only: it cannot send.",
+	"type": "module",
+	"bin": {
+		"gmail": "gmail.mjs"
+	},
+	"files": [
+		"gmail.mjs",
+		"lib.mjs",
+		"auth.mjs"
+	],
+	"scripts": {
+		"test": "node test.mjs"
+	},
+	"engines": {
+		"node": ">=18"
+	},
+	"keywords": [
+		"gmail",
+		"email",
+		"cli",
+		"gmail-api",
+		"drafts",
+		"multi-account"
+	],
+	"author": "Sujal Goel",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/sujalgoel/gmail-cli.git"
+	}
+}

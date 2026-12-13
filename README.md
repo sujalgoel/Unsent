@@ -1,0 +1,72 @@
+# gmail-cli
+
+Read and draft email across **all your Gmail accounts** from one command, through the official Gmail API.
+
+```sh
+gmail search "from:stripe newer_than:7d"          # every linked account at once
+gmail thread work 19f1f193de0b7594 --text         # a whole conversation, readable
+gmail draft work --reply 19f1f193de0b7594 --body-file reply.txt   # reply, filed inside that thread
+```
+
+It can read, search, download attachments and write drafts. **It cannot send.** There is no send command, the code refuses any send request before it reaches Google, and the permission it asks for (`gmail.modify`) doesn't include sending. You review each draft in Gmail and press Send yourself, which makes it safe to wire into scripts and automation.
+
+## Why
+
+- **Several inboxes, one search.** Personal, work and side-project accounts answer the same query together, newest first.
+- **Replies land in the right thread.** Drafts carry the `In-Reply-To` and `References` headers and the thread id, so Gmail files them under the message you're answering.
+- **No dependencies.** Plain Node 18+ and HTTPS calls to the Gmail REST API. No Google SDK, nothing to `npm install`.
+- **Sign in once.** It uses OAuth refresh tokens from your own Google Cloud app (published, see setup), so there are no app passwords and no re-login every week.
+
+## Install
+
+```sh
+git clone https://github.com/sujalgoel/gmail-cli.git
+cd gmail-cli
+npm link            # puts `gmail` on your PATH
+```
+
+### One-time Google setup (about 5 minutes)
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and **enable the Gmail API**.
+2. Under **APIs & Services → OAuth consent screen**, choose *External*, then **Publish app** (status *In production*). You'll see an "unverified app" warning when signing in, which is fine for personal use. Leave it in *Testing* and Google expires every login after 7 days.
+3. Under **Credentials → Create credentials → OAuth client ID**, choose **Desktop app** and download the JSON.
+4. Save it as `~/.config/gmail/client.json`.
+
+### Link your accounts
+
+```sh
+gmail link                 # opens a Google sign-in link; pick an account, press Allow
+gmail link me@work.com     # pre-selects that account
+gmail accounts             # what's linked
+```
+
+Repeat `gmail link` for each account. Logins are stored in `~/.config/gmail/accounts/` (mode 600), never in the repo.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `gmail accounts` | List linked accounts |
+| `gmail search "<query>" [--account a] [--max 15]` | Gmail search syntax (`from:`, `subject:`, `has:attachment`, `newer_than:7d`, …). No `--account` searches all of them. |
+| `gmail thread <account> <threadId>` | Full conversation with plain-text bodies and attachment list |
+| `gmail message <account> <messageId>` | One message in full |
+| `gmail attachment <account> <messageId> <attachmentId> <filename> <dir>` | Save an attachment |
+| `gmail draft <account> --to a@b.com --subject "…" --body-file f.txt` | New draft (`--cc`, `--bcc`, `--body "…"` also work) |
+| `gmail draft <account> --reply <messageId> --body-file f.txt` | Reply draft inside that thread; recipient and subject are filled in |
+| `gmail update-draft <account> <draftId> [same flags]` | Replace a draft's content |
+| `gmail drafts <account>` | List drafts |
+| `gmail link [email]` | Link another account |
+
+`<account>` can be the full address or any unique part of it (`work`, `personal`). Output is JSON; add `--text` for a readable view. Every draft created or updated is logged to `~/.config/gmail/activity.log`.
+
+## Test
+
+```sh
+node test.mjs [account]
+```
+
+Runs every command against a real account. It creates one reply draft addressed only to that account, checks it joined the right thread with the right headers, updates it, deletes it, and confirms a send request is refused.
+
+## License
+
+MIT
