@@ -4,20 +4,23 @@
 	"description": "Read and draft email across all your Gmail accounts from one command. Read + draft only: it cannot send.",
 	"type": "module",
 	"bin": {
-		"gmail": "gmail.mjs"
+		"gmail": "bin/gmail.mjs"
 	},
 	"files": [
-		"gmail.mjs",
-		"lib.mjs",
-		"auth.mjs"
+		"bin",
+		"src"
 	],
 	"scripts": {
-		"test": "node test.mjs",
+		"test": "node --test test/unit.mjs",
+		"test:live": "node test/end-to-end.mjs",
+		"lint": "eslint .",
+		"typecheck": "tsc -p jsconfig.json",
 		"format": "prettier --write .",
-		"format:check": "prettier --check ."
+		"format:check": "prettier --check .",
+		"check": "npm run format:check && npm run lint && npm run typecheck && npm test"
 	},
 	"engines": {
-		"node": ">=18"
+		"node": ">=20"
 	},
 	"keywords": [
 		"gmail",
@@ -34,6 +37,11 @@
 		"url": "https://github.com/sujalgoel/gmail-cli.git"
 	},
 	"devDependencies": {
-		"prettier": "^3.10.2"
+		"@eslint/js": "^10.0.1",
+		"@types/node": "^26.6.12",
+		"eslint": "^10.17.0",
+		"globals": "^17.15.0",
+		"prettier": "^3.10.2",
+		"typescript": "^7.0.2"
 	}
 }

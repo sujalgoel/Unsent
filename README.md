@@ -14,7 +14,7 @@ It can read, search, download attachments and write drafts. **It cannot send.** 
 
 - **Several inboxes, one search.** Personal, work and side-project accounts answer the same query together, newest first.
 - **Replies land in the right thread.** Drafts carry the `In-Reply-To` and `References` headers and the thread id, so Gmail files them under the message you're answering.
-- **No dependencies.** Plain Node 18+ and HTTPS calls to the Gmail REST API. No Google SDK, nothing to `npm install`.
+- **No runtime dependencies.** Plain Node 20+ and HTTPS calls to the Gmail REST API. No Google SDK.
 - **Sign in once.** It uses OAuth refresh tokens from your own Google Cloud app (published, see setup), so there are no app passwords and no re-login every week.
 
 ## Install
@@ -62,10 +62,31 @@ Repeat `gmail link` for each account. Logins are stored in `~/.config/gmail/acco
 ## Test
 
 ```sh
-node test.mjs [account]
+npm test                          # offline unit tests, no account needed
+npm run test:live -- [account]    # every command against a real account
 ```
 
-Runs every command against a real account. It creates one reply draft addressed only to that account, checks it joined the right thread with the right headers, updates it, deletes it, and confirms a send request is refused.
+The live test creates one reply draft addressed only to that account, checks it joined the right thread with the right headers, updates it, then deletes it, even when a check fails. It also checks that a send request is refused.
+
+## Development
+
+```sh
+npm install        # dev tools only: Prettier, ESLint, TypeScript
+npm run check      # format, lint, type check and unit tests, in that order
+```
+
+```
+bin/gmail.mjs        entry point
+src/cli/             argument parsing, output, help text
+src/commands/        one file per command
+src/drafts/          building raw messages and reply headers
+src/mail/            reading messages: headers, bodies, attachments
+src/api/             Gmail API calls and access tokens
+src/auth/            the one-time Google sign-in
+src/config/          accounts and settings in ~/.config/gmail
+```
+
+Each file exports one thing and is named after it, and each folder has an `index.mjs` that re-exports the folder. ESLint keeps every function to 30 lines and rejects a `catch` that does nothing. Every loop and wait has a fixed limit.
 
 ## License
 
