@@ -12,7 +12,9 @@
 		"auth.mjs"
 	],
 	"scripts": {
-		"test": "node test.mjs"
+		"test": "node test.mjs",
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
 	},
 	"engines": {
 		"node": ">=18"
@@ -30,5 +32,8 @@
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/sujalgoel/gmail-cli.git"
+	},
+	"devDependencies": {
+		"prettier": "^3.10.2"
 	}
 }

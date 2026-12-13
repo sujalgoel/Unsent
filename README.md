@@ -28,7 +28,7 @@ npm link            # puts `gmail` on your PATH
 ### One-time Google setup (about 5 minutes)
 
 1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and **enable the Gmail API**.
-2. Under **APIs & Services → OAuth consent screen**, choose *External*, then **Publish app** (status *In production*). You'll see an "unverified app" warning when signing in, which is fine for personal use. Leave it in *Testing* and Google expires every login after 7 days.
+2. Under **APIs & Services → OAuth consent screen**, choose _External_, then **Publish app** (status _In production_). You'll see an "unverified app" warning when signing in, which is fine for personal use. Leave it in _Testing_ and Google expires every login after 7 days.
 3. Under **Credentials → Create credentials → OAuth client ID**, choose **Desktop app** and download the JSON.
 4. Save it as `~/.config/gmail/client.json`.
 
@@ -44,18 +44,18 @@ Repeat `gmail link` for each account. Logins are stored in `~/.config/gmail/acco
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `gmail accounts` | List linked accounts |
-| `gmail search "<query>" [--account a] [--max 15]` | Gmail search syntax (`from:`, `subject:`, `has:attachment`, `newer_than:7d`, …). No `--account` searches all of them. |
-| `gmail thread <account> <threadId>` | Full conversation with plain-text bodies and attachment list |
-| `gmail message <account> <messageId>` | One message in full |
-| `gmail attachment <account> <messageId> <attachmentId> <filename> <dir>` | Save an attachment |
-| `gmail draft <account> --to a@b.com --subject "…" --body-file f.txt` | New draft (`--cc`, `--bcc`, `--body "…"` also work) |
-| `gmail draft <account> --reply <messageId> --body-file f.txt` | Reply draft inside that thread; recipient and subject are filled in |
-| `gmail update-draft <account> <draftId> [same flags]` | Replace a draft's content |
-| `gmail drafts <account>` | List drafts |
-| `gmail link [email]` | Link another account |
+| Command                                                                  | What it does                                                                                                          |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `gmail accounts`                                                         | List linked accounts                                                                                                  |
+| `gmail search "<query>" [--account a] [--max 15]`                        | Gmail search syntax (`from:`, `subject:`, `has:attachment`, `newer_than:7d`, …). No `--account` searches all of them. |
+| `gmail thread <account> <threadId>`                                      | Full conversation with plain-text bodies and attachment list                                                          |
+| `gmail message <account> <messageId>`                                    | One message in full                                                                                                   |
+| `gmail attachment <account> <messageId> <attachmentId> <filename> <dir>` | Save an attachment                                                                                                    |
+| `gmail draft <account> --to a@b.com --subject "…" --body-file f.txt`     | New draft (`--cc`, `--bcc`, `--body "…"` also work)                                                                   |
+| `gmail draft <account> --reply <messageId> --body-file f.txt`            | Reply draft inside that thread; recipient and subject are filled in                                                   |
+| `gmail update-draft <account> <draftId> [same flags]`                    | Replace a draft's content                                                                                             |
+| `gmail drafts <account>`                                                 | List drafts                                                                                                           |
+| `gmail link [email]`                                                     | Link another account                                                                                                  |
 
 `<account>` can be the full address or any unique part of it (`work`, `personal`). Output is JSON; add `--text` for a readable view. Every draft created or updated is logged to `~/.config/gmail/activity.log`.
 
