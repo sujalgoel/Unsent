@@ -1,31 +1,45 @@
 import js from '@eslint/js';
+import tseslint from 'typescript-eslint';
 import globals from 'globals';
 
-export default [
+export default tseslint.config(
+	{ ignores: ['node_modules/', 'dist/'] },
 	js.configs.recommended,
+	...tseslint.configs.strictTypeChecked,
 	{
-		files: ['**/*.mjs'],
+		files: ['**/*.ts'],
 		languageOptions: {
-			ecmaVersion: 2024,
-			sourceType: 'module',
 			globals: globals.node,
+			parserOptions: {
+				projectService: true,
+				tsconfigRootDir: import.meta.dirname,
+			},
 		},
 		rules: {
-			// A function fits on one screen.
+			// 1. Check every return value: no promise left floating or misused.
+			'@typescript-eslint/no-floating-promises': 'error',
+			'@typescript-eslint/no-misused-promises': 'error',
+			'@typescript-eslint/require-await': 'error',
+			'@typescript-eslint/return-await': ['error', 'in-try-catch'],
+			'no-void': 'error',
+			// A catch that does nothing hides a failure.
+			'no-empty': ['error', { allowEmptyCatch: false }],
+			// 2. A function fits on one screen.
 			'max-lines-per-function': [
 				'error',
 				{ max: 30, skipBlankLines: true, skipComments: true },
 			],
-			// A catch that does nothing hides a failure.
-			'no-empty': ['error', { allowEmptyCatch: false }],
-			'no-unused-vars': ['error', { caughtErrors: 'all' }],
-			'no-constant-condition': 'error',
-			'require-await': 'error',
-			eqeqeq: ['error', 'always'],
-			'prefer-const': 'error',
 			complexity: ['error', 12],
 			'max-depth': ['error', 3],
+			eqeqeq: ['error', 'always'],
+			'@typescript-eslint/restrict-template-expressions': [
+				'error',
+				{ allowNumber: true },
+			],
 		},
 	},
-	{ ignores: ['node_modules/'] },
-];
+	{
+		files: ['eslint.config.mjs'],
+		...tseslint.configs.disableTypeChecked,
+	},
+);

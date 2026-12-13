@@ -4,17 +4,19 @@
 	"description": "Read and draft email across all your Gmail accounts from one command. Read + draft only: it cannot send.",
 	"type": "module",
 	"bin": {
-		"gmail": "bin/gmail.mjs"
+		"gmail": "dist/bin/gmail.js"
 	},
 	"files": [
-		"bin",
-		"src"
+		"dist/bin",
+		"dist/src"
 	],
 	"scripts": {
-		"test": "node --test test/unit.mjs",
-		"test:live": "node test/end-to-end.mjs",
+		"build": "rm -rf dist && tsc -p tsconfig.json",
+		"prepare": "npm run build",
+		"test": "npm run build && node --test dist/test/unit.js",
+		"test:live": "npm run build && node dist/test/end-to-end.js",
 		"lint": "eslint .",
-		"typecheck": "tsc -p jsconfig.json",
+		"typecheck": "tsc -p tsconfig.json --noEmit",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
 		"check": "npm run format:check && npm run lint && npm run typecheck && npm test"
@@ -42,6 +44,7 @@
 		"eslint": "^10.17.0",
 		"globals": "^17.15.0",
 		"prettier": "^3.10.2",
-		"typescript": "^7.0.2"
+		"typescript": "^5.9.3",
+		"typescript-eslint": "^8.75.0"
 	}
 }

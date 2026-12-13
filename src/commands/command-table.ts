@@ -1,0 +1,23 @@
+import type { CommandHandler } from '../types/index.ts';
+import { accountsCommand } from './accounts-command.ts';
+import { searchCommand } from './search-command.ts';
+import { threadCommand } from './thread-command.ts';
+import { messageCommand } from './message-command.ts';
+import { attachmentCommand } from './attachment-command.ts';
+import { draftCommand } from './draft-command.ts';
+import { updateDraftCommand } from './update-draft-command.ts';
+import { draftsCommand } from './drafts-command.ts';
+import { linkCommand } from './link-command.ts';
+
+// Command name -> handler(positionalArgs, flags). There is no send command.
+export const commandTable: Readonly<Record<string, CommandHandler>> = {
+	accounts: accountsCommand,
+	search: searchCommand,
+	thread: threadCommand,
+	message: messageCommand,
+	attachment: attachmentCommand,
+	draft: draftCommand,
+	'update-draft': updateDraftCommand,
+	drafts: draftsCommand,
+	link: linkCommand,
+};

@@ -16,7 +16,7 @@ It can read, search, download attachments and write drafts. **It cannot send.** 
 
 - **Several inboxes, one search.** Personal, work and side-project accounts answer the same query together, newest first.
 - **Replies land in the right thread.** Drafts carry the `In-Reply-To` and `References` headers and the thread id, so Gmail files them under the message you're answering.
-- **No runtime dependencies.** Plain Node 20+ and HTTPS calls to the Gmail REST API. No Google SDK.
+- **No runtime dependencies.** Strict TypeScript compiled for Node 20+, making plain HTTPS calls to the Gmail REST API. No Google SDK.
 - **Sign in once.** It uses OAuth refresh tokens from your own Google Cloud app (published, see setup), so there are no app passwords and no re-login every week.
 
 ## Install
@@ -24,6 +24,7 @@ It can read, search, download attachments and write drafts. **It cannot send.** 
 ```sh
 git clone https://github.com/sujalgoel/gmail-cli.git
 cd gmail-cli
+npm install         # also builds it
 npm link            # puts `gmail` on your PATH
 ```
 
@@ -73,12 +74,14 @@ The live test creates one reply draft addressed only to that account, checks it 
 ## Development
 
 ```sh
-npm install        # dev tools only: Prettier, ESLint, TypeScript
+npm install        # dev tools only: TypeScript, ESLint, Prettier
 npm run check      # format, lint, type check and unit tests, in that order
+npm run build      # compile src to dist/
+node bin/gmail.ts  # on Node 22.18+, run the source directly with no build
 ```
 
 ```
-bin/gmail.mjs        entry point
+bin/gmail.ts         entry point
 src/cli/             argument parsing, output, help text
 src/commands/        one file per command
 src/drafts/          building raw messages and reply headers
@@ -86,9 +89,10 @@ src/mail/            reading messages: headers, bodies, attachments
 src/api/             Gmail API calls and access tokens
 src/auth/            the one-time Google sign-in
 src/config/          accounts and settings in ~/.config/gmail
+src/types/           shared types, one per file
 ```
 
-Each file exports one thing and is named after it, and each folder has an `index.mjs` that re-exports the folder. ESLint keeps every function to 30 lines and rejects a `catch` that does nothing. Every loop and wait has a fixed limit.
+Each file exports one thing and is named after it, and each folder has an `index.ts` that re-exports the folder. TypeScript runs in strict mode. ESLint uses type information to reject any promise that is not awaited, keeps every function to 30 lines and rejects a `catch` that does nothing. Every loop and wait has a fixed limit.
 
 ## License
 

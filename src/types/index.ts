@@ -1,0 +1,12 @@
+export type { Account } from './account.ts';
+export type { GmailPart } from './gmail-part.ts';
+export type { GmailMessage } from './gmail-message.ts';
+export type { AttachmentInfo } from './attachment-info.ts';
+export type { MessageSummary } from './message-summary.ts';
+export type { FullMessage } from './full-message.ts';
+export type { DraftInput } from './draft-input.ts';
+export type { Flags } from './flags.ts';
+export type { CommandHandler } from './command-handler.ts';
+export type { RawMessageFields } from './raw-message-fields.ts';
+export type { ReplyInfo } from './reply-info.ts';
+export type { ComposedDraft } from './composed-draft.ts';
