@@ -1,6 +1,7 @@
 # gmail-cli
 
 [![check](https://github.com/sujalgoel/gmail-cli/actions/workflows/check.yml/badge.svg)](https://github.com/sujalgoel/gmail-cli/actions/workflows/check.yml)
+[![npm](https://img.shields.io/npm/v/@sujalgoel/gmail-cli)](https://www.npmjs.com/package/@sujalgoel/gmail-cli)
 
 Read and draft email across **all your Gmail accounts** from one command, through the official Gmail API.
 
@@ -22,10 +23,16 @@ It can read, search, download attachments and write drafts. **It cannot send.** 
 ## Install
 
 ```sh
+npm install -g @sujalgoel/gmail-cli    # puts `gmail` on your PATH (Node 20+)
+```
+
+Or from source:
+
+```sh
 git clone https://github.com/sujalgoel/gmail-cli.git
 cd gmail-cli
 npm install         # also builds it
-npm link            # puts `gmail` on your PATH
+npm link
 ```
 
 ### One-time Google setup (about 5 minutes)

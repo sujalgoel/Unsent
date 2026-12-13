@@ -1,5 +1,5 @@
 {
-	"name": "gmail-cli",
+	"name": "@sujalgoel/gmail-cli",
 	"version": "1.0.0",
 	"description": "Read and draft email across all your Gmail accounts from one command. Read + draft only: it cannot send.",
 	"type": "module",
@@ -24,6 +24,12 @@
 	"engines": {
 		"node": ">=20"
 	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": false
+	},
+	"homepage": "https://github.com/sujalgoel/gmail-cli#readme",
+	"bugs": "https://github.com/sujalgoel/gmail-cli/issues",
 	"keywords": [
 		"gmail",
 		"email",
