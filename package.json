@@ -42,7 +42,7 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/sujalgoel/gmail-cli.git"
+		"url": "git+https://github.com/sujalgoel/gmail-cli.git"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
