@@ -96,6 +96,11 @@ try {
 		extractContent(saved.payload).body.includes('"quotes" and\nnew lines'),
 		'body kept quotes and new lines',
 	);
+	check(
+		saved.payload?.mimeType === 'multipart/alternative' &&
+			(saved.payload.parts ?? []).some((p) => p.mimeType === 'text/html'),
+		'draft has an HTML version, so Gmail does not hard-wrap it on send',
+	);
 	const updated = run(
 		'update-draft',
 		email,

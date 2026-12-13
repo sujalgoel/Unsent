@@ -1,11 +1,14 @@
+import { randomBytes } from 'node:crypto';
 import type { RawMessageFields } from '../types/index.ts';
+import { base64Part } from './base64-part.ts';
 import { encodeHeader } from './encode-header.ts';
+import { textToHtml } from './text-to-html.ts';
 
-// A plain-text email in the base64url form the Gmail API expects for drafts.
+// An email with a plain-text and an HTML version, in the base64url form the
+// Gmail API expects for drafts.
 export function buildRawMessage(f: RawMessageFields): string {
-	const body = Buffer.from(f.body ?? '', 'utf8')
-		.toString('base64')
-		.replace(/.{76}/g, '$&\r\n');
+	const body = f.body ?? '';
+	const boundary = `b_${randomBytes(12).toString('hex')}`;
 	const lines = [
 		`From: ${f.from}`,
 		`To: ${f.to}`,
@@ -15,10 +18,13 @@ export function buildRawMessage(f: RawMessageFields): string {
 		f.inReplyTo && `In-Reply-To: ${f.inReplyTo}`,
 		f.references && `References: ${f.references}`,
 		'MIME-Version: 1.0',
-		'Content-Type: text/plain; charset="UTF-8"',
-		'Content-Transfer-Encoding: base64',
+		`Content-Type: multipart/alternative; boundary="${boundary}"`,
 		'',
-		body,
+		`--${boundary}`,
+		base64Part('text/plain', body),
+		`--${boundary}`,
+		base64Part('text/html', textToHtml(body)),
+		`--${boundary}--`,
 	].filter((line): line is string => typeof line === 'string');
 	return Buffer.from(lines.join('\r\n')).toString('base64url');
 }

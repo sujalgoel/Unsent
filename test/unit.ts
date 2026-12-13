@@ -2,7 +2,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseArgs } from '../src/cli/index.ts';
-import { buildRawMessage, encodeHeader } from '../src/drafts/index.ts';
+import {
+	buildRawMessage,
+	encodeHeader,
+	textToHtml,
+} from '../src/drafts/index.ts';
 import {
 	decodeEntities,
 	htmlToText,
@@ -38,20 +42,39 @@ await test('encodeHeader leaves ASCII alone and encodes the rest', () => {
 	assert.match(encodeHeader('Re: 🔴 Live'), /^=\?UTF-8\?B\?.+\?=$/);
 });
 
-await test('buildRawMessage writes threading headers and a base64 body', () => {
+// The decoded content of the MIME part with this Content-Type.
+const partOf = (text: string, type: string): string => {
+	const part = text.split(/\r\n--b_[0-9a-f]+/).find((p) => p.includes(type));
+	const encoded = (part ?? '').split('\r\n\r\n')[1] ?? '';
+	return Buffer.from(encoded.replace(/\r\n/g, ''), 'base64').toString();
+};
+
+await test('buildRawMessage writes threading headers, text and HTML', () => {
+	const long = 'word '.repeat(60).trim();
 	const raw = buildRawMessage({
 		from: 'a@x.com',
 		to: 'b@x.com',
 		subject: 'Re: hi',
-		body: 'line one\nline two',
+		body: `line one\nline two\n\n${long}`,
 		inReplyTo: '<m1@x>',
 		references: '<m0@x> <m1@x>',
 	});
 	const text = unpack(raw);
 	assert.match(text, /^From: a@x\.com\r\nTo: b@x\.com\r\n/);
 	assert.match(text, /In-Reply-To: <m1@x>\r\nReferences: <m0@x> <m1@x>/);
-	const body = (text.split('\r\n\r\n')[1] ?? '').replace(/\r\n/g, '');
-	assert.equal(Buffer.from(body, 'base64').toString(), 'line one\nline two');
+	assert.match(text, /Content-Type: multipart\/alternative; boundary="b_/);
+	assert.equal(partOf(text, 'text/plain'), `line one\nline two\n\n${long}`);
+	assert.equal(
+		partOf(text, 'text/html'),
+		`<div dir="ltr"><div>line one<br>line two</div><div><br></div><div>${long}</div></div>`,
+	);
+});
+
+await test('textToHtml escapes markup', () => {
+	assert.equal(
+		textToHtml('a < b & "c" > d'),
+		'<div dir="ltr"><div>a &lt; b &amp; &quot;c&quot; &gt; d</div></div>',
+	);
 });
 
 await test('buildRawMessage leaves out empty optional headers', () => {
