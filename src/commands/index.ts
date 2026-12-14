@@ -8,5 +8,8 @@ export { attachmentCommand } from './attachment-command.ts';
 export { draftCommand } from './draft-command.ts';
 export { updateDraftCommand } from './update-draft-command.ts';
 export { draftsCommand } from './drafts-command.ts';
+export { deleteDraftCommand } from './delete-draft-command.ts';
+export { flagText } from './flag-text.ts';
+export { flagList } from './flag-list.ts';
 export { linkCommand } from './link-command.ts';
 export { commandTable } from './command-table.ts';

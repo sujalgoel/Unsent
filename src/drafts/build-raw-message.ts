@@ -1,15 +1,25 @@
 import { randomBytes } from 'node:crypto';
-import type { RawMessageFields } from '../types/index.ts';
+import type { AttachmentFile, RawMessageFields } from '../types/index.ts';
+import { attachmentPart } from './attachment-part.ts';
 import { base64Part } from './base64-part.ts';
 import { encodeHeader } from './encode-header.ts';
 import { textToHtml } from './text-to-html.ts';
 
-// An email with a plain-text and an HTML version, in the base64url form the
-// Gmail API expects for drafts.
-export function buildRawMessage(f: RawMessageFields): string {
-	const body = f.body ?? '';
-	const boundary = `b_${randomBytes(12).toString('hex')}`;
-	const lines = [
+const newBoundary = (): string => `b_${randomBytes(12).toString('hex')}`;
+
+// The parts joined under one multipart Content-Type.
+const multipart = (type: string, parts: string[]): string => {
+	const b = newBoundary();
+	return [
+		`Content-Type: multipart/${type}; boundary="${b}"`,
+		'',
+		...parts.map((part) => `--${b}\r\n${part}`),
+		`--${b}--`,
+	].join('\r\n');
+};
+
+const headerLines = (f: RawMessageFields): string[] =>
+	[
 		`From: ${f.from}`,
 		`To: ${f.to}`,
 		f.cc && `Cc: ${f.cc}`,
@@ -18,13 +28,21 @@ export function buildRawMessage(f: RawMessageFields): string {
 		f.inReplyTo && `In-Reply-To: ${f.inReplyTo}`,
 		f.references && `References: ${f.references}`,
 		'MIME-Version: 1.0',
-		`Content-Type: multipart/alternative; boundary="${boundary}"`,
-		'',
-		`--${boundary}`,
-		base64Part('text/plain', body),
-		`--${boundary}`,
-		base64Part('text/html', textToHtml(body)),
-		`--${boundary}--`,
 	].filter((line): line is string => typeof line === 'string');
-	return Buffer.from(lines.join('\r\n')).toString('base64url');
+
+// An email with a plain-text and an HTML version, plus any attachments, in
+// the base64url form the Gmail API expects for drafts.
+export function buildRawMessage(f: RawMessageFields): string {
+	const body = f.body ?? '';
+	const text = multipart('alternative', [
+		base64Part('text/plain', body),
+		base64Part('text/html', f.html ?? textToHtml(body)),
+	]);
+	const files: AttachmentFile[] = f.attachments ?? [];
+	const content = files.length
+		? multipart('mixed', [text, ...files.map(attachmentPart)])
+		: text;
+	return Buffer.from([...headerLines(f), content].join('\r\n')).toString(
+		'base64url',
+	);
 }

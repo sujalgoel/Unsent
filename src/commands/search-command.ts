@@ -7,6 +7,7 @@ import type {
 	GmailMessage,
 	MessageSummary,
 } from '../types/index.ts';
+import { flagText } from './flag-text.ts';
 import { limitFromFlag } from './limit-from-flag.ts';
 
 const HEADERS = ['From', 'To', 'Cc', 'Subject', 'Date'];
@@ -45,7 +46,7 @@ export async function searchCommand(
 	[query = '']: string[],
 	flags: Flags,
 ): Promise<SearchRow[]> {
-	const named = typeof flags.account === 'string' ? flags.account : undefined;
+	const named = flagText(flags.account);
 	const accounts = named ? [resolveAccount(named)] : listAccounts();
 	const max = limitFromFlag(flags.max, 15, MAX_PER_ACCOUNT);
 	const results = await Promise.all(

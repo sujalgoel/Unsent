@@ -3,8 +3,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseArgs } from '../src/cli/index.ts';
 import {
+	assertAttachmentsFit,
+	attachmentPart,
 	buildRawMessage,
 	encodeHeader,
+	mimeTypeFor,
 	textToHtml,
 } from '../src/drafts/index.ts';
 import {
@@ -141,4 +144,64 @@ await test('gmailRequest refuses any send path before any network call', async (
 		gmailRequest(someone, '/drafts/send', { method: 'POST' }),
 		/not allowed/,
 	);
+});
+
+await test('parseArgs collects a repeated flag into a list', () => {
+	const { flags } = parseArgs([
+		'draft',
+		'a',
+		'--attach',
+		'x',
+		'--attach',
+		'y',
+	]);
+	assert.deepEqual(flags.attach, ['x', 'y']);
+	assert.equal(parseArgs(['s', '--max', '5']).flags.max, '5');
+});
+
+await test('attachments go in a multipart/mixed email after the text', () => {
+	const text = unpack(
+		buildRawMessage({
+			from: 'a',
+			to: 'b',
+			body: 'hi',
+			attachments: [
+				{
+					filename: 'a.bin',
+					mimeType: 'application/octet-stream',
+					data: Buffer.from([0, 255]),
+				},
+			],
+		}),
+	);
+	assert.match(text, /Content-Type: multipart\/mixed; boundary="b_/);
+	assert.match(text, /Content-Disposition: attachment; filename="a\.bin"/);
+	assert.equal(partOf(text, 'text/plain'), 'hi');
+	// bytes 0x00 0xff, base64 encoded, after the part's blank line
+	assert.match(
+		text,
+		/filename="a\.bin"\r\nContent-Transfer-Encoding: base64\r\n\r\nAP8=\r\n--b_/,
+	);
+});
+
+await test('attachment names: ASCII quoted, anything else in UTF-8 form', () => {
+	const part = (filename: string) =>
+		attachmentPart({ filename, mimeType: 'x/y', data: Buffer.from('') });
+	assert.match(part('a b.pdf'), /filename="a b\.pdf"/);
+	assert.match(part('résumé.pdf'), /filename\*=UTF-8''r%C3%A9sum%C3%A9\.pdf/);
+	assert.match(part('say "hi".txt'), /filename\*=UTF-8''/);
+	assert.equal(mimeTypeFor('X.PDF'), 'application/pdf');
+	assert.equal(mimeTypeFor('a.weird'), 'application/octet-stream');
+});
+
+await test('attachments over 25 MB or 50 files are refused', () => {
+	assert.doesNotThrow(() => {
+		assertAttachmentsFit(50, 25 * 1024 * 1024);
+	});
+	assert.throws(() => {
+		assertAttachmentsFit(1, 25 * 1024 * 1024 + 1);
+	}, /25 MB/);
+	assert.throws(() => {
+		assertAttachmentsFit(51, 1);
+	}, /Too many/);
 });

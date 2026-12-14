@@ -1,10 +1,11 @@
 // End-to-end test of the `gmail` command against a real linked account.
-// Creates ONE reply draft addressed to the account itself, checks it joined the
-// right thread with the right headers, updates it, then deletes it (always,
-// even when a check fails). It never sends.
+// Creates ONE reply draft addressed to the account itself, with attachments,
+// checks it joined the right thread with the right headers, edits it in place
+// (adding and removing files), then deletes it with delete-draft (and again
+// directly if anything failed first). It never sends.
 // Usage: npm run test:live -- [account]
 import { execFileSync, spawnSync } from 'node:child_process';
-import { writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { listAccounts, resolveAccount } from '../src/config/index.ts';
@@ -17,6 +18,8 @@ const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
 const cli = new URL(`../bin/gmail.${ext}`, import.meta.url).pathname;
 const run = (...args: string[]): unknown =>
 	JSON.parse(execFileSync('node', [cli, ...args], { encoding: 'utf8' }));
+const fails = (...args: string[]): boolean =>
+	spawnSync('node', [cli, ...args], { encoding: 'utf8' }).status !== 0;
 const check = (pass: boolean, label: string): void => {
 	console.log(`${pass ? 'PASS' : 'FAIL'}  ${label}`);
 	if (!pass) process.exitCode = 1;
@@ -59,9 +62,36 @@ check(
 	'message',
 );
 
-const bodyFile = join(tmpdir(), 'gmail-test-body.txt');
+// Test files: a text file, binary bytes (every value 0-255) and a non-ASCII name.
+const dir = mkdtempSync(join(tmpdir(), 'gmail-test-'));
+const bodyFile = join(dir, 'body.txt');
 writeFileSync(bodyFile, 'gmail self-test, "quotes" and\nnew lines.');
-type Draft = { draftId: string; threadId?: string; inThread?: boolean };
+const fileA = join(dir, 'notes.txt');
+writeFileSync(fileA, 'attachment A');
+const bytes = Buffer.from(Array.from({ length: 256 }, (_, i) => i));
+const fileB = join(dir, 'bytes.bin');
+writeFileSync(fileB, bytes);
+const fileC = join(dir, 'résumé.pdf');
+writeFileSync(fileC, '%PDF-1.4 test');
+
+type Draft = {
+	draftId: string;
+	threadId?: string;
+	inThread?: boolean;
+	attachments?: string[];
+};
+// The saved draft, its text and its attachments, as Gmail stores them.
+const saved = async () => {
+	const { message } = await gmailRequest<{ message: GmailMessage }>(
+		account,
+		`/drafts/${draft.draftId}`,
+		{ query: { format: 'full' } },
+	);
+	return { message, ...extractContent(message.payload) };
+};
+const names = (list: { filename: string }[]): string =>
+	list.map((a) => a.filename).join(',');
+
 const draft = run(
 	'draft',
 	email,
@@ -71,65 +101,121 @@ const draft = run(
 	email,
 	'--body-file',
 	bodyFile,
+	'--attach',
+	fileA,
+	'--attach',
+	fileB,
 ) as Draft;
+let deleted = false;
 try {
 	check(
 		Boolean(draft.inThread) && draft.threadId === target.threadId,
 		`draft joined thread ${draft.threadId}`,
 	);
-	const saved = (
-		await gmailRequest<{ message: GmailMessage }>(
-			account,
-			`/drafts/${draft.draftId}`,
-			{
-				query: { format: 'full' },
-			},
-		)
-	).message;
-	const subject = headerValue(saved, 'Subject');
+	const first = await saved();
+	const subject = headerValue(first.message, 'Subject');
 	check(
-		headerValue(saved, 'In-Reply-To') !== '' && /^Re: /i.test(subject),
+		headerValue(first.message, 'In-Reply-To') !== '' &&
+			/^Re: /i.test(subject),
 		`threading headers set (subject "${subject}")`,
 	);
-	check(headerValue(saved, 'To') === email, 'addressed only to the account');
 	check(
-		extractContent(saved.payload).body.includes('"quotes" and\nnew lines'),
+		headerValue(first.message, 'To') === email,
+		'addressed only to the account',
+	);
+	check(
+		first.body.includes('"quotes" and\nnew lines'),
 		'body kept quotes and new lines',
 	);
 	check(
-		saved.payload?.mimeType === 'multipart/alternative' &&
-			(saved.payload.parts ?? []).some((p) => p.mimeType === 'text/html'),
-		'draft has an HTML version, so Gmail does not hard-wrap it on send',
+		first.html.includes('<br>'),
+		'draft has an HTML version (no hard wrap on send)',
 	);
-	const updated = run(
+	check(
+		names(first.attachments) === 'notes.txt,bytes.bin',
+		`attached: ${names(first.attachments)}`,
+	);
+	const binary = first.attachments.find((a) => a.filename === 'bytes.bin');
+	const got = await gmailRequest<{ data: string }>(
+		account,
+		`/messages/${first.message.id}/attachments/${binary?.attachmentId ?? ''}`,
+	);
+	check(
+		Buffer.from(got.data, 'base64url').equals(bytes),
+		'binary attachment arrives byte for byte',
+	);
+
+	const edited = run(
 		'update-draft',
 		email,
 		draft.draftId,
-		'--reply',
-		target.id,
-		'--to',
-		email,
-		'--body',
-		'updated',
+		'--attach',
+		fileC,
+		'--remove-attach',
+		'notes.txt',
 	) as Draft;
-	check(updated.draftId === draft.draftId, 'update-draft');
+	const second = await saved();
+	check(
+		edited.draftId === draft.draftId,
+		'update-draft edits the same draft',
+	);
+	check(
+		names(second.attachments) === 'bytes.bin,résumé.pdf',
+		`add + remove attachment: ${names(second.attachments)}`,
+	);
+	check(
+		second.body.includes('"quotes" and\nnew lines') &&
+			headerValue(second.message, 'In-Reply-To') !== '' &&
+			second.message.threadId === target.threadId,
+		'body, reply headers and thread kept when not passed',
+	);
+
+	run('update-draft', email, draft.draftId, '--body', 'updated text');
+	const third = await saved();
+	check(
+		third.body === 'updated text' &&
+			names(third.attachments) === 'bytes.bin,résumé.pdf',
+		'new body, attachments kept',
+	);
+	check(
+		fails(
+			'update-draft',
+			email,
+			draft.draftId,
+			'--remove-attach',
+			'nope.txt',
+		),
+		'removing a file the draft does not have is an error',
+	);
+	check(
+		fails('update-draft', email, draft.draftId, '--reply', target.id),
+		'moving a draft to another thread is an error',
+	);
 	check(
 		(run('drafts', email) as Draft[]).some(
-			(d) => d.draftId === draft.draftId,
+			(d) =>
+				d.draftId === draft.draftId &&
+				d.attachments?.join(',') === 'bytes.bin,résumé.pdf',
 		),
-		'drafts lists it',
+		'drafts lists it with its attachments',
 	);
+	const removed = run('delete-draft', email, draft.draftId) as {
+		deleted: string;
+	};
+	deleted = removed.deleted === draft.draftId;
+	check(deleted, 'delete-draft');
 } finally {
-	await gmailRequest(account, `/drafts/${draft.draftId}`, {
-		method: 'DELETE',
-	});
-	rmSync(bodyFile, { force: true });
+	if (!deleted)
+		await gmailRequest(account, `/drafts/${draft.draftId}`, {
+			method: 'DELETE',
+		});
+	rmSync(dir, { recursive: true, force: true });
 }
 const gone = await gmailRequest(account, `/drafts/${draft.draftId}`).then(
 	() => false,
 	() => true,
 );
-check(gone, 'test draft deleted');
+check(gone, 'test draft is gone');
 const refused = await gmailRequest(account, '/messages/send', {
 	method: 'POST',
 	body: {},

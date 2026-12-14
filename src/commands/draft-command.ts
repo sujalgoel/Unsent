@@ -19,13 +19,14 @@ export async function draftCommand([accountName]: string[], flags: Flags) {
 		body: { message: d.message },
 	});
 	logActivity(
-		`DRAFT_CREATE ${account.email} id=${created.id} to=${d.to} thread=${d.threadId ?? 'new'} subject=${JSON.stringify(d.subject)}`,
+		`DRAFT_CREATE ${account.email} id=${created.id} to=${d.to} thread=${d.threadId ?? 'new'} subject=${JSON.stringify(d.subject)} files=${JSON.stringify(d.files)}`,
 	);
 	return {
 		draftId: created.id,
 		account: account.email,
 		to: d.to,
 		subject: d.subject,
+		attachments: d.files,
 		threadId: d.threadId ?? created.message?.threadId,
 		inThread: Boolean(d.threadId),
 		open: draftsUrl(account),

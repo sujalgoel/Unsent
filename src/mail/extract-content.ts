@@ -34,10 +34,11 @@ function collectText(part: GmailPart, found: Found): void {
 	if (part.mimeType === 'text/html' && !found.html) found.html = decode(data);
 }
 
-// The plain-text body (HTML converted when there is no text part) and the
-// attachment list of one message payload.
+// The plain-text body (HTML converted when there is no text part), the
+// original HTML (if any) and the attachment list of one message payload.
 export function extractContent(payload: GmailPart | undefined): {
 	body: string;
+	html: string;
 	attachments: AttachmentInfo[];
 } {
 	const found: Found = { plain: '', html: '', attachments: [] };
@@ -51,5 +52,5 @@ export function extractContent(payload: GmailPart | undefined): {
 		stack.push(...[...(part.parts ?? [])].reverse());
 	}
 	const body = (found.plain || htmlToText(found.html)).trim();
-	return { body, attachments: found.attachments };
+	return { body, html: found.html, attachments: found.attachments };
 }

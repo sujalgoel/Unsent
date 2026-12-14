@@ -13,12 +13,14 @@ async function readDraft(account: Account, id: string) {
 		{ query: { format: 'full' } },
 	);
 	const m = draft.message;
+	const content = extractContent(m.payload);
 	return {
 		draftId: id,
 		threadId: m.threadId,
 		to: headerValue(m, 'To'),
 		subject: headerValue(m, 'Subject'),
-		body: extractContent(m.payload).body.slice(0, 500),
+		body: content.body.slice(0, 500),
+		attachments: content.attachments.map((a) => a.filename),
 	};
 }
 

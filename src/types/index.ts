@@ -10,3 +10,5 @@ export type { CommandHandler } from './command-handler.ts';
 export type { RawMessageFields } from './raw-message-fields.ts';
 export type { ReplyInfo } from './reply-info.ts';
 export type { ComposedDraft } from './composed-draft.ts';
+export type { AttachmentFile } from './attachment-file.ts';
+export type { ExistingDraft } from './existing-draft.ts';

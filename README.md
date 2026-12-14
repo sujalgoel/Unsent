@@ -11,7 +11,7 @@ gmail thread work 19f1f193de0b7594 --text         # a whole conversation, readab
 gmail draft work --reply 19f1f193de0b7594 --body-file reply.txt   # reply, filed inside that thread
 ```
 
-It can read, search, download attachments and write drafts. **The tool cannot send.** It has no send command, and its request layer refuses any send call before it reaches Google. You review each draft in Gmail and press Send yourself.
+It can read, search, download attachments, and write, edit and delete drafts, with files attached. **The tool cannot send.** It has no send command, and its request layer refuses any send call before it reaches Google. You review each draft in Gmail and press Send yourself.
 
 **Know this about the permission:** Google has no permission that allows drafts without also allowing sending. The `gmail.modify` scope this tool asks for is described by Google as "Read, compose, and send emails", and the other scopes that can write drafts (`gmail.compose`, full access) can send too. So the no-send promise comes from this tool's code, not from Google. Treat the saved logins in `~/.config/gmail` like passwords: any program that reads them could send mail as you.
 
@@ -56,18 +56,21 @@ Repeat `gmail link` for each account. Logins are stored in `~/.config/gmail/acco
 
 ## Commands
 
-| Command                                                                  | What it does                                                                                                          |
-| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `gmail accounts`                                                         | List linked accounts                                                                                                  |
-| `gmail search "<query>" [--account a] [--max 15]`                        | Gmail search syntax (`from:`, `subject:`, `has:attachment`, `newer_than:7d`, …). No `--account` searches all of them. |
-| `gmail thread <account> <threadId>`                                      | Full conversation with plain-text bodies and attachment list                                                          |
-| `gmail message <account> <messageId>`                                    | One message in full                                                                                                   |
-| `gmail attachment <account> <messageId> <attachmentId> <filename> <dir>` | Save an attachment                                                                                                    |
-| `gmail draft <account> --to a@b.com --subject "…" --body-file f.txt`     | New draft (`--cc`, `--bcc`, `--body "…"` also work)                                                                   |
-| `gmail draft <account> --reply <messageId> --body-file f.txt`            | Reply draft inside that thread; recipient and subject are filled in                                                   |
-| `gmail update-draft <account> <draftId> [same flags]`                    | Replace a draft's content                                                                                             |
-| `gmail drafts <account>`                                                 | List drafts                                                                                                           |
-| `gmail link [email]`                                                     | Link another account                                                                                                  |
+| Command                                                                       | What it does                                                                                                          |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `gmail accounts`                                                              | List linked accounts                                                                                                  |
+| `gmail search "<query>" [--account a] [--max 15]`                             | Gmail search syntax (`from:`, `subject:`, `has:attachment`, `newer_than:7d`, …). No `--account` searches all of them. |
+| `gmail thread <account> <threadId>`                                           | Full conversation with plain-text bodies and attachment list                                                          |
+| `gmail message <account> <messageId>`                                         | One message in full                                                                                                   |
+| `gmail attachment <account> <messageId> <attachmentId> <filename> <dir>`      | Save an attachment                                                                                                    |
+| `gmail draft <account> --to a@b.com --subject "…" --body-file f.txt`          | New draft (`--cc`, `--bcc`, `--body "…"` also work)                                                                   |
+| `gmail draft <account> --reply <messageId> --body-file f.txt`                 | Reply draft inside that thread; recipient and subject are filled in                                                   |
+| `gmail draft … --attach a.pdf --attach b.png`                                 | Attach files to either kind of draft (up to 25 MB in total)                                                           |
+| `gmail update-draft <account> <draftId> [--to/--subject/--body-file …]`       | Edit a draft in place; anything you don't pass stays as it is, including its thread                                   |
+| `gmail update-draft <account> <draftId> --attach c.pdf --remove-attach a.pdf` | Add files to, or take files off, an existing draft                                                                    |
+| `gmail drafts <account>`                                                      | List drafts with their attachments                                                                                    |
+| `gmail delete-draft <account> <draftId>`                                      | Delete a draft for good                                                                                               |
+| `gmail link [email]`                                                          | Link another account                                                                                                  |
 
 `<account>` can be the full address or any unique part of it (`work`, `personal`). Output is JSON; add `--text` for a readable view. Every draft created or updated is logged to `~/.config/gmail/activity.log`.
 

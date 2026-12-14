@@ -4,4 +4,5 @@ export interface ComposedDraft {
 	to: string;
 	subject: string;
 	threadId: string | undefined;
+	files: string[]; // attached file names
 }

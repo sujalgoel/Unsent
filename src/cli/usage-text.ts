@@ -9,8 +9,12 @@ It makes drafts only. It has no send command: you send drafts in Gmail.
   gmail attachment <account> <messageId> <attachmentId> <filename> <dir>
   gmail draft <account> --to a@b.com [--cc ..] [--bcc ..] --subject "..." --body-file draft.txt
   gmail draft <account> --reply <messageId> --body-file draft.txt
-  gmail update-draft <account> <draftId> [the same flags as draft]
+      add --attach file.pdf to attach a file; repeat it for more (25 MB in total)
+  gmail update-draft <account> <draftId> [--to ..] [--subject ..] [--body-file ..]
+      [--attach file]... [--remove-attach filename]...
+      edits in place: anything you don't pass stays as it is
   gmail drafts <account> [--max 15]
+  gmail delete-draft <account> <draftId>      deletes it for good
   gmail link [email]
 
 Search covers every account unless you name one with --account.

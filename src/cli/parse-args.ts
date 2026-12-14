@@ -17,7 +17,12 @@ export function parseArgs(argv: readonly string[]): {
 		}
 		const next = argv[i + 1];
 		const hasValue = next !== undefined && !next.startsWith('--');
-		flags[arg.slice(2)] = hasValue ? next : true;
+		const name = arg.slice(2);
+		const before = flags[name];
+		if (hasValue && typeof before === 'string')
+			flags[name] = [before, next];
+		else if (hasValue && Array.isArray(before)) before.push(next);
+		else flags[name] = hasValue ? next : true;
 		if (hasValue) i++;
 	}
 	const [command, ...args] = positional;
