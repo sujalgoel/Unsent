@@ -18,6 +18,14 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - **`gmail draft-show <account> <draftId>`** shows one draft in full.
 - **`gmail unlink <account>`** cancels the login at Google and removes it from this machine (`--keep-access` skips the cancel).
 - `GMAIL_CONFIG_DIR` moves where logins are kept.
+- **Reply-all drafts:** `--all` puts the sender in To and everyone else on the original in Cc, each once, never you or your aliases.
+- **Reply to the newest message** of a thread with `--reply-thread <threadId>`.
+- **Stale-thread guard:** a reply to an older message is refused when someone has written in the thread since, and the error names the newer message. `--force` skips the check.
+- **`--dry-run`** shows the recipients, subject and files a draft would have, and saves nothing.
+- **`--quote`** puts the original under your reply, the way Gmail does; **`--signature`** adds the Gmail signature of the address you send as; **`--markdown`** renders the body as Markdown.
+- **`--from <alias>`** uses a verified "Send mail as" address, and `gmail aliases <account>` lists them.
+- **`--forward <messageId>`** makes a forward as a draft, with the original's attachments.
+- **`--body-file -`** reads the body from stdin; **`--eml file.eml`** saves an .eml file as a draft; drafts can now be saved with no recipient.
 
 ### Changed
 

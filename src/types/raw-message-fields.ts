@@ -3,7 +3,7 @@ import type { AttachmentFile } from './attachment-file.ts';
 // The headers, body and attachments of an email to encode for the Gmail API.
 export interface RawMessageFields {
 	from: string;
-	to: string;
+	to?: string | undefined; // a draft may have no recipient yet
 	cc?: string | undefined;
 	bcc?: string | undefined;
 	subject?: string | undefined;

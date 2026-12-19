@@ -18,11 +18,28 @@ import {
 } from '../src/mail/index.ts';
 import { fetchWithRetry, gmailRequest } from '../src/api/index.ts';
 import { limitFromFlag } from '../src/flags/index.ts';
-import { threadUrl, trimBody } from '../src/mail/index.ts';
+import {
+	addressOf,
+	splitAddresses,
+	threadUrl,
+	trimBody,
+} from '../src/mail/index.ts';
+import {
+	fromHeader,
+	markdownToHtml,
+	pickSendAs,
+	quoteOriginal,
+	replyAllRecipients,
+} from '../src/drafts/index.ts';
 import { globToRegExp, mapLimit } from '../src/util/index.ts';
 import { searchOptionsFromFlags } from '../src/search/index.ts';
 import { resolveAccount } from '../src/config/index.ts';
-import type { Account, GmailMessage, GmailPart } from '../src/types/index.ts';
+import type {
+	Account,
+	GmailMessage,
+	GmailPart,
+	SendAs,
+} from '../src/types/index.ts';
 
 const b64 = (s: string): string => Buffer.from(s).toString('base64url');
 const unpack = (raw: string): string =>
@@ -323,4 +340,104 @@ await test('globToRegExp matches file names like a shell, case-insensitively', (
 	assert.ok(!globToRegExp('invoice-??.png').test('invoice-7.png'));
 	assert.ok(!globToRegExp('*.pdf').test('notes.pdf.txt'));
 	assert.ok(globToRegExp('a+b (1).txt').test('a+b (1).txt'));
+});
+
+await test('splitAddresses and addressOf handle quotes, commas and brackets', () => {
+	const list = splitAddresses(
+		'"Doe, Jane" <Jane@X.com>, bob@x.com , Ann <ann@y.org>',
+	);
+	assert.deepEqual(list, [
+		'"Doe, Jane" <Jane@X.com>',
+		'bob@x.com',
+		'Ann <ann@y.org>',
+	]);
+	assert.deepEqual(list.map(addressOf), [
+		'jane@x.com',
+		'bob@x.com',
+		'ann@y.org',
+	]);
+	assert.deepEqual(splitAddresses(''), []);
+});
+
+await test('replyAllRecipients: sender in To, everyone else once in Cc, never me', () => {
+	const r = replyAllRecipients(
+		{
+			threadId: 't',
+			messageId: 'm',
+			subject: 'Re: x',
+			inReplyTo: '',
+			references: '',
+			from: '',
+			date: '',
+			to: 'Sender <s@x.com>',
+			allOthers: [
+				'me@gmail.com',
+				'Alias <ME@alias.com>',
+				'Alice <alice@x.com>',
+				'alice@x.com',
+				's@x.com',
+				'bob@x.com',
+			],
+		},
+		['me@gmail.com', 'me@alias.com'],
+	);
+	assert.equal(r.to, 'Sender <s@x.com>');
+	assert.equal(r.cc, 'Alice <alice@x.com>, bob@x.com');
+});
+
+const sendAs = (email: string, extra: Partial<SendAs> = {}): SendAs => ({
+	email,
+	name: '',
+	primary: false,
+	isDefault: false,
+	verified: true,
+	signature: '',
+	...extra,
+});
+
+await test('pickSendAs takes the default, or a verified alias, and refuses unverified ones', () => {
+	const main = sendAs('me@gmail.com', { primary: true, isDefault: true });
+	const alias = sendAs('me@alias.com', { name: 'Me' });
+	const list = [
+		main,
+		alias,
+		sendAs('pending@alias.com', { verified: false }),
+	];
+	assert.equal(pickSendAs(list, undefined).email, 'me@gmail.com');
+	assert.equal(pickSendAs(list, 'alias.com').email, 'me@alias.com');
+	assert.throws(
+		() => pickSendAs(list, 'pending@alias.com'),
+		/not a verified/,
+	);
+	assert.equal(fromHeader(alias), '"Me" <me@alias.com>');
+	assert.equal(fromHeader(main), 'me@gmail.com');
+	assert.match(
+		fromHeader({ ...alias, name: 'Sujal गोयल' }),
+		/^=\?UTF-8\?B\?.+\?= <me@alias\.com>$/,
+	);
+});
+
+await test('quoteOriginal and markdownToHtml', () => {
+	const q = quoteOriginal('line one\n\nline <two>', 'A <a@x>', 'Mon, 1 Dec');
+	assert.equal(
+		q.text,
+		'\n\nOn Mon, 1 Dec, A <a@x> wrote:\n> line one\n>\n> line <two>\n',
+	);
+	assert.match(
+		q.html,
+		/<blockquote[^>]*>line one<br><br>line &lt;two&gt;<\/blockquote>/,
+	);
+	const h = markdownToHtml(
+		'# Hi\n\n**bold** and *it* and `c` [l](https://x.y)\n\n- a\n- b\n\n1. one\n2. two',
+	);
+	assert.equal(
+		h,
+		'<div dir="ltr"><h1>Hi</h1><p><strong>bold</strong> and <em>it</em> and <code>c</code> <a href="https://x.y">l</a></p><ul><li>a</li><li>b</li></ul><ol><li>one</li><li>two</li></ol></div>',
+	);
+	assert.match(markdownToHtml('<script>x</script>'), /&lt;script&gt;/);
+});
+
+await test('a draft with no recipient has no To header', () => {
+	const text = unpack(buildRawMessage({ from: 'a', body: 'hi' }));
+	assert.doesNotMatch(text, /^To:/m);
 });

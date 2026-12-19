@@ -14,6 +14,7 @@ import { attachmentsCommand } from './attachments-command.ts';
 import { rawCommand } from './raw-command.ts';
 import { draftShowCommand } from './draft-show-command.ts';
 import { unlinkCommand } from './unlink-command.ts';
+import { aliasesCommand } from './aliases-command.ts';
 
 // Command name -> handler(positionalArgs, flags). There is no send command.
 export const commandTable: Readonly<Record<string, CommandHandler>> = {
@@ -29,6 +30,7 @@ export const commandTable: Readonly<Record<string, CommandHandler>> = {
 	raw: rawCommand,
 	'draft-show': draftShowCommand,
 	unlink: unlinkCommand,
+	aliases: aliasesCommand,
 	draft: draftCommand,
 	'update-draft': updateDraftCommand,
 	drafts: draftsCommand,

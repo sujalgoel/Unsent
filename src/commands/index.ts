@@ -14,4 +14,5 @@ export { attachmentsCommand } from './attachments-command.ts';
 export { rawCommand } from './raw-command.ts';
 export { draftShowCommand } from './draft-show-command.ts';
 export { unlinkCommand } from './unlink-command.ts';
+export { aliasesCommand } from './aliases-command.ts';
 export { commandTable } from './command-table.ts';

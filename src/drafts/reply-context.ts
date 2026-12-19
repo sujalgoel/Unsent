@@ -1,28 +1,43 @@
 import { gmailRequest } from '../api/index.ts';
-import { headerValue, metadataQuery } from '../mail/index.ts';
+import { headerValue, splitAddresses } from '../mail/index.ts';
 import type { Account, GmailMessage, ReplyInfo } from '../types/index.ts';
 
-const HEADERS = ['From', 'Reply-To', 'Subject', 'Message-ID', 'References'];
+const HEADERS = [
+	'From',
+	'Reply-To',
+	'To',
+	'Cc',
+	'Subject',
+	'Message-ID',
+	'References',
+	'Date',
+];
 
-// Thread, recipient, subject and threading headers for a reply to one
+// Thread, recipients, subject and threading headers for a reply to one
 // message, so the draft lands inside that conversation in Gmail.
 export async function replyContext(
 	account: Account,
 	messageId: string,
 ): Promise<ReplyInfo> {
-	const message = await gmailRequest<GmailMessage>(
+	const m = await gmailRequest<GmailMessage>(
 		account,
-		`/messages/${messageId}?${metadataQuery(HEADERS)}`,
+		`/messages/${messageId}`,
+		{
+			query: { format: 'metadata', metadataHeaders: HEADERS },
+		},
 	);
-	const subject = headerValue(message, 'Subject');
-	const id = headerValue(message, 'Message-ID');
+	const h = (name: string) => headerValue(m, name);
+	const subject = h('Subject');
+	const id = h('Message-ID');
 	return {
-		threadId: message.threadId,
-		to: headerValue(message, 'Reply-To') || headerValue(message, 'From'),
+		threadId: m.threadId,
+		messageId: m.id,
+		to: h('Reply-To') || h('From'),
+		allOthers: [...splitAddresses(h('To')), ...splitAddresses(h('Cc'))],
 		subject: /^re:/i.test(subject) ? subject : `Re: ${subject}`,
 		inReplyTo: id,
-		references: [headerValue(message, 'References'), id]
-			.filter(Boolean)
-			.join(' '),
+		references: [h('References'), id].filter(Boolean).join(' '),
+		from: h('From'),
+		date: h('Date'),
 	};
 }

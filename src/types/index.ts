@@ -14,3 +14,4 @@ export type { AttachmentFile } from './attachment-file.ts';
 export type { ExistingDraft } from './existing-draft.ts';
 export type { SearchOptions } from './search-options.ts';
 export type { SearchRow } from './search-row.ts';
+export type { SendAs } from './send-as.ts';

@@ -21,7 +21,7 @@ const multipart = (type: string, parts: string[]): string => {
 const headerLines = (f: RawMessageFields): string[] =>
 	[
 		`From: ${f.from}`,
-		`To: ${f.to}`,
+		f.to && `To: ${f.to}`,
 		f.cc && `Cc: ${f.cc}`,
 		f.bcc && `Bcc: ${f.bcc}`,
 		`Subject: ${encodeHeader(f.subject)}`,

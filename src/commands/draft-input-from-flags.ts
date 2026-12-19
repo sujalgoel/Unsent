@@ -2,18 +2,33 @@ import { readFileSync } from 'node:fs';
 import type { DraftInput, Flags } from '../types/index.ts';
 import { flagList, flagText } from '../flags/index.ts';
 
-// Draft fields from the command-line flags. The body comes from --body-file
-// (keeps quotes and new lines intact) or --body; --attach can be repeated.
-export function draftInputFromFlags(flags: Flags): DraftInput {
+// --body-file f.txt, --body-file - (read stdin), or --body "text".
+function bodyFrom(flags: Flags): string | undefined {
 	const file = flagText(flags['body-file']);
+	if (file === '-') return readFileSync(0, 'utf8');
+	return file ? readFileSync(file, 'utf8') : flagText(flags.body);
+}
+
+// Draft fields from the command-line flags. --attach can be repeated.
+export function draftInputFromFlags(flags: Flags): DraftInput {
+	const on = (name: string) => flags[name] === true;
 	return {
 		to: flagText(flags.to),
 		cc: flagText(flags.cc),
 		bcc: flagText(flags.bcc),
 		subject: flagText(flags.subject),
-		body: file ? readFileSync(file, 'utf8') : flagText(flags.body),
+		body: bodyFrom(flags),
 		replyToMessageId: flagText(flags.reply),
 		attachments: flagList(flags.attach),
 		removeAttachments: flagList(flags['remove-attach']),
+		replyAll: on('all'),
+		replyThreadId: flagText(flags['reply-thread']),
+		force: on('force'),
+		dryRun: on('dry-run'),
+		quote: on('quote'),
+		signature: on('signature'),
+		from: flagText(flags.from),
+		forwardId: flagText(flags.forward),
+		markdown: on('markdown'),
 	};
 }

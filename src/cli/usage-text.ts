@@ -13,6 +13,12 @@ It makes drafts only. It has no send command: you send drafts in Gmail.
   gmail raw <account> <messageId> [--out file.eml]
   gmail draft <account> --to a@b.com [--cc ..] [--bcc ..] --subject "..." --body-file draft.txt
   gmail draft <account> --reply <messageId> --body-file draft.txt
+      [--all] reply-all   [--quote] quote the original   [--force] skip the newer-message check
+  gmail draft <account> --reply-thread <threadId>    answer the newest message in a thread
+  gmail draft <account> --forward <messageId> [--to ..]   forward as a draft, attachments kept
+      also: [--from alias] [--signature] [--markdown] [--body-file -] [--dry-run]
+  gmail draft <account> --eml message.eml            save an .eml file as a draft
+  gmail aliases <account>                            send-as addresses for --from
       add --attach file.pdf to attach a file; repeat it for more (25 MB in total)
   gmail update-draft <account> <draftId> [--to ..] [--subject ..] [--body-file ..]
       [--attach file]... [--remove-attach filename]...
