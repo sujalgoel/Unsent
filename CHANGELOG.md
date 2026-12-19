@@ -1,0 +1,39 @@
+# Changelog
+
+All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [1.1.0] - 2026-12-19
+
+### Added
+
+- **Attachments on drafts.** `gmail draft` and `gmail update-draft` take `--attach <file>`, and you can repeat it for more files (up to 25 MB and 50 files per email). File types come from the extension, and non-English file names are kept intact.
+- **Remove a file from a saved draft** with `gmail update-draft <account> <draftId> --remove-attach <name>`. Naming a file the draft doesn't have is an error, not a silent no-op.
+- **`gmail delete-draft <account> <draftId>`** deletes a draft for good.
+- **`gmail drafts`** now lists each draft's attachments.
+
+### Changed
+
+- **`gmail update-draft` edits in place.** Only the flags you pass change. The thread, reply headers, existing text, a draft's own formatting (if you wrote it in Gmail) and its attachments all stay. Before, it replaced the whole draft.
+- **Drafts are saved with an HTML version as well as plain text.** A text-only draft opens in Gmail's plain-text mode, which breaks lines at about 70 characters when you press Send. Drafts now read normally.
+- **Every request to Google has a 30-second limit**, so a stuck connection fails instead of hanging.
+
+### Fixed
+
+- The README said the `gmail.modify` permission can't send email. It can. The tool still can't send, because it has no send command and refuses any send request in its own code, and the README now says that plainly.
+
+Version 1.0.1 was prepared but never published; its changes are part of 1.1.0.
+
+## [1.0.0] - 2026-12-13
+
+First release.
+
+- Search every linked Gmail account with one query, newest first.
+- Read whole threads and single messages, with plain-text bodies.
+- Download attachments.
+- Write reply drafts that land inside the right thread, plus new drafts, draft updates and a draft list.
+- Link accounts through Google sign-in in the browser.
+- No send command, and any send request is refused before it reaches Google.
+- Every draft created or changed is logged locally.
+
+[1.1.0]: https://github.com/sujalgoel/gmail-cli/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/sujalgoel/gmail-cli/releases/tag/v1.0.0
