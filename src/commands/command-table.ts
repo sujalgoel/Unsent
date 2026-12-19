@@ -10,6 +10,10 @@ import { updateDraftCommand } from './update-draft-command.ts';
 import { draftsCommand } from './drafts-command.ts';
 import { deleteDraftCommand } from './delete-draft-command.ts';
 import { linkCommand } from './link-command.ts';
+import { attachmentsCommand } from './attachments-command.ts';
+import { rawCommand } from './raw-command.ts';
+import { draftShowCommand } from './draft-show-command.ts';
+import { unlinkCommand } from './unlink-command.ts';
 
 // Command name -> handler(positionalArgs, flags). There is no send command.
 export const commandTable: Readonly<Record<string, CommandHandler>> = {
@@ -21,6 +25,10 @@ export const commandTable: Readonly<Record<string, CommandHandler>> = {
 	thread: threadCommand,
 	message: messageCommand,
 	attachment: attachmentCommand,
+	attachments: attachmentsCommand,
+	raw: rawCommand,
+	'draft-show': draftShowCommand,
+	unlink: unlinkCommand,
 	draft: draftCommand,
 	'update-draft': updateDraftCommand,
 	drafts: draftsCommand,

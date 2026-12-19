@@ -1,19 +1,17 @@
 import { resolveAccount } from '../config/index.ts';
 import { gmailRequest } from '../api/index.ts';
-import { fullMessage } from '../mail/index.ts';
-import type { FullMessage, GmailMessage } from '../types/index.ts';
+import { flagText } from '../flags/index.ts';
+import { fullMessage, threadUrl, trimBody } from '../mail/index.ts';
+import type { Flags, GmailMessage } from '../types/index.ts';
 
-// gmail thread <account> <threadId>: every message in the conversation.
-export async function threadCommand([
-	accountName,
-	threadId,
-]: string[]): Promise<{
-	account: string;
-	threadId: string;
-	messages: FullMessage[];
-}> {
+// gmail thread <account> <threadId> [--max-body n]: every message in the conversation.
+export async function threadCommand(
+	[accountName, threadId]: string[],
+	flags: Flags,
+) {
 	if (!threadId) throw new Error('Usage: gmail thread <account> <threadId>');
 	const account = resolveAccount(accountName);
+	const maxBody = Number(flagText(flags['max-body']) ?? 0) || 0;
 	const thread = await gmailRequest<{
 		id: string;
 		messages?: GmailMessage[];
@@ -21,6 +19,10 @@ export async function threadCommand([
 	return {
 		account: account.email,
 		threadId: thread.id,
-		messages: (thread.messages ?? []).map((m) => fullMessage(account, m)),
+		link: threadUrl(account.email, thread.id),
+		messages: (thread.messages ?? []).map((m) => {
+			const full = fullMessage(account, m);
+			return { ...full, body: trimBody(full.body, maxBody) };
+		}),
 	};
 }

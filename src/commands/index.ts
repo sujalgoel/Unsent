@@ -10,4 +10,8 @@ export { updateDraftCommand } from './update-draft-command.ts';
 export { draftsCommand } from './drafts-command.ts';
 export { deleteDraftCommand } from './delete-draft-command.ts';
 export { linkCommand } from './link-command.ts';
+export { attachmentsCommand } from './attachments-command.ts';
+export { rawCommand } from './raw-command.ts';
+export { draftShowCommand } from './draft-show-command.ts';
+export { unlinkCommand } from './unlink-command.ts';
 export { commandTable } from './command-table.ts';

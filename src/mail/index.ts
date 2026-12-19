@@ -7,3 +7,4 @@ export { fullMessage } from './full-message.ts';
 export { metadataQuery } from './metadata-query.ts';
 export { threadUrl } from './thread-url.ts';
 export { trimBody } from './trim-body.ts';
+export { messagesForId } from './messages-for-id.ts';

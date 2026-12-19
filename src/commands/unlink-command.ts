@@ -1,0 +1,18 @@
+import { logActivity, removeAccount, resolveAccount } from '../config/index.ts';
+import { revokeToken } from '../auth/index.ts';
+import type { Flags } from '../types/index.ts';
+
+// gmail unlink <account> [--keep-access]
+// Cancels the login at Google (unless --keep-access) and deletes it from this machine.
+export async function unlinkCommand([accountName]: string[], flags: Flags) {
+	if (!accountName)
+		throw new Error('Usage: gmail unlink <account> [--keep-access]');
+	const account = resolveAccount(accountName);
+	const revoked =
+		flags['keep-access'] === true
+			? false
+			: await revokeToken(account.refresh_token);
+	removeAccount(account.email);
+	logActivity(`UNLINK ${account.email} revoked=${String(revoked)}`);
+	return { unlinked: account.email, revokedAtGoogle: revoked };
+}

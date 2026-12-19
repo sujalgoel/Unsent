@@ -3,7 +3,7 @@
 import { spawnSync } from 'node:child_process';
 
 const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
-const files = ['end-to-end', 'end-to-end-search'];
+const files = ['end-to-end', 'end-to-end-search', 'end-to-end-files'];
 let failed = false;
 for (const f of files) {
 	console.log(`\n# ${f}`);

@@ -19,7 +19,7 @@ import {
 import { fetchWithRetry, gmailRequest } from '../src/api/index.ts';
 import { limitFromFlag } from '../src/flags/index.ts';
 import { threadUrl, trimBody } from '../src/mail/index.ts';
-import { mapLimit } from '../src/util/index.ts';
+import { globToRegExp, mapLimit } from '../src/util/index.ts';
 import { searchOptionsFromFlags } from '../src/search/index.ts';
 import { resolveAccount } from '../src/config/index.ts';
 import type { Account, GmailMessage, GmailPart } from '../src/types/index.ts';
@@ -315,4 +315,12 @@ await test('GMAIL_ACCOUNT picks the default account when none is named', () => {
 		if (before === undefined) delete process.env['GMAIL_ACCOUNT'];
 		else process.env['GMAIL_ACCOUNT'] = before;
 	}
+});
+
+await test('globToRegExp matches file names like a shell, case-insensitively', () => {
+	assert.ok(globToRegExp('*.pdf').test('Invoice.PDF'));
+	assert.ok(globToRegExp('invoice-??.png').test('invoice-07.png'));
+	assert.ok(!globToRegExp('invoice-??.png').test('invoice-7.png'));
+	assert.ok(!globToRegExp('*.pdf').test('notes.pdf.txt'));
+	assert.ok(globToRegExp('a+b (1).txt').test('a+b (1).txt'));
 });

@@ -5,3 +5,4 @@ export { exchangeCode } from './exchange-code.ts';
 export { fetchProfile } from './fetch-profile.ts';
 export { copyToClipboard } from './copy-to-clipboard.ts';
 export { linkAccount } from './link-account.ts';
+export { revokeToken } from './revoke-token.ts';

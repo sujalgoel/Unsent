@@ -11,6 +11,13 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - **More in search results:** `--headers List-Id,Message-ID` adds any headers you name, `--body` adds the message text, and `--max-body <n>` trims long bodies.
 - **Shortcuts:** `gmail inbox`, `gmail unread` and `gmail today`, with the same flags as search.
 - **Default account:** set `GMAIL_ACCOUNT` to use that account whenever you don't name one.
+- **Several messages at once:** `gmail message <account> <id> <id> …` returns them all, in order.
+- **Trim long bodies** on `message` and `thread` too, with `--max-body <n>`.
+- **Raw export:** `gmail raw <account> <id> --out file.eml` saves a message exactly as Gmail stores it.
+- **Download every attachment** of a message, a whole thread or a draft: `gmail attachments <account> <id> <dir>`, with `--match "*.pdf"` to pick by name. Files already in the folder are never overwritten.
+- **`gmail draft-show <account> <draftId>`** shows one draft in full.
+- **`gmail unlink <account>`** cancels the login at Google and removes it from this machine (`--keep-access` skips the cancel).
+- `GMAIL_CONFIG_DIR` moves where logins are kept.
 
 ### Changed
 

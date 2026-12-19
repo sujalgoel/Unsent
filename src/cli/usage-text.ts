@@ -6,9 +6,11 @@ It makes drafts only. It has no send command: you send drafts in Gmail.
   gmail search "<gmail query>" [--account work] [--max 15]
       [--all] [--page-token t] [--headers List-Id,...] [--body] [--max-body 500]
   gmail inbox | unread | today ["more terms"]   shortcuts, same flags as search
-  gmail thread <account> <threadId>
-  gmail message <account> <messageId>
+  gmail thread <account> <threadId> [--max-body 500]
+  gmail message <account> <messageId> [more ids...] [--max-body 500]
   gmail attachment <account> <messageId> <attachmentId> <filename> <dir>
+  gmail attachments <account> <messageId|threadId> <dir> [--match "*.pdf"]
+  gmail raw <account> <messageId> [--out file.eml]
   gmail draft <account> --to a@b.com [--cc ..] [--bcc ..] --subject "..." --body-file draft.txt
   gmail draft <account> --reply <messageId> --body-file draft.txt
       add --attach file.pdf to attach a file; repeat it for more (25 MB in total)
@@ -16,8 +18,10 @@ It makes drafts only. It has no send command: you send drafts in Gmail.
       [--attach file]... [--remove-attach filename]...
       edits in place: anything you don't pass stays as it is
   gmail drafts <account> [--max 15]
+  gmail draft-show <account> <draftId>
   gmail delete-draft <account> <draftId>      deletes it for good
   gmail link [email]
+  gmail unlink <account> [--keep-access]     cancels the login at Google and removes it here
 
 Search covers every account unless you name one with --account.
 An account can be the full address or a unique part of it, like "work".

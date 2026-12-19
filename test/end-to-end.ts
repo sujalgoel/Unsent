@@ -5,7 +5,7 @@
 // directly if anything failed first). It never sends.
 // Usage: npm run test:live -- [account]
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { listAccounts, resolveAccount } from '../src/config/index.ts';
@@ -168,6 +168,49 @@ try {
 			headerValue(second.message, 'In-Reply-To') !== '' &&
 			second.message.threadId === target.threadId,
 		'body, reply headers and thread kept when not passed',
+	);
+
+	// draft-show and downloading every attachment of the draft's message
+	const shown = run('draft-show', email, draft.draftId) as {
+		attachments: { filename: string }[];
+		link: string;
+		messageId: string;
+	};
+	check(
+		names(shown.attachments) === 'bytes.bin,résumé.pdf' &&
+			shown.link.includes('#all/'),
+		'draft-show lists the attachments and a thread link',
+	);
+	const outDir = join(dir, 'out');
+	const all = run('attachments', email, shown.messageId, outDir) as {
+		files: { saved: string }[];
+	};
+	check(
+		all.files.length === 2 &&
+			readFileSync(join(outDir, 'bytes.bin')).equals(bytes),
+		'attachments downloads every file, byte for byte',
+	);
+	const pdfOnly = run(
+		'attachments',
+		email,
+		shown.messageId,
+		join(dir, 'pdf'),
+		'--match',
+		'*.PDF',
+	) as {
+		files: { saved: string }[];
+	};
+	check(
+		pdfOnly.files.length === 1 &&
+			pdfOnly.files[0]?.saved.endsWith('résumé.pdf') === true,
+		'attachments --match keeps only matching names (case-insensitive)',
+	);
+	const again = run('attachments', email, shown.messageId, outDir) as {
+		files: { saved: string }[];
+	};
+	check(
+		again.files.some((f) => f.saved.endsWith('bytes (2).bin')),
+		'a second download does not overwrite the first',
 	);
 
 	run('update-draft', email, draft.draftId, '--body', 'updated text');
