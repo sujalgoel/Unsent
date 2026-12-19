@@ -2,7 +2,7 @@ import { resolveAccount } from '../config/index.ts';
 import { gmailRequest } from '../api/index.ts';
 import { headerValue, extractContent } from '../mail/index.ts';
 import type { Account, Flags, GmailMessage } from '../types/index.ts';
-import { limitFromFlag } from './limit-from-flag.ts';
+import { limitFromFlag } from '../flags/index.ts';
 
 const MAX_DRAFTS = 50;
 

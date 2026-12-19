@@ -16,8 +16,12 @@ import {
 	extractContent,
 	headerValue,
 } from '../src/mail/index.ts';
-import { gmailRequest } from '../src/api/index.ts';
-import { limitFromFlag } from '../src/commands/index.ts';
+import { fetchWithRetry, gmailRequest } from '../src/api/index.ts';
+import { limitFromFlag } from '../src/flags/index.ts';
+import { threadUrl, trimBody } from '../src/mail/index.ts';
+import { mapLimit } from '../src/util/index.ts';
+import { searchOptionsFromFlags } from '../src/search/index.ts';
+import { resolveAccount } from '../src/config/index.ts';
 import type { Account, GmailMessage, GmailPart } from '../src/types/index.ts';
 
 const b64 = (s: string): string => Buffer.from(s).toString('base64url');
@@ -204,4 +208,111 @@ await test('attachments over 25 MB or 50 files are refused', () => {
 	assert.throws(() => {
 		assertAttachmentsFit(51, 1);
 	}, /Too many/);
+});
+
+// A fake fetch that answers from a list of responses, counting the calls.
+function fakeFetch(...answers: (Response | Error)[]) {
+	const real = globalThis.fetch;
+	let calls = 0;
+	globalThis.fetch = (() => {
+		const a = answers[Math.min(calls++, answers.length - 1)];
+		return a instanceof Error ? Promise.reject(a) : Promise.resolve(a);
+	}) as typeof fetch;
+	return { calls: () => calls, restore: () => (globalThis.fetch = real) };
+}
+const ok = () => new Response('{"ok":1}', { status: 200 });
+const limited = () =>
+	new Response('slow down', {
+		status: 429,
+		headers: { 'retry-after': '0.01' },
+	});
+
+await test('fetchWithRetry retries a 429 and a dropped connection, then succeeds', async () => {
+	const f = fakeFetch(limited(), new TypeError('socket hang up'), ok());
+	try {
+		const res = await fetchWithRetry('https://x', {});
+		assert.equal(res.status, 200);
+		assert.equal(f.calls(), 3);
+	} finally {
+		f.restore();
+	}
+});
+
+await test('fetchWithRetry stops after 4 tries and does not retry a 404', async () => {
+	const f = fakeFetch(limited(), limited(), limited(), limited(), ok());
+	try {
+		assert.equal((await fetchWithRetry('https://x', {})).status, 429);
+		assert.equal(f.calls(), 4);
+	} finally {
+		f.restore();
+	}
+	const g = fakeFetch(new Response('no', { status: 404 }), ok());
+	try {
+		assert.equal((await fetchWithRetry('https://x', {})).status, 404);
+		assert.equal(g.calls(), 1);
+	} finally {
+		g.restore();
+	}
+});
+
+await test('mapLimit keeps order and never runs more than the limit at once', async () => {
+	let running = 0,
+		peak = 0;
+	const out = await mapLimit([1, 2, 3, 4, 5, 6, 7], 3, async (n) => {
+		running++;
+		peak = Math.max(peak, running);
+		await new Promise((r) => setTimeout(r, 5 * (8 - n)));
+		running--;
+		return n * 10;
+	});
+	assert.deepEqual(out, [10, 20, 30, 40, 50, 60, 70]);
+	assert.ok(peak <= 3);
+});
+
+await test('trimBody and threadUrl', () => {
+	assert.equal(trimBody('hello world', 0), 'hello world');
+	assert.equal(trimBody('hello world', 5), 'hello …[6 more characters]');
+	assert.equal(
+		threadUrl('me@x.com', '19abc'),
+		'https://mail.google.com/mail/u/me%40x.com/#all/19abc',
+	);
+});
+
+await test('searchOptionsFromFlags reads paging, headers and body flags', () => {
+	const o = searchOptionsFromFlags(
+		parseArgs([
+			'search',
+			'q',
+			'--all',
+			'--headers',
+			'List-Id, X-Foo',
+			'--body',
+			'--max-body',
+			'200',
+			'--max',
+			'500',
+		]).flags,
+	);
+	assert.deepEqual(o, {
+		max: 100,
+		all: true,
+		pageToken: undefined,
+		headers: ['List-Id', 'X-Foo'],
+		body: true,
+		maxBody: 200,
+	});
+});
+
+await test('GMAIL_ACCOUNT picks the default account when none is named', () => {
+	const before = process.env['GMAIL_ACCOUNT'];
+	process.env['GMAIL_ACCOUNT'] = 'nobody-matches-this';
+	try {
+		assert.throws(
+			() => resolveAccount(undefined),
+			/nobody-matches-this|No Gmail accounts/,
+		);
+	} finally {
+		if (before === undefined) delete process.env['GMAIL_ACCOUNT'];
+		else process.env['GMAIL_ACCOUNT'] = before;
+	}
 });

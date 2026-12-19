@@ -12,3 +12,5 @@ export type { ReplyInfo } from './reply-info.ts';
 export type { ComposedDraft } from './composed-draft.ts';
 export type { AttachmentFile } from './attachment-file.ts';
 export type { ExistingDraft } from './existing-draft.ts';
+export type { SearchOptions } from './search-options.ts';
+export type { SearchRow } from './search-row.ts';

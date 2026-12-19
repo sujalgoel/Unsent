@@ -1,17 +1,28 @@
 import type { Account } from '../types/index.ts';
 import { accessToken } from './access-token.ts';
-import { requestTimeoutMs } from './request-timeout.ts';
+import { ApiError } from './api-error.ts';
+import { fetchWithRetry } from './fetch-with-retry.ts';
 
 const API = 'https://gmail.googleapis.com/gmail/v1/users/me';
 
 interface RequestOptions {
-	method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
-	query?: Record<string, string>;
+	method?: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
+	query?: Record<string, string | string[]>;
 	body?: unknown;
+	raw?: boolean; // return the response text instead of parsed JSON
 }
 
-// One Gmail API call, typed by the caller. Any send path is refused here,
-// before it reaches Google.
+// Query string; an array value repeats the key (metadataHeaders=a&metadataHeaders=b).
+function queryString(query: RequestOptions['query']): string {
+	if (!query) return '';
+	const q = new URLSearchParams();
+	for (const [k, v] of Object.entries(query))
+		for (const item of Array.isArray(v) ? v : [v]) q.append(k, item);
+	return `?${q}`;
+}
+
+// One Gmail API call, typed by the caller, retried on rate limits. Any send
+// path is refused here, before it reaches Google.
 export async function gmailRequest<T = unknown>(
 	account: Account,
 	path: string,
@@ -20,22 +31,22 @@ export async function gmailRequest<T = unknown>(
 	if (/\/send\b/.test(path))
 		throw new Error('Sending is not allowed. This tool only makes drafts.');
 	const { method = 'GET', query, body } = options;
-	const search = query ? `?${new URLSearchParams(query)}` : '';
 	const headers: Record<string, string> = {
 		authorization: `Bearer ${await accessToken(account)}`,
 	};
 	if (body !== undefined) headers['content-type'] = 'application/json';
-	const res = await fetch(`${API}${path}${search}`, {
+	const res = await fetchWithRetry(`${API}${path}${queryString(query)}`, {
 		method,
 		headers,
 		...(body !== undefined ? { body: JSON.stringify(body) } : {}),
-		signal: AbortSignal.timeout(requestTimeoutMs),
 	});
 	if (!res.ok) {
 		const text = (await res.text()).slice(0, 300);
-		throw new Error(
+		throw new ApiError(
 			`${account.email} ${method} ${path}: ${res.status} ${text}`,
+			res.status,
 		);
 	}
+	if (options.raw) return (await res.text()) as T;
 	return (res.status === 204 ? {} : await res.json()) as T;
 }

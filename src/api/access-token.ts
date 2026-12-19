@@ -1,6 +1,6 @@
 import { readClient } from '../config/index.ts';
 import type { Account } from '../types/index.ts';
-import { requestTimeoutMs } from './request-timeout.ts';
+import { fetchWithRetry } from './fetch-with-retry.ts';
 
 interface TokenResponse {
 	access_token?: string;
@@ -15,7 +15,7 @@ export async function accessToken(account: Account): Promise<string> {
 	const hit = cache.get(account.email);
 	if (hit && hit.expires > Date.now() + 60_000) return hit.token;
 	const client = readClient();
-	const res = await fetch('https://oauth2.googleapis.com/token', {
+	const res = await fetchWithRetry('https://oauth2.googleapis.com/token', {
 		method: 'POST',
 		headers: { 'content-type': 'application/x-www-form-urlencoded' },
 		body: new URLSearchParams({
@@ -24,7 +24,6 @@ export async function accessToken(account: Account): Promise<string> {
 			refresh_token: account.refresh_token,
 			grant_type: 'refresh_token',
 		}),
-		signal: AbortSignal.timeout(requestTimeoutMs),
 	});
 	const json = (await res.json().catch(() => ({}))) as TokenResponse;
 	if (!json.access_token)

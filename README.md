@@ -65,23 +65,26 @@ Repeat `gmail link` for each account. Logins are stored in `~/.config/gmail/acco
 
 ## Commands
 
-| Command                                                                       | What it does                                                                                                          |
-| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `gmail accounts`                                                              | List linked accounts                                                                                                  |
-| `gmail search "<query>" [--account a] [--max 15]`                             | Gmail search syntax (`from:`, `subject:`, `has:attachment`, `newer_than:7d`, …). No `--account` searches all of them. |
-| `gmail thread <account> <threadId>`                                           | Full conversation with plain-text bodies and attachment list                                                          |
-| `gmail message <account> <messageId>`                                         | One message in full                                                                                                   |
-| `gmail attachment <account> <messageId> <attachmentId> <filename> <dir>`      | Save an attachment                                                                                                    |
-| `gmail draft <account> --to a@b.com --subject "…" --body-file f.txt`          | New draft (`--cc`, `--bcc`, `--body "…"` also work)                                                                   |
-| `gmail draft <account> --reply <messageId> --body-file f.txt`                 | Reply draft inside that thread; recipient and subject are filled in                                                   |
-| `gmail draft … --attach a.pdf --attach b.png`                                 | Attach files to either kind of draft (up to 25 MB in total)                                                           |
-| `gmail update-draft <account> <draftId> [--to/--subject/--body-file …]`       | Edit a draft in place; anything you don't pass stays as it is, including its thread                                   |
-| `gmail update-draft <account> <draftId> --attach c.pdf --remove-attach a.pdf` | Add files to, or take files off, an existing draft                                                                    |
-| `gmail drafts <account>`                                                      | List drafts with their attachments                                                                                    |
-| `gmail delete-draft <account> <draftId>`                                      | Delete a draft for good                                                                                               |
-| `gmail link [email]`                                                          | Link another account                                                                                                  |
+| Command                                                                       | What it does                                                                                                                                                                   |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `gmail accounts`                                                              | List linked accounts                                                                                                                                                           |
+| `gmail search "<query>" [--account a] [--max 15]`                             | Gmail search syntax (`from:`, `subject:`, `has:attachment`, `newer_than:7d`, …). No `--account` searches all of them. Each result has a `link` that opens the thread in Gmail. |
+| `gmail search … --all` / `--page-token <t>`                                   | Every page (up to 2,000 per account), or the next page; the token comes back in the results (use with `--account`)                                                             |
+| `gmail search … --headers List-Id,Message-ID --body --max-body 500`           | Add extra headers, the message text, and trim long bodies                                                                                                                      |
+| `gmail inbox` / `gmail unread` / `gmail today` `["more terms"]`               | Shortcuts for the common searches, with the same flags                                                                                                                         |
+| `gmail thread <account> <threadId>`                                           | Full conversation with plain-text bodies and attachment list                                                                                                                   |
+| `gmail message <account> <messageId>`                                         | One message in full                                                                                                                                                            |
+| `gmail attachment <account> <messageId> <attachmentId> <filename> <dir>`      | Save an attachment                                                                                                                                                             |
+| `gmail draft <account> --to a@b.com --subject "…" --body-file f.txt`          | New draft (`--cc`, `--bcc`, `--body "…"` also work)                                                                                                                            |
+| `gmail draft <account> --reply <messageId> --body-file f.txt`                 | Reply draft inside that thread; recipient and subject are filled in                                                                                                            |
+| `gmail draft … --attach a.pdf --attach b.png`                                 | Attach files to either kind of draft (up to 25 MB in total)                                                                                                                    |
+| `gmail update-draft <account> <draftId> [--to/--subject/--body-file …]`       | Edit a draft in place; anything you don't pass stays as it is, including its thread                                                                                            |
+| `gmail update-draft <account> <draftId> --attach c.pdf --remove-attach a.pdf` | Add files to, or take files off, an existing draft                                                                                                                             |
+| `gmail drafts <account>`                                                      | List drafts with their attachments                                                                                                                                             |
+| `gmail delete-draft <account> <draftId>`                                      | Delete a draft for good                                                                                                                                                        |
+| `gmail link [email]`                                                          | Link another account                                                                                                                                                           |
 
-`<account>` can be the full address or any unique part of it (`work`, `personal`). Output is JSON; add `--text` for a readable view. Every draft created or updated is logged to `~/.config/gmail/activity.log`.
+`<account>` can be the full address or any unique part of it (`work`, `personal`). Set `GMAIL_ACCOUNT=work` to use that account whenever you don't name one. Calls to Google are retried with backoff when Google rate-limits you or has a hiccup. Output is JSON; add `--text` for a readable view. Every draft created or updated is logged to `~/.config/gmail/activity.log`.
 
 ## Test
 

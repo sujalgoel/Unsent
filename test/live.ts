@@ -1,0 +1,16 @@
+// Runs every live test file against one account, one after another.
+// Usage: npm run test:live -- [account]
+import { spawnSync } from 'node:child_process';
+
+const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
+const files = ['end-to-end', 'end-to-end-search'];
+let failed = false;
+for (const f of files) {
+	console.log(`\n# ${f}`);
+	const file = new URL(`./${f}.${ext}`, import.meta.url).pathname;
+	const r = spawnSync('node', [file, ...process.argv.slice(2)], {
+		stdio: 'inherit',
+	});
+	if (r.status !== 0) failed = true;
+}
+process.exitCode = failed ? 1 : 0;

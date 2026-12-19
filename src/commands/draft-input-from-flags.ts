@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import type { DraftInput, Flags } from '../types/index.ts';
-import { flagList } from './flag-list.ts';
-import { flagText } from './flag-text.ts';
+import { flagList, flagText } from '../flags/index.ts';
 
 // Draft fields from the command-line flags. The body comes from --body-file
 // (keeps quotes and new lines intact) or --body; --attach can be repeated.

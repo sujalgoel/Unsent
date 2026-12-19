@@ -2,6 +2,21 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- **Paging:** `search --all` follows every page (up to 2,000 messages per account), and `--page-token` continues from where a search stopped. The token for the next page comes back in the results.
+- **Thread links:** every message in search, thread and message output has a `link` that opens the thread in Gmail, in the right account.
+- **More in search results:** `--headers List-Id,Message-ID` adds any headers you name, `--body` adds the message text, and `--max-body <n>` trims long bodies.
+- **Shortcuts:** `gmail inbox`, `gmail unread` and `gmail today`, with the same flags as search.
+- **Default account:** set `GMAIL_ACCOUNT` to use that account whenever you don't name one.
+
+### Changed
+
+- **Retries:** calls to Google are retried up to three times, with backoff, when Google rate-limits you, has a server error or the connection drops. Google's own Retry-After wait is respected.
+- Big searches read at most 8 messages at a time per account, so they don't trip Google's rate limits.
+
 ## [1.1.0] - 2026-12-19
 
 ### Added

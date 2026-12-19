@@ -10,4 +10,7 @@ export interface MessageSummary {
 	subject: string;
 	snippet: string | undefined;
 	labels: string[] | undefined;
+	link: string; // opens the thread in Gmail, in this account
+	headers?: Record<string, string>; // extra headers asked for with --headers
+	body?: string; // the text, when asked for with --body
 }

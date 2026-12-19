@@ -5,3 +5,5 @@ export { extractContent } from './extract-content.ts';
 export { summarizeMessage } from './summarize-message.ts';
 export { fullMessage } from './full-message.ts';
 export { metadataQuery } from './metadata-query.ts';
+export { threadUrl } from './thread-url.ts';
+export { trimBody } from './trim-body.ts';

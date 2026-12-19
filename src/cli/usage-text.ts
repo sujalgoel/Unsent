@@ -4,6 +4,8 @@ It makes drafts only. It has no send command: you send drafts in Gmail.
 
   gmail accounts
   gmail search "<gmail query>" [--account work] [--max 15]
+      [--all] [--page-token t] [--headers List-Id,...] [--body] [--max-body 500]
+  gmail inbox | unread | today ["more terms"]   shortcuts, same flags as search
   gmail thread <account> <threadId>
   gmail message <account> <messageId>
   gmail attachment <account> <messageId> <attachmentId> <filename> <dir>

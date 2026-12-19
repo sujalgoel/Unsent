@@ -1,6 +1,7 @@
 import type { CommandHandler } from '../types/index.ts';
 import { accountsCommand } from './accounts-command.ts';
 import { searchCommand } from './search-command.ts';
+import { shortcutCommand } from './shortcut-command.ts';
 import { threadCommand } from './thread-command.ts';
 import { messageCommand } from './message-command.ts';
 import { attachmentCommand } from './attachment-command.ts';
@@ -14,6 +15,9 @@ import { linkCommand } from './link-command.ts';
 export const commandTable: Readonly<Record<string, CommandHandler>> = {
 	accounts: accountsCommand,
 	search: searchCommand,
+	inbox: shortcutCommand('inbox'),
+	unread: shortcutCommand('unread'),
+	today: shortcutCommand('today'),
 	thread: threadCommand,
 	message: messageCommand,
 	attachment: attachmentCommand,

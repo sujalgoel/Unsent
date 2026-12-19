@@ -8,5 +8,6 @@ node_modules/
 dist/
 .DS_Store
 *.nosync/
-# private build plan
+# private build plan and notes
 TODO.md
+BUILD-CONTEXT.md
