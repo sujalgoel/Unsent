@@ -51,6 +51,11 @@ import { exportCommand } from './export-command.ts';
 import { cacheClearCommand } from './cache-clear-command.ts';
 import { notmuchSyncCommand } from './notmuch-sync-command.ts';
 import { summarizeCommand } from './summarize-command.ts';
+import { contactsCommand } from './contacts-command.ts';
+import { calendarsCommand } from './calendars-command.ts';
+import { eventsCommand } from './events-command.ts';
+import { eventAddCommand } from './event-add-command.ts';
+import { eventDeleteCommand } from './event-delete-command.ts';
 
 // Command name -> handler(positionalArgs, flags). There is no send command.
 export const commandTable: Readonly<Record<string, CommandHandler>> = {
@@ -115,6 +120,11 @@ export const commandTable: Readonly<Record<string, CommandHandler>> = {
 	'cache-clear': cacheClearCommand,
 	'notmuch-sync': notmuchSyncCommand,
 	summarize: summarizeCommand,
+	contacts: contactsCommand,
+	calendars: calendarsCommand,
+	events: eventsCommand,
+	'event-add': eventAddCommand,
+	'event-delete': eventDeleteCommand,
 	draft: draftCommand,
 	'update-draft': updateDraftCommand,
 	drafts: draftsCommand,

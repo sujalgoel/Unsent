@@ -7,11 +7,12 @@ import { readPastedCode } from './read-pasted-code.ts';
 import { exchangeCode } from './exchange-code.ts';
 import { fetchProfile } from './fetch-profile.ts';
 import { copyToClipboard } from './copy-to-clipboard.ts';
-import { scopeUrl } from './scope-url.ts';
+import { EXTRA_SCOPES, scopeUrl } from './scope-url.ts';
 
 export interface LinkOptions {
 	readOnly: boolean; // gmail.readonly instead of gmail.modify
 	manual: boolean; // sign in on another device and paste the address back
+	extras: string[]; // optional Google access: contacts, calendar
 }
 
 interface SignIn {
@@ -19,7 +20,14 @@ interface SignIn {
 	redirectUri: string;
 	hint: string | undefined;
 	scope: 'modify' | 'readonly';
+	extras: string[];
 }
+
+// The extras Google actually granted (a person can untick boxes).
+const granted = (extras: string[], scopes: string) =>
+	extras.filter((e) =>
+		(EXTRA_SCOPES[e] ?? []).every((s) => scopes.split(' ').includes(s)),
+	);
 
 const howTo = (manual: boolean, copied: string, url: string) =>
 	manual
@@ -38,7 +46,7 @@ async function signIn(
 		s.clientId,
 		s.redirectUri,
 		s.hint,
-		scopeUrl(s.scope),
+		scopeUrl(s.scope, s.extras),
 		state,
 	);
 	const copied = copyToClipboard(url) ? ' (copied to the clipboard)' : '';
@@ -48,6 +56,30 @@ async function signIn(
 		: waitForCode(server, s.redirectUri, state);
 }
 
+// Store the new login with what Google granted, and report it.
+async function save(
+	tokens: Awaited<ReturnType<typeof exchangeCode>>,
+	opt: LinkOptions,
+) {
+	const profile = await fetchProfile(tokens.access_token);
+	const email = profile.emailAddress;
+	const extras = granted(opt.extras, tokens.scope);
+	saveAccount({
+		email,
+		refresh_token: tokens.refresh_token,
+		...(opt.readOnly ? { scope: 'readonly' as const } : {}),
+		...(extras.length ? { extras } : {}),
+	});
+	const accounts = listAccounts().map((a) => a.email);
+	return {
+		linked: email,
+		readOnly: opt.readOnly,
+		extras,
+		messages: profile.messagesTotal,
+		accounts,
+	};
+}
+
 // Link one Gmail account through Google sign-in and store its refresh token.
 export async function linkAccount(hint: string | undefined, opt: LinkOptions) {
 	const client = readClient();
@@ -55,25 +87,18 @@ export async function linkAccount(hint: string | undefined, opt: LinkOptions) {
 	const { server, redirectUri } = await startLoopback();
 	try {
 		const code = await signIn(
-			{ clientId: client.id, redirectUri, hint, scope },
+			{
+				clientId: client.id,
+				redirectUri,
+				hint,
+				scope,
+				extras: opt.extras,
+			},
 			server,
 			opt.manual,
 		);
 		const tokens = await exchangeCode(client, code, redirectUri, scope);
-		const profile = await fetchProfile(tokens.access_token);
-		const email = profile.emailAddress;
-		saveAccount({
-			email,
-			refresh_token: tokens.refresh_token,
-			...(opt.readOnly ? { scope } : {}),
-		});
-		const accounts = listAccounts().map((a) => a.email);
-		return {
-			linked: email,
-			readOnly: opt.readOnly,
-			messages: profile.messagesTotal,
-			accounts,
-		};
+		return await save(tokens, opt);
 	} finally {
 		server.close();
 	}

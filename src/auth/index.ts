@@ -8,4 +8,4 @@ export { linkAccount } from './link-account.ts';
 export { revokeToken } from './revoke-token.ts';
 export { codeFromRedirect } from './code-from-redirect.ts';
 export { serviceAssertion, readServiceKey } from './service-token.ts';
-export { scopeUrl } from './scope-url.ts';
+export { scopeUrl, EXTRA_SCOPES } from './scope-url.ts';

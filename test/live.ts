@@ -15,6 +15,8 @@ const files = [
 	'end-to-end-auth',
 	'end-to-end-backup',
 	'end-to-end-notmuch',
+	'end-to-end-settings',
+	'end-to-end-google',
 ];
 let failed = false;
 for (const f of files) {

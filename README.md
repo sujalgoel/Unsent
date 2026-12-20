@@ -172,6 +172,19 @@ A whole-mailbox backup that has run before asks Gmail's history what changed, so
 
 **notmuch:** `gmail notmuch-sync <account> ~/Mail/work [--query "<search>"]` keeps a maildir and a notmuch database in step with Gmail, both ways: labels become tags (starred is `flagged`, trash is `deleted`, your labels keep their names), and tags you change in notmuch go back up as labels. It uses its own notmuch config inside that folder, so your main notmuch setup is untouched.
 
+### Contacts and calendar
+
+Link with extra access first: `gmail link <account> --with contacts,calendar` (and enable the People API and Google Calendar API in your Cloud project).
+
+```sh
+gmail contacts work "Divya"                    # names and addresses, from contacts and everyone you've emailed
+gmail events work --days 14                    # upcoming events
+gmail event-add work --title "Dentist" --start "2027-01-05 15:00" --location "Clinic"
+gmail event-delete work <eventId>
+```
+
+Events are added without guests and changed with `sendUpdates=none`, so no invitation or update email ever goes out.
+
 ### Thread summaries
 
 `gmail summarize <account> <threadId>` gives a short summary, the action items, and whether you owe anyone a reply. It uses Claude with your own Anthropic credentials: `ant auth login`, or set `ANTHROPIC_API_KEY`. Only that thread's text is sent. `--last 5` limits it to the latest messages, `--model` (or `GMAIL_SUMMARY_MODEL`) picks another model.

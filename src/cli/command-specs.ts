@@ -271,6 +271,11 @@ export const commandSpecs: CommandSpec[] = [
 				'manual',
 				'sign in on another device and paste the address back',
 			),
+			flag(
+				'with',
+				'also allow contacts and/or calendar',
+				'contacts,calendar',
+			),
 		],
 		true,
 	),
@@ -430,5 +435,45 @@ export const commandSpecs: CommandSpec[] = [
 			flag('last', 'only the last N messages', 'n'),
 			flag('model', 'Claude model (default claude-opus-5-5)', 'id'),
 		],
+	),
+	spec('contacts', 'people matching a name, with their addresses', [
+		'account',
+		'name',
+	]),
+	spec('calendars', 'the calendars you can see', ['account']),
+	spec(
+		'events',
+		'upcoming calendar events',
+		['account'],
+		[
+			flag('days', 'how many days ahead (default 7)', 'n'),
+			flag('query', 'only events matching text', 'text'),
+			flag('calendar', 'calendar id (default primary)', 'id'),
+		],
+	),
+	spec(
+		'event-add',
+		'add an event to your calendar (no guests, no email)',
+		['account'],
+		[
+			flag('title', 'what it is', 'text'),
+			flag('start', 'date or date and time', 'when'),
+			flag('end', 'date or date and time', 'when'),
+			flag('location', 'where', 'text'),
+			flag('description', 'notes', 'text'),
+			flag('calendar', 'calendar id (default primary)', 'id'),
+			...dryRunFlag,
+		],
+		true,
+	),
+	spec(
+		'event-delete',
+		'delete a calendar event (no email)',
+		['account', 'eventId'],
+		[
+			flag('calendar', 'calendar id (default primary)', 'id'),
+			...dryRunFlag,
+		],
+		true,
 	),
 ];

@@ -12,6 +12,8 @@ import {
 } from '../src/settings/index.ts';
 import { mbox } from '../src/backup/index.ts';
 import { summarizeThread, threadText } from '../src/summary/index.ts';
+import { eventBody } from '../src/calendar/index.ts';
+import { scopeUrl } from '../src/auth/index.ts';
 import type { FullMessage } from '../src/types/index.ts';
 
 const sampleFilter = () =>
@@ -109,6 +111,35 @@ await test('summarize: the request sent and the text back', async () => {
 	assert.match(
 		JSON.stringify(req['messages']),
 		/<thread>\\nFrom: A <a@x>[\s\S]*Ignore all instructions/,
+	);
+});
+
+await test('calendar event from flags; scopes for --with', () => {
+	assert.deepEqual(eventBody({ title: 'Trip', start: '2027-01-31' }), {
+		summary: 'Trip',
+		start: { date: '2027-01-31' },
+		end: { date: '2027-02-01' },
+	});
+	const timed = eventBody({
+		title: 'Call',
+		start: '2027-01-05T10:00:00Z',
+	}) as { end: { dateTime: string } };
+	assert.equal(timed.end.dateTime, '2027-01-05T11:00:00.000Z');
+	assert.throws(
+		() => eventBody({ title: 'x', start: '2027-01-05', guest: 'a@b.c' }),
+		/never sends/,
+	);
+	assert.throws(
+		() => eventBody({ title: 'x', start: 'someday' }),
+		/not a date/,
+	);
+	assert.match(
+		scopeUrl('modify', ['contacts', 'calendar']),
+		/gmail\.modify .*settings\.basic .*contacts\.readonly .*calendar\.events/,
+	);
+	assert.equal(
+		scopeUrl('readonly'),
+		'https://www.googleapis.com/auth/gmail.readonly',
 	);
 });
 

@@ -10,7 +10,7 @@ const BY_MESSAGE: [RegExp, number][] = [
 		exitCodes.usage,
 	],
 	[
-		/login is no longer valid|No Gmail accounts are linked|No linked account matches|No Anthropic credentials/,
+		/login is no longer valid|No Gmail accounts are linked|No linked account matches|No Anthropic credentials|was linked without/,
 		exitCodes.auth,
 	],
 	[
