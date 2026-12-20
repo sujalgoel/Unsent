@@ -206,4 +206,34 @@ export const commandSpecs: CommandSpec[] = [
 		],
 	),
 	spec('profile', 'address, totals and history id', ['account']),
+	spec(
+		'watch',
+		'wait for new mail matching a search',
+		['query'],
+		[
+			flag('account', 'only this account (default: all)', 'account'),
+			flag(
+				'timeout',
+				'give up after this long (default 30m, max 24h)',
+				'duration',
+			),
+			flag(
+				'interval',
+				'how often to check (default 30s, min 5s)',
+				'duration',
+			),
+			flag('stream', 'keep going and print each match as a JSON line'),
+		],
+	),
+	spec(
+		'push-start',
+		'have Gmail notify a Pub/Sub topic on new mail',
+		['account'],
+		[
+			flag('topic', 'projects/<project>/topics/<topic>', 'topic'),
+			flag('label', 'only changes in this label', 'label', true),
+		],
+		true,
+	),
+	spec('push-stop', 'stop Pub/Sub notifications', ['account'], [], true),
 ];

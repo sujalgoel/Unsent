@@ -17,3 +17,4 @@ export type { SearchRow } from './search-row.ts';
 export type { SendAs } from './send-as.ts';
 export type { GmailLabel } from './gmail-label.ts';
 export type { CommandSpec, FlagSpec } from './command-spec.ts';
+export type { WatchOptions } from './watch-options.ts';

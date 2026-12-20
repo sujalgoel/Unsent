@@ -2,6 +2,7 @@
 import { commandSpecs } from '../cli/command-specs.ts';
 import { commandTable } from '../commands/command-table.ts';
 import type { Flags } from '../types/index.ts';
+import { mcpFlag } from './mcp-flag.ts';
 
 // Commands an agent may not run: they need a person (browser sign-in), give
 // up a login, or are about the CLI itself.
@@ -25,7 +26,7 @@ export async function callTool(
 		throw new Error(`Unknown tool ${name}`);
 	const args = Array.isArray(input['args']) ? input['args'].map(String) : [];
 	const flags: Flags = {};
-	for (const f of spec.flags) {
+	for (const f of spec.flags.filter(mcpFlag)) {
 		const v = input[f.name];
 		if (v === true) flags[f.name] = true;
 		else if (Array.isArray(v)) flags[f.name] = v.map(String);

@@ -30,6 +30,9 @@ import { topSendersCommand } from './top-senders-command.ts';
 import { statsCommand } from './stats-command.ts';
 import { sizeCommand } from './size-command.ts';
 import { profileCommand } from './profile-command.ts';
+import { watchCommand } from './watch-command.ts';
+import { pushStartCommand } from './push-start-command.ts';
+import { pushStopCommand } from './push-stop-command.ts';
 
 // Command name -> handler(positionalArgs, flags). There is no send command.
 export const commandTable: Readonly<Record<string, CommandHandler>> = {
@@ -72,6 +75,9 @@ export const commandTable: Readonly<Record<string, CommandHandler>> = {
 	stats: statsCommand,
 	size: sizeCommand,
 	profile: profileCommand,
+	watch: watchCommand,
+	'push-start': pushStartCommand,
+	'push-stop': pushStopCommand,
 	draft: draftCommand,
 	'update-draft': updateDraftCommand,
 	drafts: draftsCommand,

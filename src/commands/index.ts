@@ -30,4 +30,7 @@ export { topSendersCommand } from './top-senders-command.ts';
 export { statsCommand } from './stats-command.ts';
 export { sizeCommand } from './size-command.ts';
 export { profileCommand } from './profile-command.ts';
+export { watchCommand } from './watch-command.ts';
+export { pushStartCommand } from './push-start-command.ts';
+export { pushStopCommand } from './push-stop-command.ts';
 export { commandTable } from './command-table.ts';

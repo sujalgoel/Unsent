@@ -117,6 +117,17 @@ gmail search "is:unread from:boss" --account work | jq -r '.[].id' | gmail star 
 
 `<account>` can be the full address or any unique part of it (`work`, `personal`). Set `GMAIL_ACCOUNT=work` to use that account whenever you don't name one. Calls to Google are retried with backoff when Google rate-limits you or has a hiccup. Every change (drafts, labels, archiving, trash) is logged to `~/.config/gmail/activity.log`.
 
+### Watching for new mail
+
+`gmail watch "<search>"` waits for new mail matching the search, on every account or one with `--account`, then prints it and exits `0`. It gives up after `--timeout` (default `30m`, at most `24h`) with exit code `7`. Each check (every `--interval`, default `30s`) is one small call to Gmail's history; the search only runs when something new arrived, and mail that was already there never counts.
+
+```sh
+gmail watch "from:client@example.com" --timeout 2h && say "client replied"
+gmail watch "is:unread in:inbox" --stream --timeout 8h | while read -r m; do echo "$m" | jq -r .subject; done
+```
+
+`--stream` keeps going and prints each new match as one JSON line. For server-side push instead of checking, `gmail push-start <account> --topic projects/<p>/topics/<t> [--label INBOX]` has Gmail notify a Google Cloud Pub/Sub topic (grant `gmail-api-push@system.gserviceaccount.com` publish rights on it first; Gmail stops after 7 days unless you run it again), and `gmail push-stop <account>` ends it.
+
 ### Analytics
 
 | Command                                                                    | What it does                                                                                     |
@@ -142,7 +153,7 @@ Every command takes these:
 | `--safe`                                      | Strips hidden characters and wraps email text in markers, so an AI agent can't take an email for instructions |
 | `--dry-run`                                   | On anything that changes something: show what would happen, change nothing                                    |
 
-Exit codes: `0` ok, `1` other error, `2` usage, `3` login missing or expired, `4` not found, `5` still rate-limited after retries, `6` Google-side error.
+Exit codes: `0` ok, `1` other error, `2` usage, `3` login missing or expired, `4` not found, `5` still rate-limited after retries, `6` Google-side error, `7` a `watch` timed out.
 
 ```sh
 gmail search "has:attachment newer_than:7d" --format csv --fields account,from,subject > attachments.csv

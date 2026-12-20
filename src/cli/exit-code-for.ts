@@ -18,6 +18,7 @@ export function exitCodeFor(e: unknown): number {
 		return exitCodes.error;
 	}
 	const msg = e instanceof Error ? e.message : String(e);
+	if (msg.startsWith('Timed out')) return exitCodes.timeout;
 	if (USAGE.test(msg)) return exitCodes.usage;
 	if (AUTH.test(msg)) return exitCodes.auth;
 	if (NOT_FOUND.test(msg)) return exitCodes.notFound;

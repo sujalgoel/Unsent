@@ -39,7 +39,8 @@ import { formatYaml, renderOutput, safeOutput } from '../src/output/index.ts';
 import { commandSpecs, exitCodeFor, exitCodes } from '../src/cli/index.ts';
 import { commandTable } from '../src/commands/index.ts';
 import { handleRequest } from '../src/mcp/index.ts';
-import { splitWords } from '../src/util/index.ts';
+import { parseDuration, splitWords } from '../src/util/index.ts';
+import { toolFromSpec } from '../src/mcp/tool-from-spec.ts';
 import { humanBytes, rankSenders } from '../src/analytics/index.ts';
 import type {
 	Account,
@@ -686,4 +687,29 @@ await test('humanBytes', () => {
 	assert.equal(humanBytes(1536), '1.50 KB');
 	assert.equal(humanBytes(25 * 1024 * 1024), '25.0 MB');
 	assert.equal(humanBytes(3 * 1024 ** 3), '3.00 GB');
+});
+
+await test('parseDuration', () => {
+	assert.equal(parseDuration('45'), 45_000);
+	assert.equal(parseDuration('45s'), 45_000);
+	assert.equal(parseDuration('30m'), 1_800_000);
+	assert.equal(parseDuration('1h30m'), 5_400_000);
+	assert.equal(parseDuration('2d'), 172_800_000);
+	assert.throws(() => parseDuration('soon'), /not a duration/);
+	assert.throws(() => parseDuration('5 minutes'), /not a duration/);
+});
+
+await test('watch: a timeout exits 7, and MCP does not offer --stream', () => {
+	assert.equal(
+		exitCodeFor(new Error('Timed out after 30s with no new mail')),
+		7,
+	);
+	assert.equal(
+		exitCodeFor(new Error('--timeout/--interval: "x" is not a duration')),
+		2,
+	);
+	const spec = commandSpecs.find((s) => s.name === 'watch');
+	assert.ok(spec?.flags.some((f) => f.name === 'stream'));
+	const props = spec ? toolFromSpec(spec).inputSchema.properties : {};
+	assert.ok('timeout' in props && !('stream' in props));
 });

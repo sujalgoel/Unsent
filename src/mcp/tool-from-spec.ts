@@ -1,4 +1,5 @@
 import type { CommandSpec, FlagSpec } from '../types/index.ts';
+import { mcpFlag } from './mcp-flag.ts';
 
 const DESTRUCTIVE = new Set([
 	'trash',
@@ -31,7 +32,7 @@ export function toolFromSpec(s: CommandSpec) {
 				: 'No positional arguments',
 		},
 	};
-	for (const f of s.flags) properties[f.name] = flagSchema(f);
+	for (const f of s.flags.filter(mcpFlag)) properties[f.name] = flagSchema(f);
 	return {
 		name: s.name.replace(/-/g, '_'),
 		description: `${s.summary}. Never sends email.`,

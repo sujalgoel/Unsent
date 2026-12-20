@@ -42,6 +42,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - **`gmail stats <account>`** gives totals for the mailbox, Gmail's own folders and every label.
 - **`gmail size <account>`** shows how much space mail takes: exact for the messages read, with the average, the biggest, and an estimate for the whole mailbox.
 - **`gmail profile <account>`** shows the address, total messages and threads, and the history id.
+- **`gmail watch "<search>"`** waits for new mail matching a search and exits when it arrives (`--timeout`, `--interval`, exit code 7 on timeout). It checks Gmail's history, so it costs one small call per check; `--stream` prints every new match as a JSON line instead of stopping.
+- **`gmail push-start` / `push-stop`** turn Gmail's Pub/Sub push notifications on and off for an account.
 
 ### Fixed
 
