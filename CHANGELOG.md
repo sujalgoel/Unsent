@@ -59,6 +59,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - **`gmail export`** writes matching mail as an mbox file or `.eml` files.
 - **`search --cache 5m`** reuses a recent search's result; `gmail cache-clear` empties the cache.
 - **`gmail notmuch-sync`** keeps a maildir and notmuch in step with Gmail both ways: labels become tags, and tags changed in notmuch go back as labels.
+- **`gmail summarize <account> <threadId>`** gives a short summary of a thread, its action items and whether you owe a reply, using Claude with your own Anthropic credentials (`ant auth login` or `ANTHROPIC_API_KEY`). Only that thread's text is sent, marked as untrusted. `--last N` limits it to the latest messages; `--model` picks another model.
 - **Packaging:** a Dockerfile, a single-binary build (`scripts/build-binary.ts`, Node's single executable support), `install.sh` that checks the binary's SHA-256 before installing, a Homebrew formula, and a release workflow that builds binaries for macOS, Linux and Windows on each version tag.
 
 ### Fixed

@@ -422,4 +422,13 @@ export const commandSpecs: CommandSpec[] = [
 		],
 		true,
 	),
+	spec(
+		'summarize',
+		'summary, action items and who owes a reply (your Anthropic key)',
+		['account', 'threadId'],
+		[
+			flag('last', 'only the last N messages', 'n'),
+			flag('model', 'Claude model (default claude-opus-5-5)', 'id'),
+		],
+	),
 ];

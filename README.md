@@ -172,6 +172,10 @@ A whole-mailbox backup that has run before asks Gmail's history what changed, so
 
 **notmuch:** `gmail notmuch-sync <account> ~/Mail/work [--query "<search>"]` keeps a maildir and a notmuch database in step with Gmail, both ways: labels become tags (starred is `flagged`, trash is `deleted`, your labels keep their names), and tags you change in notmuch go back up as labels. It uses its own notmuch config inside that folder, so your main notmuch setup is untouched.
 
+### Thread summaries
+
+`gmail summarize <account> <threadId>` gives a short summary, the action items, and whether you owe anyone a reply. It uses Claude with your own Anthropic credentials: `ant auth login`, or set `ANTHROPIC_API_KEY`. Only that thread's text is sent. `--last 5` limits it to the latest messages, `--model` (or `GMAIL_SUMMARY_MODEL`) picks another model.
+
 ### Analytics
 
 | Command                                                                    | What it does                                                                                     |
