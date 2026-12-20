@@ -21,6 +21,17 @@ function queryString(query: RequestOptions['query']): string {
 	return `?${q}`;
 }
 
+// Stops a call before it reaches Google: any send, and any change from an
+// account linked read-only.
+function refuse(account: Account, path: string, method: string): void {
+	if (/\/send\b/.test(path))
+		throw new Error('Sending is not allowed. This tool only makes drafts.');
+	if (account.scope === 'readonly' && method !== 'GET')
+		throw new Error(
+			`${account.email} is linked read-only, so it can't change anything. Link it again without --read-only to allow that.`,
+		);
+}
+
 // One Gmail API call, typed by the caller, retried on rate limits. Any send
 // path is refused here, before it reaches Google.
 export async function gmailRequest<T = unknown>(
@@ -28,9 +39,8 @@ export async function gmailRequest<T = unknown>(
 	path: string,
 	options: RequestOptions = {},
 ): Promise<T> {
-	if (/\/send\b/.test(path))
-		throw new Error('Sending is not allowed. This tool only makes drafts.');
 	const { method = 'GET', query, body } = options;
+	refuse(account, path, method);
 	const headers: Record<string, string> = {
 		authorization: `Bearer ${await accessToken(account)}`,
 	};

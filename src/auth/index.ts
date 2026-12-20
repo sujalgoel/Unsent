@@ -6,3 +6,6 @@ export { fetchProfile } from './fetch-profile.ts';
 export { copyToClipboard } from './copy-to-clipboard.ts';
 export { linkAccount } from './link-account.ts';
 export { revokeToken } from './revoke-token.ts';
+export { codeFromRedirect } from './code-from-redirect.ts';
+export { serviceAssertion, readServiceKey } from './service-token.ts';
+export { scopeUrl } from './scope-url.ts';

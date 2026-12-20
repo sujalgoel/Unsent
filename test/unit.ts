@@ -1,6 +1,9 @@
 // Offline unit tests: no Gmail account or network needed. Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createVerify, generateKeyPairSync } from 'node:crypto';
+import { codeFromRedirect, serviceAssertion } from '../src/auth/index.ts';
+import { readOnlyReason } from '../src/config/index.ts';
 import { parseArgs } from '../src/cli/index.ts';
 import {
 	assertAttachmentsFit,
@@ -712,4 +715,88 @@ await test('watch: a timeout exits 7, and MCP does not offer --stream', () => {
 	assert.ok(spec?.flags.some((f) => f.name === 'stream'));
 	const props = spec ? toolFromSpec(spec).inputSchema.properties : {};
 	assert.ok('timeout' in props && !('stream' in props));
+});
+
+await test('service account: a signed RS256 JWT acting as the user', () => {
+	const { privateKey, publicKey } = generateKeyPairSync('rsa', {
+		modulusLength: 2048,
+	});
+	const key = {
+		client_email: 'bot@p.iam.gserviceaccount.com',
+		private_key: privateKey.export({ type: 'pkcs8', format: 'pem' }),
+	};
+	const jwt = serviceAssertion(key, 'person@co.com', 1_700_000_000_000);
+	const [h = '', c = '', s = ''] = jwt.split('.');
+	const claims = JSON.parse(Buffer.from(c, 'base64url').toString()) as Record<
+		string,
+		unknown
+	>;
+	assert.deepEqual(JSON.parse(Buffer.from(h, 'base64url').toString()), {
+		alg: 'RS256',
+		typ: 'JWT',
+	});
+	assert.equal(claims['sub'], 'person@co.com');
+	assert.equal(claims['iss'], key.client_email);
+	assert.equal(Number(claims['exp']) - Number(claims['iat']), 3600);
+	assert.ok(
+		createVerify('RSA-SHA256')
+			.update(`${h}.${c}`)
+			.verify(publicKey, Buffer.from(s, 'base64url')),
+	);
+});
+
+await test('codeFromRedirect checks the state', () => {
+	assert.equal(
+		codeFromRedirect('http://127.0.0.1:5/?code=4/abc&state=s1', 's1'),
+		'4/abc',
+	);
+	assert.equal(
+		codeFromRedirect('  4/0AbCdEfGhIjK  ', 's1'),
+		'4/0AbCdEfGhIjK',
+	);
+	assert.throws(
+		() =>
+			codeFromRedirect(
+				'http://127.0.0.1:5/?code=4/abc&state=other',
+				's1',
+			),
+		/different sign-in/,
+	);
+	assert.throws(
+		() =>
+			codeFromRedirect(
+				'http://127.0.0.1:5/?error=access_denied&state=s1',
+				's1',
+			),
+		/access_denied/,
+	);
+});
+
+await test('readOnlyReason: GMAIL_READ_ONLY and GMAIL_ALLOW', () => {
+	assert.equal(readOnlyReason('archive', true, {}), undefined);
+	assert.match(
+		readOnlyReason('archive', true, { GMAIL_READ_ONLY: '1' }) ?? '',
+		/GMAIL_READ_ONLY/,
+	);
+	assert.equal(
+		readOnlyReason('search', false, { GMAIL_READ_ONLY: '1' }),
+		undefined,
+	);
+	assert.equal(
+		readOnlyReason('archive', true, { GMAIL_READ_ONLY: '0' }),
+		undefined,
+	);
+	assert.match(
+		readOnlyReason('labels', false, { GMAIL_ALLOW: 'search, thread' }) ??
+			'',
+		/GMAIL_ALLOW/,
+	);
+	assert.equal(
+		readOnlyReason('thread', false, { GMAIL_ALLOW: 'search, thread' }),
+		undefined,
+	);
+	assert.equal(
+		exitCodeFor(new Error('x is linked read-only, so...')),
+		exitCodes.refused,
+	);
 });

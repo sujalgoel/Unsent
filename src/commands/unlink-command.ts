@@ -1,4 +1,10 @@
-import { logActivity, removeAccount, resolveAccount } from '../config/index.ts';
+import {
+	keychain,
+	logActivity,
+	refreshTokenOf,
+	removeAccount,
+	resolveAccount,
+} from '../config/index.ts';
 import { revokeToken } from '../auth/index.ts';
 import type { Flags } from '../types/index.ts';
 
@@ -17,8 +23,11 @@ export async function unlinkCommand([accountName]: string[], flags: Flags) {
 	const revoked =
 		flags['keep-access'] === true
 			? false
-			: await revokeToken(account.refresh_token);
+			: account.service
+				? false // a service account has no per-user login to cancel
+				: await revokeToken(refreshTokenOf(account));
 	removeAccount(account.email);
+	if (account.store === 'keychain') keychain.remove(account.email);
 	logActivity(`UNLINK ${account.email} revoked=${String(revoked)}`);
 	return { unlinked: account.email, revokedAtGoogle: revoked };
 }

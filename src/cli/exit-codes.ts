@@ -8,4 +8,5 @@ export const exitCodes = {
 	rateLimited: 5, // Google kept rate-limiting after the retries (429)
 	google: 6, // Google-side error after the retries (5xx)
 	timeout: 7, // gmail watch: the time ran out with no matching mail
+	refused: 8, // GMAIL_READ_ONLY / GMAIL_ALLOW, or an account linked read-only
 } as const;

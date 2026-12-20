@@ -44,6 +44,14 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - **`gmail profile <account>`** shows the address, total messages and threads, and the history id.
 - **`gmail watch "<search>"`** waits for new mail matching a search and exits when it arrives (`--timeout`, `--interval`, exit code 7 on timeout). It checks Gmail's history, so it costs one small call per check; `--stream` prints every new match as a JSON line instead of stopping.
 - **`gmail push-start` / `push-stop`** turn Gmail's Pub/Sub push notifications on and off for an account.
+- **`gmail setup`** checks the OAuth client file and every login and says what to do next; `--client <file>` installs the client JSON you downloaded from Google (and won't replace a working one without `--force`).
+- **`gmail link --manual`** signs in from a machine with no browser: open the link on any device and paste the address back.
+- **`gmail link --read-only`** asks Google for read-only access; that account can't change anything, even by mistake.
+- **`gmail token-store <account> keychain|file`** keeps a login in the macOS Keychain or Linux Secret Service instead of a file.
+- **`gmail link-service`** lets Google Workspace admins use a service account with domain-wide delegation, with no sign-in.
+- **`GMAIL_READ_ONLY=1`** refuses every command that changes something, and **`GMAIL_ALLOW=`** refuses every command not listed, in the CLI and in `gmail mcp`. Exit code 8.
+- Sign-in now checks that Google's answer belongs to the sign-in it started (`state`).
+- `GMAIL_NO_CLIPBOARD=1` stops `gmail link` from copying the sign-in link to the clipboard.
 
 ### Fixed
 

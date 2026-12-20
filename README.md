@@ -51,17 +51,23 @@ npm link
 1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and **enable the Gmail API**.
 2. Under **APIs & Services → OAuth consent screen**, choose _External_, then **Publish app** (status _In production_). Without Google's verification you'll see an "unverified app" warning when signing in, and the app is capped at 100 users, which is fine for your own accounts. Leave it in _Testing_ instead and Google expires every login after 7 days.
 3. Under **Credentials → Create credentials → OAuth client ID**, choose **Desktop app** and download the JSON.
-4. Save it as `~/.config/gmail/client.json`.
+4. Run `gmail setup --client ~/Downloads/client_secret_….json` (it saves it as `~/.config/gmail/client.json`). `gmail setup` on its own checks everything and says what's left to do.
 
 ### Link your accounts
 
 ```sh
 gmail link                 # prints a Google sign-in link (copied to the clipboard on macOS)
 gmail link me@work.com     # pre-selects that account
+gmail link --manual        # on a server with no browser: sign in on your phone or laptop, paste the address back
+gmail link --read-only     # ask Google for read-only access; that account can't change anything
 gmail accounts             # what's linked
 ```
 
-Repeat `gmail link` for each account. Logins are stored in `~/.config/gmail/accounts/` (mode 600), never in the repo.
+Repeat `gmail link` for each account. Logins are stored in `~/.config/gmail/accounts/` (mode 600), never in the repo. To keep one in the macOS Keychain (or Linux Secret Service) instead: `gmail token-store <account> keychain` (and `file` to move it back).
+
+**Google Workspace admins** can skip sign-in with a service account that has domain-wide delegation: allow its client ID the `gmail.modify` scope in the Admin console, then `gmail link-service key.json --user person@yourdomain.com`.
+
+**Locking it down:** `GMAIL_READ_ONLY=1` refuses every command that changes something, and `GMAIL_ALLOW=search,thread,message` refuses every command not listed. Both apply to `gmail mcp` too, so you can hand an agent a read-only Gmail.
 
 ## Commands
 
@@ -153,7 +159,7 @@ Every command takes these:
 | `--safe`                                      | Strips hidden characters and wraps email text in markers, so an AI agent can't take an email for instructions |
 | `--dry-run`                                   | On anything that changes something: show what would happen, change nothing                                    |
 
-Exit codes: `0` ok, `1` other error, `2` usage, `3` login missing or expired, `4` not found, `5` still rate-limited after retries, `6` Google-side error, `7` a `watch` timed out.
+Exit codes: `0` ok, `1` other error, `2` usage, `3` login missing or expired, `4` not found, `5` still rate-limited after retries, `6` Google-side error, `7` a `watch` timed out, `8` refused (read-only mode, `GMAIL_ALLOW`, or an account linked read-only).
 
 ```sh
 gmail search "has:attachment newer_than:7d" --format csv --fields account,from,subject > attachments.csv

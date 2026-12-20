@@ -162,8 +162,41 @@ export const commandSpecs: CommandSpec[] = [
 		'link',
 		'link another account (browser sign-in)',
 		['email?'],
-		[],
+		[
+			flag('read-only', 'ask Google for read-only access'),
+			flag(
+				'manual',
+				'sign in on another device and paste the address back',
+			),
+		],
 		true,
+	),
+	spec(
+		'link-service',
+		'Workspace: act as a user through a service account',
+		['keyFile'],
+		[flag('user', 'the address to act as', 'email')],
+		true,
+	),
+	spec(
+		'token-store',
+		'move a saved login between its file and the OS keychain',
+		['account', 'keychain|file'],
+		dryRunFlag,
+		true,
+	),
+	spec(
+		'setup',
+		'check the setup and say what to do next',
+		[],
+		[
+			flag(
+				'client',
+				'install the OAuth client JSON downloaded from Google',
+				'file',
+			),
+			flag('force', 'replace an existing client file'),
+		],
 	),
 	spec(
 		'unlink',

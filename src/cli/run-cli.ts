@@ -4,6 +4,8 @@ import { exitCodeFor } from './exit-code-for.ts';
 import { exitCodes } from './exit-codes.ts';
 import { parseArgs } from './parse-args.ts';
 import { usageText } from './usage-text.ts';
+import { commandSpecs } from './command-specs.ts';
+import { readOnlyReason } from '../config/read-only-reason.ts';
 
 // Run one command, print its result, and return the exit code (see exit-codes.ts).
 export async function runCli(argv: readonly string[]): Promise<number> {
@@ -16,6 +18,12 @@ export async function runCli(argv: readonly string[]): Promise<number> {
 	if (!handler) {
 		console.error(`Unknown command "${command}".\n\n${usageText}`);
 		return exitCodes.usage;
+	}
+	const changes = commandSpecs.find((s) => s.name === command)?.changes;
+	const refused = readOnlyReason(command, changes ?? false);
+	if (refused) {
+		console.error(`gmail ${command}: ${refused}`);
+		return exitCodes.refused;
 	}
 	try {
 		const opt = renderOptionsFromFlags(flags);

@@ -12,6 +12,7 @@ const files = [
 	'end-to-end-output',
 	'end-to-end-analytics',
 	'end-to-end-watch',
+	'end-to-end-auth',
 ];
 let failed = false;
 for (const f of files) {

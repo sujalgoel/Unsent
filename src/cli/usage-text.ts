@@ -35,7 +35,10 @@ Organize (ids, "-" for ids on stdin, or --query "<search>" [--all]; --threads, -
   gmail drafts <account> [--max 15]
   gmail draft-show <account> <draftId>
   gmail delete-draft <account> <draftId>      deletes it for good
-  gmail link [email]
+  gmail setup [--client <downloaded.json>]   checks the setup, says what's next
+  gmail link [email] [--manual] [--read-only]
+  gmail link-service <key.json> --user <address>   Workspace service account
+  gmail token-store <account> keychain|file   where the login is kept
   gmail unlink <account> [--keep-access]     cancels the login at Google and removes it here
 
 Watching:
@@ -58,4 +61,5 @@ Scripting:
 Search covers every account unless you name one with --account.
 An account can be the full address or a unique part of it, like "work".
 Output is JSON. --format text|tsv|csv|ndjson|yaml, --fields a,b, --safe.
-Exit codes: 0 ok, 1 error, 2 usage, 3 login, 4 not found, 5 rate limited, 6 Google, 7 watch timed out.`;
+Exit codes: 0 ok, 1 error, 2 usage, 3 login, 4 not found, 5 rate limited, 6 Google, 7 watch timed out, 8 refused.
+GMAIL_READ_ONLY=1 refuses changes; GMAIL_ALLOW=search,thread allows only those.`;

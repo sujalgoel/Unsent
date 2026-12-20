@@ -11,6 +11,7 @@ export async function exchangeCode(
 	client: { id: string; secret: string },
 	code: string,
 	redirectUri: string,
+	scope: 'modify' | 'readonly' = 'modify',
 ): Promise<Tokens> {
 	const res = await fetch('https://oauth2.googleapis.com/token', {
 		method: 'POST',
@@ -29,7 +30,7 @@ export async function exchangeCode(
 		throw new Error(
 			`Google returned no tokens (${res.status}): ${JSON.stringify(tokens).slice(0, 200)}`,
 		);
-	if (!String(tokens.scope).includes('gmail.modify'))
+	if (!String(tokens.scope).includes(`gmail.${scope}`))
 		throw new Error(
 			`Gmail access was not granted (got: ${tokens.scope}). Run gmail link again and tick the Gmail box.`,
 		);
