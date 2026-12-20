@@ -1,0 +1,57 @@
+# On a version tag (v1.2.0), build the single binary on each OS and attach
+# them, with their .sha256 files, to that GitHub release. install.sh downloads
+# from there. npm publishing stays manual (it needs the owner's 2FA).
+name: release
+
+on:
+    push:
+        tags: ['v*']
+
+permissions:
+    contents: write
+
+jobs:
+    binary:
+        strategy:
+            matrix:
+                os:
+                    [
+                        macos-latest,
+                        macos-13,
+                        ubuntu-latest,
+                        ubuntu-24.04-arm,
+                        windows-latest,
+                    ]
+        runs-on: ${{ matrix.os }}
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 26
+                  cache: npm
+            - run: npm ci
+            - run: npm run check
+              if: runner.os == 'Linux' # once is enough; Windows checkouts trip format:check on line endings
+            - run: node scripts/build-binary.ts
+              env:
+                  RELEASE_DIR: release
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: binary-${{ matrix.os }}
+                  path: release/gmail-*
+
+    publish:
+        needs: binary
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/download-artifact@v4
+              with:
+                  path: release
+                  merge-multiple: true
+            - name: Attach binaries to the release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md"
+                  gh release upload "$GITHUB_REF_NAME" release/gmail-* --clobber

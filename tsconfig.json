@@ -20,5 +20,5 @@
 		"skipLibCheck": true,
 		"sourceMap": false
 	},
-	"include": ["bin/**/*.ts", "src/**/*.ts", "test/**/*.ts"]
+	"include": ["bin/**/*.ts", "src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts"]
 }

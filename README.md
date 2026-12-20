@@ -46,6 +46,15 @@ npm install         # also builds it
 npm link
 ```
 
+In Docker (logins stay in a volume, never in the image; link with `--manual`, since a container has no browser):
+
+```sh
+docker build -t gmail-cli .
+docker run --rm -it -v ~/.config/gmail:/config gmail-cli search "is:unread"
+```
+
+As one file with no Node needed: `node scripts/build-binary.ts` builds `release.nosync/gmail-<os>-<arch>` and its `.sha256` for your machine.
+
 ### One-time Google setup (about 5 minutes)
 
 1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and **enable the Gmail API**.
