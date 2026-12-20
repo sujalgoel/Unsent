@@ -38,6 +38,12 @@ Organize (ids, "-" for ids on stdin, or --query "<search>" [--all]; --threads, -
   gmail link [email]
   gmail unlink <account> [--keep-access]     cancels the login at Google and removes it here
 
+Analytics:
+  gmail top-senders <account> [--query "in:inbox"] [--scan 500] [--top 20] [--by domain]
+  gmail stats <account>                message, folder and label totals
+  gmail size <account> [--query ..]    how much space mail takes
+  gmail profile <account>              address, totals, history id
+
 Scripting:
   gmail schema                       every command, flag, format and exit code as JSON
   gmail completion zsh|bash|fish     a shell completion script to install

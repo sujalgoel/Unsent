@@ -176,4 +176,34 @@ export const commandSpecs: CommandSpec[] = [
 	spec('completion', 'print a shell completion script', ['zsh|bash|fish']),
 	spec('mcp', 'run as an MCP server on stdio (no send)', []),
 	spec('shell', 'type commands interactively', []),
+	spec(
+		'top-senders',
+		'who sends you the most',
+		['account'],
+		[
+			flag(
+				'query',
+				'which messages to look at (default in:inbox)',
+				'search',
+			),
+			flag(
+				'scan',
+				'how many of the newest to read (default 500, max 2,000)',
+				'n',
+			),
+			flag('top', 'how many senders to show (default 20)', 'n'),
+			flag('by', 'group by "domain" instead of address', 'domain'),
+		],
+	),
+	spec('stats', 'message, folder and label totals', ['account']),
+	spec(
+		'size',
+		'how much space mail takes',
+		['account'],
+		[
+			flag('query', 'only messages matching this search', 'search'),
+			flag('scan', 'how many of the newest to read (default 2,000)', 'n'),
+		],
+	),
+	spec('profile', 'address, totals and history id', ['account']),
 ];

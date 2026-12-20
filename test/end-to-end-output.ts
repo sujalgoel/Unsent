@@ -146,7 +146,7 @@ try {
 	check(
 		!schema.sends &&
 			schema.commands.some((c) => c.name === 'mark-read') &&
-			!schema.commands.some((c) => /send/.test(c.name)),
+			!schema.commands.some((c) => /(^|-)send($|-)/.test(c.name)),
 		'schema lists every command, and no send',
 	);
 	for (const sh of ['zsh', 'bash', 'fish'] as const) {

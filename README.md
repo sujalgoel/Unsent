@@ -117,6 +117,20 @@ gmail search "is:unread from:boss" --account work | jq -r '.[].id' | gmail star 
 
 `<account>` can be the full address or any unique part of it (`work`, `personal`). Set `GMAIL_ACCOUNT=work` to use that account whenever you don't name one. Calls to Google are retried with backoff when Google rate-limits you or has a hiccup. Every change (drafts, labels, archiving, trash) is logged to `~/.config/gmail/activity.log`.
 
+### Analytics
+
+| Command                                                                    | What it does                                                                                     |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `gmail top-senders <account> [--query "in:inbox"] [--scan 500] [--top 20]` | Who sends you the most, with unread counts and their latest subject                              |
+| `gmail top-senders <account> --by domain`                                  | The same, grouped by domain                                                                      |
+| `gmail stats <account>`                                                    | Totals for the mailbox, Gmail's folders and every label (biggest first)                          |
+| `gmail size <account> [--query "<search>"]`                                | Space used by the matching mail, the average, the biggest, and an estimate for the whole mailbox |
+| `gmail profile <account>`                                                  | Address, total messages and threads, history id                                                  |
+
+```sh
+gmail top-senders work --query "category:promotions" --by domain --format csv --fields sender,messages,unread
+```
+
 ## Output and scripting
 
 Every command takes these:

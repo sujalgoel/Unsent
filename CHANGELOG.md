@@ -38,6 +38,10 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - **`gmail completion zsh|bash|fish`** prints a tab-completion script; account names complete too.
 - **`gmail mcp`** runs as an MCP server, so AI agents can use every command as a tool. Read-only tools are marked, email text in results is always wrapped as untrusted, and it still can't send.
 - **`gmail shell`** lets you type commands interactively, with Tab completion of command names.
+- **`gmail top-senders <account>`** ranks who sends you the most (`--query`, `--scan`, `--top`), with unread counts and their latest subject; `--by domain` groups by domain.
+- **`gmail stats <account>`** gives totals for the mailbox, Gmail's own folders and every label.
+- **`gmail size <account>`** shows how much space mail takes: exact for the messages read, with the average, the biggest, and an estimate for the whole mailbox.
+- **`gmail profile <account>`** shows the address, total messages and threads, and the history id.
 
 ### Fixed
 

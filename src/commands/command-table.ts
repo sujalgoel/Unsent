@@ -26,6 +26,10 @@ import { schemaCommand } from './schema-command.ts';
 import { completionCommand } from './completion-command.ts';
 import { mcpCommand } from './mcp-command.ts';
 import { shellCommand } from './shell-command.ts';
+import { topSendersCommand } from './top-senders-command.ts';
+import { statsCommand } from './stats-command.ts';
+import { sizeCommand } from './size-command.ts';
+import { profileCommand } from './profile-command.ts';
 
 // Command name -> handler(positionalArgs, flags). There is no send command.
 export const commandTable: Readonly<Record<string, CommandHandler>> = {
@@ -64,6 +68,10 @@ export const commandTable: Readonly<Record<string, CommandHandler>> = {
 	completion: completionCommand,
 	mcp: mcpCommand,
 	shell: shellCommand,
+	'top-senders': topSendersCommand,
+	stats: statsCommand,
+	size: sizeCommand,
+	profile: profileCommand,
 	draft: draftCommand,
 	'update-draft': updateDraftCommand,
 	drafts: draftsCommand,

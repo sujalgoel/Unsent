@@ -40,6 +40,7 @@ import { commandSpecs, exitCodeFor, exitCodes } from '../src/cli/index.ts';
 import { commandTable } from '../src/commands/index.ts';
 import { handleRequest } from '../src/mcp/index.ts';
 import { splitWords } from '../src/util/index.ts';
+import { humanBytes, rankSenders } from '../src/analytics/index.ts';
 import type {
 	Account,
 	GmailMessage,
@@ -602,7 +603,9 @@ await test('MCP: tools come from the registry, hide link/unlink, never offer sen
 			names.includes('mark_read') &&
 			names.includes('draft'),
 	);
-	assert.ok(!names.some((n) => /send|link|mcp|shell/.test(n)));
+	// "send" as a whole word only: top_senders reads mail, it doesn't send
+	assert.ok(!names.some((n) => /(^|_)send($|_)|link|mcp|shell/.test(n)));
+	assert.ok(names.includes('top_senders'));
 	assert.equal(
 		res.result.tools.find((t) => t.name === 'search')?.annotations
 			.readOnlyHint,
@@ -637,4 +640,50 @@ await test('MCP: initialize echoes the protocol, notifications get no reply, hid
 		params: { name: 'link', arguments: {} },
 	})) as { result: { isError: boolean } };
 	assert.equal(bad.result.isError, true);
+});
+
+const msg = (from: string, subject: string, unread = false) =>
+	({
+		id: subject,
+		threadId: 't',
+		labelIds: unread ? ['UNREAD'] : [],
+		payload: {
+			headers: [
+				{ name: 'From', value: from },
+				{ name: 'Subject', value: subject },
+				{ name: 'Date', value: `d-${subject}` },
+			],
+		},
+	}) as GmailMessage;
+
+await test('rankSenders counts per address or domain, newest subject first', () => {
+	const msgs = [
+		msg('"Shop" <deals@shop.com>', 'newest', true),
+		msg('Bob <bob@x.org>', 'b1'),
+		msg('deals@shop.com', 'older'),
+		msg('news@shop.com', 'n1', true),
+	];
+	const bySender = rankSenders(msgs, false, 10);
+	assert.deepEqual(bySender[0], {
+		sender: 'deals@shop.com',
+		name: 'Shop',
+		messages: 2,
+		unread: 1,
+		share: 0.5,
+		latest: 'd-newest',
+		latestSubject: 'newest',
+	});
+	assert.equal(bySender.length, 3);
+	const byDomain = rankSenders(msgs, true, 1);
+	assert.deepEqual(
+		[byDomain[0]?.sender, byDomain[0]?.messages, byDomain[0]?.unread],
+		['shop.com', 3, 2],
+	);
+});
+
+await test('humanBytes', () => {
+	assert.equal(humanBytes(512), '512 B');
+	assert.equal(humanBytes(1536), '1.50 KB');
+	assert.equal(humanBytes(25 * 1024 * 1024), '25.0 MB');
+	assert.equal(humanBytes(3 * 1024 ** 3), '3.00 GB');
 });

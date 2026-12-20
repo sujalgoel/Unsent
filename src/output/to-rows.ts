@@ -9,7 +9,13 @@ export function toRows(result: unknown): Rec[] {
 	if (Array.isArray(result))
 		return result.map((r) => (isRec(r) ? r : { value: r }));
 	if (isRec(result)) {
-		for (const key of ['messages', 'files', 'suggestions'])
+		for (const key of [
+			'messages',
+			'files',
+			'suggestions',
+			'senders',
+			'labels',
+		])
 			if (Array.isArray(result[key]))
 				return (result[key] as unknown[]).map((r) =>
 					isRec(r) ? r : { value: r },

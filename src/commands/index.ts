@@ -26,4 +26,8 @@ export { schemaCommand } from './schema-command.ts';
 export { completionCommand } from './completion-command.ts';
 export { mcpCommand } from './mcp-command.ts';
 export { shellCommand } from './shell-command.ts';
+export { topSendersCommand } from './top-senders-command.ts';
+export { statsCommand } from './stats-command.ts';
+export { sizeCommand } from './size-command.ts';
+export { profileCommand } from './profile-command.ts';
 export { commandTable } from './command-table.ts';
