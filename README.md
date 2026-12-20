@@ -115,7 +115,35 @@ gmail archive work --query "from:newsletter@example.com older_than:7d" --all --d
 gmail search "is:unread from:boss" --account work | jq -r '.[].id' | gmail star work -
 ```
 
-`<account>` can be the full address or any unique part of it (`work`, `personal`). Set `GMAIL_ACCOUNT=work` to use that account whenever you don't name one. Calls to Google are retried with backoff when Google rate-limits you or has a hiccup. Output is JSON; add `--text` for a readable view. Every draft created or updated is logged to `~/.config/gmail/activity.log`.
+`<account>` can be the full address or any unique part of it (`work`, `personal`). Set `GMAIL_ACCOUNT=work` to use that account whenever you don't name one. Calls to Google are retried with backoff when Google rate-limits you or has a hiccup. Every change (drafts, labels, archiving, trash) is logged to `~/.config/gmail/activity.log`.
+
+## Output and scripting
+
+Every command takes these:
+
+| Flag                                          | What it does                                                                                                  |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `--format json\|text\|tsv\|csv\|ndjson\|yaml` | JSON by default; `--text` is short for `--format text` (readable mail, YAML for anything else)                |
+| `--fields id,from,subject,headers.List-Id`    | Only these fields, in this order (dotted paths reach inside)                                                  |
+| `--safe`                                      | Strips hidden characters and wraps email text in markers, so an AI agent can't take an email for instructions |
+| `--dry-run`                                   | On anything that changes something: show what would happen, change nothing                                    |
+
+Exit codes: `0` ok, `1` other error, `2` usage, `3` login missing or expired, `4` not found, `5` still rate-limited after retries, `6` Google-side error.
+
+```sh
+gmail search "has:attachment newer_than:7d" --format csv --fields account,from,subject > attachments.csv
+gmail schema                            # every command, flag, format and exit code, as JSON
+gmail completion zsh > "${fpath[1]}/_gmail"   # tab completion, account names included (also bash, fish)
+gmail shell                             # type commands without "gmail" in front
+```
+
+### Use it from an AI agent (MCP)
+
+`gmail mcp` runs the tool as an [MCP](https://modelcontextprotocol.io) server on stdio. Every command becomes a tool, read-only ones are marked as such, and email text in every result is wrapped as untrusted. It still can't send. Signing in and unlinking aren't offered as tools, since they need you.
+
+```json
+{ "mcpServers": { "gmail": { "command": "gmail", "args": ["mcp"] } } }
+```
 
 ## Test
 

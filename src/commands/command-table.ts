@@ -22,6 +22,10 @@ import { labelDeleteCommand } from './label-delete-command.ts';
 import { labelSuggestCommand } from './label-suggest-command.ts';
 import { labelCommand } from './label-command.ts';
 import { actionCommand } from './action-command.ts';
+import { schemaCommand } from './schema-command.ts';
+import { completionCommand } from './completion-command.ts';
+import { mcpCommand } from './mcp-command.ts';
+import { shellCommand } from './shell-command.ts';
 
 // Command name -> handler(positionalArgs, flags). There is no send command.
 export const commandTable: Readonly<Record<string, CommandHandler>> = {
@@ -56,6 +60,10 @@ export const commandTable: Readonly<Record<string, CommandHandler>> = {
 	unspam: actionCommand('unspam'),
 	trash: actionCommand('trash'),
 	untrash: actionCommand('untrash'),
+	schema: schemaCommand,
+	completion: completionCommand,
+	mcp: mcpCommand,
+	shell: shellCommand,
 	draft: draftCommand,
 	'update-draft': updateDraftCommand,
 	drafts: draftsCommand,

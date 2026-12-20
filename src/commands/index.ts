@@ -22,4 +22,8 @@ export { labelDeleteCommand } from './label-delete-command.ts';
 export { labelSuggestCommand } from './label-suggest-command.ts';
 export { labelCommand } from './label-command.ts';
 export { actionCommand } from './action-command.ts';
+export { schemaCommand } from './schema-command.ts';
+export { completionCommand } from './completion-command.ts';
+export { mcpCommand } from './mcp-command.ts';
+export { shellCommand } from './shell-command.ts';
 export { commandTable } from './command-table.ts';

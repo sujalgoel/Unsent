@@ -30,6 +30,18 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - **Labels:** `gmail labels` (with `--counts` and `--user`), `label-create`, `label-rename`, `label-delete`, and `gmail label <ids> --add/--remove` by name. Gmail's own labels can't be renamed or deleted.
 - **`gmail label-suggest <account> <messageId>`** ranks your labels by how often you used them on mail from that sender.
 - Every change to your mail is written to the activity log.
+- **Output formats:** `--format json|text|tsv|csv|ndjson|yaml` on every command, and `--fields` to keep only the fields you name (dotted paths reach inside, like `headers.List-Id`).
+- **`--safe`** strips hidden characters (zero-width and direction-flipping ones) and wraps email text in markers, so an AI agent reading the output can't mistake an email for instructions.
+- **Exit codes** tell failures apart: 2 usage, 3 login missing or expired, 4 not found, 5 rate-limited, 6 Google-side error.
+- **`--dry-run`** now works on every command that changes something, including `update-draft`, `delete-draft`, the label commands and `unlink`.
+- **`gmail schema`** prints every command, flag, format and exit code as JSON.
+- **`gmail completion zsh|bash|fish`** prints a tab-completion script; account names complete too.
+- **`gmail mcp`** runs as an MCP server, so AI agents can use every command as a tool. Read-only tools are marked, email text in results is always wrapped as untrusted, and it still can't send.
+- **`gmail shell`** lets you type commands interactively, with Tab completion of command names.
+
+### Fixed
+
+- `--text` on a search with more pages printed YAML instead of readable mail; it now prints the messages and a line with the next page's token.
 
 ### Changed
 

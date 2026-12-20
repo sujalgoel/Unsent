@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { flagText } from '../flags/index.ts';
 import { listIds } from '../search/index.ts';
+import { stdin } from '../util/index.ts';
 import type { Account, Flags } from '../types/index.ts';
 
 const MAX_IDS = 5000; // a fixed ceiling on how many messages one command changes
@@ -25,7 +25,7 @@ export async function idsFromInput(
 		};
 		ids = (await listIds(account, query, opt)).ids;
 	} else if (args.length === 1 && args[0] === '-') {
-		ids = readFileSync(0, 'utf8').split(/\s+/).filter(Boolean);
+		ids = stdin.read().split(/\s+/).filter(Boolean);
 	} else ids = args;
 	if (!ids.length)
 		throw new Error(

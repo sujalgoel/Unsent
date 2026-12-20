@@ -8,6 +8,12 @@ export async function unlinkCommand([accountName]: string[], flags: Flags) {
 	if (!accountName)
 		throw new Error('Usage: gmail unlink <account> [--keep-access]');
 	const account = resolveAccount(accountName);
+	if (flags['dry-run'] === true)
+		return {
+			dryRun: true,
+			wouldUnlink: account.email,
+			wouldRevoke: flags['keep-access'] !== true,
+		};
 	const revoked =
 		flags['keep-access'] === true
 			? false

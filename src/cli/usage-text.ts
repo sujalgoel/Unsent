@@ -38,6 +38,13 @@ Organize (ids, "-" for ids on stdin, or --query "<search>" [--all]; --threads, -
   gmail link [email]
   gmail unlink <account> [--keep-access]     cancels the login at Google and removes it here
 
+Scripting:
+  gmail schema                       every command, flag, format and exit code as JSON
+  gmail completion zsh|bash|fish     a shell completion script to install
+  gmail mcp                          run as an MCP server for AI agents (no send)
+  gmail shell                        type commands interactively
+
 Search covers every account unless you name one with --account.
 An account can be the full address or a unique part of it, like "work".
-Output is JSON. Add --text to read it as plain text.`;
+Output is JSON. --format text|tsv|csv|ndjson|yaml, --fields a,b, --safe.
+Exit codes: 0 ok, 1 error, 2 usage, 3 login, 4 not found, 5 rate limited, 6 Google.`;

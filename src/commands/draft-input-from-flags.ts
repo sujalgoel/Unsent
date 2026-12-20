@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 import type { DraftInput, Flags } from '../types/index.ts';
 import { flagList, flagText } from '../flags/index.ts';
+import { stdin } from '../util/index.ts';
 
 // --body-file f.txt, --body-file - (read stdin), or --body "text".
 function bodyFrom(flags: Flags): string | undefined {
 	const file = flagText(flags['body-file']);
-	if (file === '-') return readFileSync(0, 'utf8');
+	if (file === '-') return stdin.read();
 	return file ? readFileSync(file, 'utf8') : flagText(flags.body);
 }
 

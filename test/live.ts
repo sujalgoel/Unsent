@@ -9,6 +9,7 @@ const files = [
 	'end-to-end-files',
 	'end-to-end-compose',
 	'end-to-end-organize',
+	'end-to-end-output',
 ];
 let failed = false;
 for (const f of files) {

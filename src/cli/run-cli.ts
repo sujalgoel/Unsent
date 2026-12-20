@@ -1,25 +1,29 @@
 import { commandTable } from '../commands/index.ts';
+import { renderOptionsFromFlags, renderOutput } from '../output/index.ts';
+import { exitCodeFor } from './exit-code-for.ts';
+import { exitCodes } from './exit-codes.ts';
 import { parseArgs } from './parse-args.ts';
-import { printOutput } from './print-output.ts';
 import { usageText } from './usage-text.ts';
 
-// Run one command and return the process exit code (0 ok, 1 error, 2 usage).
+// Run one command, print its result, and return the exit code (see exit-codes.ts).
 export async function runCli(argv: readonly string[]): Promise<number> {
 	const { command, args, flags } = parseArgs(argv);
 	if (!command) {
 		console.error(usageText);
-		return 0;
+		return exitCodes.ok;
 	}
 	const handler = commandTable[command];
 	if (!handler) {
 		console.error(`Unknown command "${command}".\n\n${usageText}`);
-		return 2;
+		return exitCodes.usage;
 	}
 	try {
-		printOutput(await handler(args, flags), flags.text === true);
-		return 0;
+		const opt = renderOptionsFromFlags(flags);
+		const result: unknown = await handler(args, flags);
+		if (result !== undefined) console.log(renderOutput(result, opt));
+		return exitCodes.ok;
 	} catch (e) {
 		console.error(`gmail ${command}: ${(e as Error).message}`);
-		return 1;
+		return exitCodeFor(e);
 	}
 }
