@@ -24,6 +24,11 @@ function queryString(query: RequestOptions['query']): string {
 // Stops a call before it reaches Google: any send, and any change from an
 // account linked read-only.
 function refuse(account: Account, path: string, method: string): void {
+	// An id like "../profile" or "x?y" would turn into a different API call
+	// (URLs fold "/a/../b" into "/b", and %2e counts as a dot): ids come from
+	// scripts and agents, so a path with any of these is refused.
+	if (/(^|\/)(\.|%2e){1,2}(\/|$)|[?#\\]/i.test(path))
+		throw new Error(`Not a valid Gmail id in ${path}`);
 	if (/\/send\b/.test(path))
 		throw new Error('Sending is not allowed. This tool only makes drafts.');
 	if (account.scope === 'readonly' && method !== 'GET')

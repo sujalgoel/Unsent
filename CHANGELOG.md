@@ -66,6 +66,9 @@ All notable changes to this project are listed here. The format follows [Keep a 
 ### Fixed
 
 - `--text` on a search with more pages printed YAML instead of readable mail; it now prints the messages and a line with the next page's token.
+- A message id like `../profile` (or with `%2e%2e`, `?`, `#`) could turn into a different API call; such ids are now refused before anything is sent (exit 2).
+- `archive --query` (and the other organizing commands) failed when the search matched nothing; it now reports 0 changed.
+- `label-create` now says so when the label already exists, `--dry-run` included.
 
 ### Changed
 

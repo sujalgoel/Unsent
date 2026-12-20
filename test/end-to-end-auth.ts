@@ -195,7 +195,12 @@ try {
 
 	const m = await startLink(['--manual']);
 	check(
-		m.scope.endsWith('gmail.modify') && m.state.length === 32,
+		m.scope
+			.split(' ')
+			.includes('https://www.googleapis.com/auth/gmail.modify') &&
+			m.scope.includes('gmail.settings.basic') &&
+			!m.scope.includes('contacts') &&
+			m.state.length === 32,
 		'link --manual prints a sign-in link with a state check',
 	);
 	m.p.stdin.write(`${m.redirect}/?code=4/made-up&state=wrong\n`);

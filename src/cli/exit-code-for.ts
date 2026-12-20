@@ -6,7 +6,7 @@ const BY_MESSAGE: [RegExp, number][] = [
 	[/^Timed out/, exitCodes.timeout],
 	[/is linked read-only|GMAIL_READ_ONLY|GMAIL_ALLOW/, exitCodes.refused],
 	[
-		/^(Usage:|Say |Say which|No messages:|--|Unknown command|At most |A draft needs)/,
+		/^(Usage:|Say |Say which|No messages:|--|Unknown command|At most |A draft needs|Not a valid Gmail id)/,
 		exitCodes.usage,
 	],
 	[

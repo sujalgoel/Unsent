@@ -17,6 +17,7 @@ export async function modifyIds(
 	threads: boolean,
 ): Promise<void> {
 	const kind = threads ? 'threads' : 'messages';
+	if (!ids.length) return; // nothing matched: no call to Google at all
 	if (change.trash) {
 		await mapLimit(ids, 8, (id) =>
 			gmailRequest(account, `/${kind}/${id}/${change.trash ?? 'trash'}`, {

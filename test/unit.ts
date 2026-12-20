@@ -143,6 +143,44 @@ await test('calendar event from flags; scopes for --with', () => {
 	);
 });
 
+await test('ids that would reach another endpoint are refused before any call', async () => {
+	const acct = { email: 'x@example.com', refresh_token: 't' };
+	for (const path of [
+		'/messages/../profile',
+		'/messages/%2E%2E/profile',
+		'/messages/./x',
+		'/messages/a?format=raw',
+		'/messages/a#b',
+		'/messages/a\\b',
+	])
+		await assert.rejects(
+			gmailRequest(acct, path),
+			/Not a valid Gmail id/,
+			path,
+		);
+	await assert.rejects(
+		gmailRequest(acct, '/drafts/x/send', { method: 'POST' }),
+		/Sending is not allowed/,
+	);
+});
+
+await test('ids given to organizing commands are checked and de-duplicated', async () => {
+	const acct = { email: 'x@example.com', refresh_token: 't' };
+	await assert.rejects(
+		idsFromInput(acct, ['18f0abc', '../x'], {}),
+		/Not a valid Gmail id: \.\.\/x/,
+	);
+	assert.deepEqual(
+		await idsFromInput(acct, ['18f0abc', '18f0abc', 'A-b_9'], {}),
+		['18f0abc', 'A-b_9'],
+	);
+	await assert.rejects(idsFromInput(acct, [], {}), /No messages/);
+	assert.equal(
+		exitCodeFor(new Error('Not a valid Gmail id: ../x')),
+		exitCodes.usage,
+	);
+});
+
 await test('mbox: From lines escaped, messages read back byte for byte', () => {
 	const a = Buffer.from(
 		'Subject: a\r\n\r\nFrom here\r\n>From there\r\nend\r\n',

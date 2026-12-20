@@ -17,6 +17,7 @@ const files = [
 	'end-to-end-notmuch',
 	'end-to-end-settings',
 	'end-to-end-google',
+	'end-to-end-edges',
 ];
 let failed = false;
 for (const f of files) {
