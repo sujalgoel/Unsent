@@ -4,6 +4,113 @@ import assert from 'node:assert/strict';
 import { createVerify, generateKeyPairSync } from 'node:crypto';
 import { codeFromRedirect, serviceAssertion } from '../src/auth/index.ts';
 import { readOnlyReason } from '../src/config/index.ts';
+import {
+	criteriaQuery,
+	filterFromFlags,
+	filtersXml,
+	planFilters,
+} from '../src/settings/index.ts';
+import { mbox } from '../src/backup/index.ts';
+
+const sampleFilter = () =>
+	filterFromFlags({
+		from: 'a@b.com',
+		subject: 'big deal',
+		label: ['Work'],
+		category: ['promotions'],
+		archive: true,
+		star: true,
+		'has-attachment': true,
+		larger: '1000',
+	});
+
+await test('filters: from flags as a search; forwarding refused', () => {
+	assert.equal(
+		criteriaQuery(sampleFilter().criteria),
+		'from:a@b.com subject:(big deal) has:attachment larger:1000',
+	);
+	assert.deepEqual(sampleFilter(), {
+		criteria: {
+			from: 'a@b.com',
+			subject: 'big deal',
+			hasAttachment: true,
+			size: 1000,
+			sizeComparison: 'larger',
+		},
+		action: {
+			addLabels: ['Work', 'CATEGORY_PROMOTIONS', 'STARRED'],
+			removeLabels: ['INBOX'],
+		},
+	});
+	assert.throws(
+		() => filterFromFlags({ from: 'x', forward: 'y@z.com' }),
+		/never sends/,
+	);
+	assert.throws(() => filterFromFlags({ archive: true }), /Usage/);
+});
+
+await test('mbox: From lines escaped, messages read back byte for byte', () => {
+	const a = Buffer.from(
+		'Subject: a\r\n\r\nFrom here\r\n>From there\r\nend\r\n',
+	);
+	const b = Buffer.from('Subject: b\r\n\r\nhi\r\n');
+	const text = mbox.entry(a, 0) + mbox.entry(b, 1_700_000_000_000);
+	assert.match(text, /^From MAILER-DAEMON Thu Jan {2}1 00:00:00 1970\n/);
+	assert.ok(text.includes('\n>From here\n>>From there\n'));
+	assert.deepEqual(mbox.read(text).map(String), [String(a), String(b)]);
+});
+
+await test("filters: Gmail's XML round trip", () => {
+	const f = sampleFilter();
+	const [back] = filtersXml.read(filtersXml.write([f]));
+	assert.ok(back);
+	assert.deepEqual(back.criteria, f.criteria);
+	assert.deepEqual(
+		new Set(back.action.addLabels),
+		new Set(f.action.addLabels),
+	);
+	assert.deepEqual(back.action.removeLabels, ['INBOX']);
+	assert.equal(
+		filtersXml.read(
+			filtersXml.write([
+				{
+					criteria: { query: `"a & b" <x>` },
+					action: { addLabels: ['L'] },
+				},
+			]),
+		)[0]?.criteria.query,
+		`"a & b" <x>`,
+	);
+});
+
+await test('filters: as a search, and the apply plan', () => {
+	const f = sampleFilter();
+	const g = {
+		id: 'g',
+		criteria: { from: 'o@x' },
+		action: { addLabels: ['TRASH'] },
+	};
+	// the same filter as f, keys and labels in another order
+	const reordered = {
+		criteria: {
+			subject: 'big deal',
+			from: 'a@b.com',
+			sizeComparison: 'larger' as const,
+			size: 1000,
+			hasAttachment: true,
+		},
+		action: {
+			removeLabels: ['INBOX'],
+			addLabels: ['STARRED', 'CATEGORY_PROMOTIONS', 'Work'],
+		},
+	};
+	const plan = planFilters([reordered, f], [{ ...f, id: 'f' }, g], true);
+	assert.deepEqual(
+		[plan.create.length, plan.remove.map((x) => x.id), plan.keep],
+		[0, ['g'], 1],
+	);
+	assert.equal(planFilters([g], [], false).create.length, 1);
+});
 import { parseArgs } from '../src/cli/index.ts';
 import {
 	assertAttachmentsFit,

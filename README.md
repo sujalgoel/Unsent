@@ -134,6 +134,33 @@ gmail watch "is:unread in:inbox" --stream --timeout 8h | while read -r m; do ech
 
 `--stream` keeps going and prints each new match as one JSON line. For server-side push instead of checking, `gmail push-start <account> --topic projects/<p>/topics/<t> [--label INBOX]` has Gmail notify a Google Cloud Pub/Sub topic (grant `gmail-api-push@system.gserviceaccount.com` publish rights on it first; Gmail stops after 7 days unless you run it again), and `gmail push-stop <account>` ends it.
 
+### Filters and settings
+
+| Command                                                                                       | What it does                                                                                                                                                                                                      |
+| --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gmail filters <account>`                                                                     | Every filter, with label names. The output is a filters file you can edit and apply. `--xml` gives Gmail's own export format                                                                                      |
+| `gmail filter-create <account> --from x --label Work --archive`                               | Make a filter. Criteria: `--from --to --subject --query --not --has-attachment --larger --smaller`. Actions: `--label --category --archive --mark-read --star --trash --important --never-important --never-spam` |
+| `gmail filter-test <account> --from x` (or `--id`, or `--file`)                               | How much existing mail a filter would catch                                                                                                                                                                       |
+| `gmail filters-apply <account> filters.json [--prune] [--dry-run]`                            | Filters as code: make Gmail match the file (JSON or Gmail's XML). `--dry-run` shows the diff, `--prune` also removes filters not in the file                                                                      |
+| `gmail filter-delete <account> <id>...`                                                       | Delete filters                                                                                                                                                                                                    |
+| `gmail signature <account> [--set "<html>" \| --set-file sig.html] [--from alias]`            | Show or change a signature                                                                                                                                                                                        |
+| `gmail mail-settings <account>`                                                               | Vacation reply, IMAP, POP, auto-forwarding, forwarding addresses, delegates, language                                                                                                                             |
+| `gmail imap <account> on\|off`, `gmail pop <account> on\|off`, `gmail vacation-off <account>` | Change those                                                                                                                                                                                                      |
+
+Changing settings needs a login made with version 1.2 or later (it asks Google for basic settings access); older logins can still read them, and `gmail link <account>` again upgrades one. Anything that would make Gmail send mail by itself is left out on purpose: filters that forward, auto-forwarding, turning the vacation reply on, and adding delegates.
+
+### Backup and export
+
+```sh
+gmail backup work ~/MailBackup --dry-run     # how much there is to download
+gmail backup work ~/MailBackup               # every message as .eml, plus labels; run again for just the changes
+gmail backup work ~/Receipts --query "label:receipts"
+gmail export work --query "from:bank" --mbox bank.mbox    # or --eml folder
+gmail restore work ~/MailBackup               # back into Gmail, labelled "Restored", out of the inbox
+```
+
+A whole-mailbox backup that has run before asks Gmail's history what changed, so the next run takes seconds; a stopped run picks up where it left off. `restore` takes a backup folder, a folder of `.eml` files or an mbox file, imports them as received mail (never sent anywhere), and skips any message that is already there, so it's safe to run twice. `search --cache 5m` reuses a search's result for that long; `gmail cache-clear` forgets them.
+
 ### Analytics
 
 | Command                                                                    | What it does                                                                                     |

@@ -8,3 +8,4 @@ export { logActivity } from './log-activity.ts';
 export { keychain } from './keychain.ts';
 export { refreshTokenOf } from './refresh-token-of.ts';
 export { readOnlyReason } from './read-only-reason.ts';
+export { resultCache } from './result-cache.ts';

@@ -25,6 +25,109 @@ const spec = (
 });
 const ids = ['account', '...ids'];
 
+const filterFlags: FlagSpec[] = [
+	flag('from', 'sender matches', 'text'),
+	flag('to', 'recipient matches', 'text'),
+	flag('subject', 'subject matches', 'text'),
+	flag('query', 'has these words (any Gmail search)', 'search'),
+	flag('not', "doesn't have these words", 'search'),
+	flag('has-attachment', 'only mail with attachments'),
+	flag('larger', 'bigger than this many bytes', 'bytes'),
+	flag('smaller', 'smaller than this many bytes', 'bytes'),
+	flag('label', 'apply this label', 'label', true),
+	flag(
+		'category',
+		'put in this tab (social, promotions, updates, forums)',
+		'name',
+		true,
+	),
+	flag('archive', 'skip the inbox'),
+	flag('mark-read', 'mark as read'),
+	flag('star', 'star it'),
+	flag('trash', 'delete it (to Trash)'),
+	flag('important', 'always mark important'),
+	flag('never-important', 'never mark important'),
+	flag('never-spam', 'never send to spam'),
+];
+
+const settingsSpecs: CommandSpec[] = [
+	spec(
+		'filters',
+		'list filters (a filters file); --xml for Gmail export',
+		['account'],
+		[flag('xml', "Gmail's XML export format")],
+	),
+	spec(
+		'filter-create',
+		'create a filter (never forwards)',
+		['account'],
+		[...filterFlags, ...dryRunFlag],
+		true,
+	),
+	spec(
+		'filter-delete',
+		'delete filters by id',
+		['account', '...filterIds'],
+		dryRunFlag,
+		true,
+	),
+	spec(
+		'filters-apply',
+		'make filters match a file (JSON or Gmail XML)',
+		['account', 'file'],
+		[flag('prune', 'also delete filters not in the file'), ...dryRunFlag],
+		true,
+	),
+	spec(
+		'filter-test',
+		'how much existing mail a filter would catch',
+		['account'],
+		[
+			flag('file', 'every filter in this file', 'file'),
+			flag('id', 'this existing filter', 'filterId'),
+			...filterFlags,
+		],
+	),
+	spec(
+		'mail-settings',
+		'vacation, IMAP, POP, forwarding, delegates, language',
+		['account'],
+	),
+	spec(
+		'vacation-off',
+		'turn the vacation auto-reply off',
+		['account'],
+		dryRunFlag,
+		true,
+	),
+	spec(
+		'imap',
+		'turn IMAP access on or off',
+		['account', 'on|off'],
+		dryRunFlag,
+		true,
+	),
+	spec(
+		'pop',
+		'turn POP access on or off',
+		['account', 'on|off'],
+		dryRunFlag,
+		true,
+	),
+	spec(
+		'signature',
+		'show or change a signature',
+		['account'],
+		[
+			flag('from', 'which send-as address', 'email'),
+			flag('set', 'new signature (HTML)', 'html'),
+			flag('set-file', 'new signature from a file', 'file'),
+			...dryRunFlag,
+		],
+		true,
+	),
+];
+
 const actionSpecs: CommandSpec[] = [
 	['archive', 'take messages out of the inbox'],
 	['unarchive', 'put messages back in the inbox'],
@@ -269,4 +372,43 @@ export const commandSpecs: CommandSpec[] = [
 		true,
 	),
 	spec('push-stop', 'stop Pub/Sub notifications', ['account'], [], true),
+	...settingsSpecs,
+	spec(
+		'backup',
+		'save mail as .eml files; run again for just the changes',
+		['account', 'folder'],
+		[
+			flag('query', 'only mail matching this search', 'search'),
+			flag('max', 'at most this many messages', 'n'),
+			...dryRunFlag,
+		],
+		false,
+	),
+	spec(
+		'restore',
+		'put backed-up mail back (skips what is already there)',
+		['account', 'source'],
+		[
+			flag(
+				'label',
+				'label for restored mail (default Restored)',
+				'label',
+			),
+			flag('inbox', 'also put it in the inbox'),
+			...dryRunFlag,
+		],
+		true,
+	),
+	spec(
+		'export',
+		'matching mail as an mbox file or .eml files',
+		['account'],
+		[
+			flag('query', 'which mail', 'search'),
+			flag('mbox', 'write one mbox file', 'file'),
+			flag('eml', 'write .eml files into this folder', 'folder'),
+			flag('max', 'at most this many (default 1,000)', 'n'),
+		],
+	),
+	spec('cache-clear', 'forget cached search results', []),
 ];

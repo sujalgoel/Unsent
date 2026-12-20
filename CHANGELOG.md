@@ -52,6 +52,12 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - **`GMAIL_READ_ONLY=1`** refuses every command that changes something, and **`GMAIL_ALLOW=`** refuses every command not listed, in the CLI and in `gmail mcp`. Exit code 8.
 - Sign-in now checks that Google's answer belongs to the sign-in it started (`state`).
 - `GMAIL_NO_CLIPBOARD=1` stops `gmail link` from copying the sign-in link to the clipboard.
+- **Filters:** `filters` (JSON or `--xml` in Gmail's export format), `filter-create`, `filter-delete`, `filter-test` (how much mail a filter catches), and **`filters-apply`** to manage filters as code with `--dry-run` and `--prune`.
+- **Settings:** `signature`, `mail-settings` (vacation reply, IMAP, POP, forwarding, delegates, language), `imap` / `pop` on or off, `vacation-off`. New logins ask Google for basic settings access; re-link an account to change its settings. Anything that would make Gmail send mail by itself stays out.
+- **Backup:** `gmail backup <account> <folder>` saves every message as `.eml` with its labels; later runs fetch only the changes, and a stopped run resumes. `--dry-run` estimates the size first.
+- **`gmail restore`** puts a backup, a folder of `.eml` files or an mbox back into Gmail, skipping messages already there.
+- **`gmail export`** writes matching mail as an mbox file or `.eml` files.
+- **`search --cache 5m`** reuses a recent search's result; `gmail cache-clear` empties the cache.
 
 ### Fixed
 

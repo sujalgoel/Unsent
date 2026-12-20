@@ -36,6 +36,19 @@ import { pushStopCommand } from './push-stop-command.ts';
 import { linkServiceCommand } from './link-service-command.ts';
 import { tokenStoreCommand } from './token-store-command.ts';
 import { setupCommand } from './setup-command.ts';
+import { filtersCommand } from './filters-command.ts';
+import { filterCreateCommand } from './filter-create-command.ts';
+import { filterDeleteCommand } from './filter-delete-command.ts';
+import { filtersApplyCommand } from './filters-apply-command.ts';
+import { filterTestCommand } from './filter-test-command.ts';
+import { mailSettingsCommand } from './mail-settings-command.ts';
+import { vacationOffCommand } from './vacation-off-command.ts';
+import { mailAccessSet } from './mail-access-set-command.ts';
+import { signatureCommand } from './signature-command.ts';
+import { backupCommand } from './backup-command.ts';
+import { restoreCommand } from './restore-command.ts';
+import { exportCommand } from './export-command.ts';
+import { cacheClearCommand } from './cache-clear-command.ts';
 
 // Command name -> handler(positionalArgs, flags). There is no send command.
 export const commandTable: Readonly<Record<string, CommandHandler>> = {
@@ -84,6 +97,20 @@ export const commandTable: Readonly<Record<string, CommandHandler>> = {
 	'link-service': linkServiceCommand,
 	'token-store': tokenStoreCommand,
 	setup: setupCommand,
+	filters: filtersCommand,
+	'filter-create': filterCreateCommand,
+	'filter-delete': filterDeleteCommand,
+	'filters-apply': filtersApplyCommand,
+	'filter-test': filterTestCommand,
+	'mail-settings': mailSettingsCommand,
+	'vacation-off': vacationOffCommand,
+	imap: (a, f) => mailAccessSet('imap', a, f),
+	pop: (a, f) => mailAccessSet('pop', a, f),
+	signature: signatureCommand,
+	backup: backupCommand,
+	restore: restoreCommand,
+	export: exportCommand,
+	'cache-clear': cacheClearCommand,
 	draft: draftCommand,
 	'update-draft': updateDraftCommand,
 	drafts: draftsCommand,

@@ -28,6 +28,11 @@ export const flagGroups: Readonly<Record<string, FlagSpec[]>> = {
 		f('headers', 'extra headers to include, comma-separated', 'list'),
 		f('body', 'include each message text'),
 		f('max-body', 'trim bodies to this many characters', 'n'),
+		f(
+			'cache',
+			'reuse this search result while younger than this (5m)',
+			'duration',
+		),
 	],
 	draft: [
 		f('to', 'recipients', 'addresses'),

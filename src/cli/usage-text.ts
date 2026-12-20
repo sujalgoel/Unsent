@@ -41,6 +41,16 @@ Organize (ids, "-" for ids on stdin, or --query "<search>" [--all]; --threads, -
   gmail token-store <account> keychain|file   where the login is kept
   gmail unlink <account> [--keep-access]     cancels the login at Google and removes it here
 
+Filters and settings:
+  gmail filters <account> [--xml]            filters-apply <account> <file> [--prune] [--dry-run]
+  gmail filter-create <account> --from x --label L --archive ...   filter-delete, filter-test
+  gmail signature <account> [--set ..]       mail-settings, imap|pop on|off, vacation-off
+
+Backup:
+  gmail backup <account> <folder> [--query ..] [--dry-run]   run again for just the changes
+  gmail restore <account> <folder|file.mbox> [--label Restored]
+  gmail export <account> --query ".." --mbox out.mbox | --eml folder
+
 Watching:
   gmail watch "<search>" [--account a] [--timeout 30m] [--interval 30s] [--stream]
   gmail push-start <account> --topic projects/<p>/topics/<t> [--label INBOX]
