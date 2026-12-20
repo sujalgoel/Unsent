@@ -161,6 +161,8 @@ gmail restore work ~/MailBackup               # back into Gmail, labelled "Resto
 
 A whole-mailbox backup that has run before asks Gmail's history what changed, so the next run takes seconds; a stopped run picks up where it left off. `restore` takes a backup folder, a folder of `.eml` files or an mbox file, imports them as received mail (never sent anywhere), and skips any message that is already there, so it's safe to run twice. `search --cache 5m` reuses a search's result for that long; `gmail cache-clear` forgets them.
 
+**notmuch:** `gmail notmuch-sync <account> ~/Mail/work [--query "<search>"]` keeps a maildir and a notmuch database in step with Gmail, both ways: labels become tags (starred is `flagged`, trash is `deleted`, your labels keep their names), and tags you change in notmuch go back up as labels. It uses its own notmuch config inside that folder, so your main notmuch setup is untouched.
+
 ### Analytics
 
 | Command                                                                    | What it does                                                                                     |

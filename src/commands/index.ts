@@ -49,4 +49,5 @@ export { backupCommand } from './backup-command.ts';
 export { restoreCommand } from './restore-command.ts';
 export { exportCommand } from './export-command.ts';
 export { cacheClearCommand } from './cache-clear-command.ts';
+export { notmuchSyncCommand } from './notmuch-sync-command.ts';
 export { commandTable } from './command-table.ts';

@@ -49,6 +49,7 @@ import { backupCommand } from './backup-command.ts';
 import { restoreCommand } from './restore-command.ts';
 import { exportCommand } from './export-command.ts';
 import { cacheClearCommand } from './cache-clear-command.ts';
+import { notmuchSyncCommand } from './notmuch-sync-command.ts';
 
 // Command name -> handler(positionalArgs, flags). There is no send command.
 export const commandTable: Readonly<Record<string, CommandHandler>> = {
@@ -111,6 +112,7 @@ export const commandTable: Readonly<Record<string, CommandHandler>> = {
 	restore: restoreCommand,
 	export: exportCommand,
 	'cache-clear': cacheClearCommand,
+	'notmuch-sync': notmuchSyncCommand,
 	draft: draftCommand,
 	'update-draft': updateDraftCommand,
 	drafts: draftsCommand,

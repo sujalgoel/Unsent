@@ -14,6 +14,7 @@ const files = [
 	'end-to-end-watch',
 	'end-to-end-auth',
 	'end-to-end-backup',
+	'end-to-end-notmuch',
 ];
 let failed = false;
 for (const f of files) {

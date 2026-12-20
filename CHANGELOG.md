@@ -58,6 +58,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - **`gmail restore`** puts a backup, a folder of `.eml` files or an mbox back into Gmail, skipping messages already there.
 - **`gmail export`** writes matching mail as an mbox file or `.eml` files.
 - **`search --cache 5m`** reuses a recent search's result; `gmail cache-clear` empties the cache.
+- **`gmail notmuch-sync`** keeps a maildir and notmuch in step with Gmail both ways: labels become tags, and tags changed in notmuch go back as labels.
 
 ### Fixed
 

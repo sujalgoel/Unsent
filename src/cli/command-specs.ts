@@ -411,4 +411,15 @@ export const commandSpecs: CommandSpec[] = [
 		],
 	),
 	spec('cache-clear', 'forget cached search results', []),
+	spec(
+		'notmuch-sync',
+		'two-way sync of mail and labels with notmuch',
+		['account', 'maildir'],
+		[
+			flag('query', 'only mail matching this search', 'search'),
+			flag('max', 'at most this many (default 10,000)', 'n'),
+			...dryRunFlag,
+		],
+		true,
+	),
 ];
