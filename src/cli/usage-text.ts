@@ -19,6 +19,15 @@ It makes drafts only. It has no send command: you send drafts in Gmail.
       also: [--from alias] [--signature] [--markdown] [--body-file -] [--dry-run]
   gmail draft <account> --eml message.eml            save an .eml file as a draft
   gmail aliases <account>                            send-as addresses for --from
+
+Organize (ids, "-" for ids on stdin, or --query "<search>" [--all]; --threads, --dry-run):
+  gmail archive|unarchive|mark-read|mark-unread|star|unstar <account> <ids...>
+  gmail important|unimportant|spam|unspam|trash|untrash <account> <ids...>
+  gmail label <account> <ids...> --add "Name" --remove "Name"
+  gmail labels <account> [--counts] [--user]
+  gmail label-create|label-delete <account> "<name>"
+  gmail label-rename <account> "<old>" "<new>"
+  gmail label-suggest <account> <messageId>
       add --attach file.pdf to attach a file; repeat it for more (25 MB in total)
   gmail update-draft <account> <draftId> [--to ..] [--subject ..] [--body-file ..]
       [--attach file]... [--remove-attach filename]...

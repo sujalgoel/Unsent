@@ -8,6 +8,7 @@ const files = [
 	'end-to-end-search',
 	'end-to-end-files',
 	'end-to-end-compose',
+	'end-to-end-organize',
 ];
 let failed = false;
 for (const f of files) {

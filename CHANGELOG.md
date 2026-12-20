@@ -26,6 +26,10 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - **`--from <alias>`** uses a verified "Send mail as" address, and `gmail aliases <account>` lists them.
 - **`--forward <messageId>`** makes a forward as a draft, with the original's attachments.
 - **`--body-file -`** reads the body from stdin; **`--eml file.eml`** saves an .eml file as a draft; drafts can now be saved with no recipient.
+- **Organize your mail:** `archive`, `unarchive`, `mark-read`, `mark-unread`, `star`, `unstar`, `important`, `unimportant`, `spam`, `unspam`, `trash` and `untrash`. Each takes message ids, `-` for ids on stdin, or `--query "<search>"`; `--threads` acts on whole threads; `--dry-run` shows what would change. Up to 1,000 messages per request.
+- **Labels:** `gmail labels` (with `--counts` and `--user`), `label-create`, `label-rename`, `label-delete`, and `gmail label <ids> --add/--remove` by name. Gmail's own labels can't be renamed or deleted.
+- **`gmail label-suggest <account> <messageId>`** ranks your labels by how often you used them on mail from that sender.
+- Every change to your mail is written to the activity log.
 
 ### Changed
 

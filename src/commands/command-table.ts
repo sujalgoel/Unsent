@@ -15,6 +15,13 @@ import { rawCommand } from './raw-command.ts';
 import { draftShowCommand } from './draft-show-command.ts';
 import { unlinkCommand } from './unlink-command.ts';
 import { aliasesCommand } from './aliases-command.ts';
+import { labelsCommand } from './labels-command.ts';
+import { labelCreateCommand } from './label-create-command.ts';
+import { labelRenameCommand } from './label-rename-command.ts';
+import { labelDeleteCommand } from './label-delete-command.ts';
+import { labelSuggestCommand } from './label-suggest-command.ts';
+import { labelCommand } from './label-command.ts';
+import { actionCommand } from './action-command.ts';
 
 // Command name -> handler(positionalArgs, flags). There is no send command.
 export const commandTable: Readonly<Record<string, CommandHandler>> = {
@@ -31,6 +38,24 @@ export const commandTable: Readonly<Record<string, CommandHandler>> = {
 	'draft-show': draftShowCommand,
 	unlink: unlinkCommand,
 	aliases: aliasesCommand,
+	labels: labelsCommand,
+	'label-create': labelCreateCommand,
+	'label-rename': labelRenameCommand,
+	'label-delete': labelDeleteCommand,
+	'label-suggest': labelSuggestCommand,
+	label: labelCommand,
+	archive: actionCommand('archive'),
+	unarchive: actionCommand('unarchive'),
+	'mark-read': actionCommand('mark-read'),
+	'mark-unread': actionCommand('mark-unread'),
+	star: actionCommand('star'),
+	unstar: actionCommand('unstar'),
+	important: actionCommand('important'),
+	unimportant: actionCommand('unimportant'),
+	spam: actionCommand('spam'),
+	unspam: actionCommand('unspam'),
+	trash: actionCommand('trash'),
+	untrash: actionCommand('untrash'),
 	draft: draftCommand,
 	'update-draft': updateDraftCommand,
 	drafts: draftsCommand,

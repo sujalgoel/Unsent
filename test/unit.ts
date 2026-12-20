@@ -34,6 +34,7 @@ import {
 import { globToRegExp, mapLimit } from '../src/util/index.ts';
 import { searchOptionsFromFlags } from '../src/search/index.ts';
 import { resolveAccount } from '../src/config/index.ts';
+import { actions, findLabel, idsFromInput } from '../src/organize/index.ts';
 import type {
 	Account,
 	GmailMessage,
@@ -440,4 +441,32 @@ await test('quoteOriginal and markdownToHtml', () => {
 await test('a draft with no recipient has no To header', () => {
 	const text = unpack(buildRawMessage({ from: 'a', body: 'hi' }));
 	assert.doesNotMatch(text, /^To:/m);
+});
+
+await test('findLabel finds by id or name (any case) and suggests close names', () => {
+	const labels = [
+		{ id: 'INBOX', name: 'INBOX', type: 'system' as const },
+		{ id: 'Label_1', name: 'Clients/Acme', type: 'user' as const },
+	];
+	assert.equal(findLabel(labels, 'Label_1').name, 'Clients/Acme');
+	assert.equal(findLabel(labels, 'clients/acme').id, 'Label_1');
+	assert.throws(
+		() => findLabel(labels, 'acme'),
+		/No label "acme"\. Did you mean: Clients\/Acme\?/,
+	);
+});
+
+await test('organizing actions map to the right label changes', () => {
+	assert.deepEqual(actions.archive, { add: [], remove: ['INBOX'] });
+	assert.deepEqual(actions['mark-read'], { add: [], remove: ['UNREAD'] });
+	assert.deepEqual(actions.spam, { add: ['SPAM'], remove: ['INBOX'] });
+	assert.equal(actions.trash, 'trash');
+});
+
+await test('idsFromInput de-duplicates ids and refuses an empty list', async () => {
+	assert.deepEqual(await idsFromInput(someone, ['a', 'b', 'a'], {}), [
+		'a',
+		'b',
+	]);
+	await assert.rejects(idsFromInput(someone, [], {}), /No messages/);
 });

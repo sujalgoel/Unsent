@@ -94,6 +94,27 @@ Repeat `gmail link` for each account. Logins are stored in `~/.config/gmail/acco
 | `gmail link [email]`                                                          | Link another account                                                                                                                                                           |
 | `gmail unlink <account> [--keep-access]`                                      | Cancel the login at Google and remove it from this machine                                                                                                                     |
 
+### Organize
+
+Each of these takes message ids, `-` to read ids from stdin, or `--query "<search>"` (add `--all` for every page). `--threads` acts on thread ids instead, and `--dry-run` shows what would change without changing it. Up to 1,000 messages go in each request.
+
+| Command                                                                 | What it does                                                  |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `gmail archive` / `unarchive` `<account> <ids…>`                        | Take out of, or put back in, the inbox                        |
+| `gmail mark-read` / `mark-unread` `<account> <ids…>`                    | Mark read or unread                                           |
+| `gmail star` / `unstar`, `important` / `unimportant` `<account> <ids…>` | Star, or mark important                                       |
+| `gmail spam` / `unspam`, `trash` / `untrash` `<account> <ids…>`         | Spam, or Trash (Gmail empties Trash after 30 days)            |
+| `gmail label <account> <ids…> --add "Name" --remove "Name"`             | Add or remove your own labels (repeat for more)               |
+| `gmail labels <account> [--counts] [--user]`                            | List labels, with message and unread totals                   |
+| `gmail label-create` / `label-delete <account> "<name>"`                | Make or remove a label (`Parent/Child` nests it)              |
+| `gmail label-rename <account> "<old>" "<new>"`                          | Rename a label                                                |
+| `gmail label-suggest <account> <messageId>`                             | Your labels ranked by how often you used them for this sender |
+
+```sh
+gmail archive work --query "from:newsletter@example.com older_than:7d" --all --dry-run
+gmail search "is:unread from:boss" --account work | jq -r '.[].id' | gmail star work -
+```
+
 `<account>` can be the full address or any unique part of it (`work`, `personal`). Set `GMAIL_ACCOUNT=work` to use that account whenever you don't name one. Calls to Google are retried with backoff when Google rate-limits you or has a hiccup. Output is JSON; add `--text` for a readable view. Every draft created or updated is logged to `~/.config/gmail/activity.log`.
 
 ## Test
