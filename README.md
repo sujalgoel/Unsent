@@ -37,7 +37,12 @@ Every change, version by version, is in the [changelog](CHANGELOG.md).
 
 ```sh
 npm install -g @sujalgoel/gmail-cli    # puts `gmail` on your PATH (Node 20+)
+brew install sujalgoel/tap/gmail-cli   # Homebrew, macOS or Linux
+curl -fsSL https://raw.githubusercontent.com/sujalgoel/gmail-cli/main/install.sh | sh
+                                       # one file, no Node needed; checks its SHA-256 first
 ```
+
+Windows: download `gmail-windows-x64.exe` from the [latest release](https://github.com/sujalgoel/gmail-cli/releases/latest), or use npm.
 
 Or from source:
 
@@ -55,7 +60,7 @@ docker build -t gmail-cli .
 docker run --rm -it -v ~/.config/gmail:/config gmail-cli search "is:unread"
 ```
 
-As one file with no Node needed: `node scripts/build-binary.ts` builds `release.nosync/gmail-<os>-<arch>` and its `.sha256` for your machine.
+To build the single file yourself: `node scripts/build-binary.ts` writes `release.nosync/gmail-<os>-<arch>` and its `.sha256`.
 
 ### One-time Google setup (about 5 minutes)
 

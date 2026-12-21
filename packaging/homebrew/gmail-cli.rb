@@ -5,8 +5,8 @@
 class GmailCli < Formula
   desc "Read, search, organize and draft Gmail across accounts (never sends)"
   homepage "https://github.com/sujalgoel/gmail-cli"
-  url "https://registry.npmjs.org/@sujalgoel/gmail-cli/-/gmail-cli-1.1.0.tgz"
-  sha256 "a72e0fe83f88c57b034cfa8eb40db6f01be2a3695fc39279f9d262ac9974040a"
+  url "https://registry.npmjs.org/@sujalgoel/gmail-cli/-/gmail-cli-1.2.0.tgz"
+  sha256 "92ffa43b8957e27af6f0ea9a5d47dfd8c48319dc1aafbc2e372738e69fdd7a06"
   license "MIT"
 
   depends_on "node"
