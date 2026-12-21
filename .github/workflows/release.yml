@@ -6,6 +6,7 @@ name: release
 on:
     push:
         tags: ['v*']
+    workflow_dispatch: # build and smoke-test every binary without releasing
 
 permissions:
     contents: write
@@ -36,6 +37,17 @@ jobs:
             - run: node scripts/build-binary.ts
               env:
                   RELEASE_DIR: release
+            - name: Smoke-test the binary on this OS
+              shell: bash
+              run: |
+                  bin=$(ls release/gmail-* | grep -v sha256)
+                  "$bin" | grep -q "gmail search" || "$bin" 2>&1 | grep -q "gmail search"
+                  "$bin" schema | grep -q '"sends": false'
+                  "$bin" completion bash | grep -q complete
+                  printf '{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n' | "$bin" mcp | grep -q '"top_senders"'
+                  set +e; "$bin" frobnicate >/dev/null 2>&1; code=$?; set -e
+                  test "$code" -eq 2
+                  echo "smoke test passed: $bin"
             - uses: actions/upload-artifact@v4
               with:
                   name: binary-${{ matrix.os }}
@@ -43,6 +55,7 @@ jobs:
 
     publish:
         needs: binary
+        if: startsWith(github.ref, 'refs/tags/v')
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
