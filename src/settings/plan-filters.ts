@@ -1,5 +1,5 @@
 import type { NamedFilter } from '../types/index.ts';
-import { filterKey } from './filter-names.ts';
+import { filterKey } from './filter-key.ts';
 
 export interface FilterPlan {
 	create: NamedFilter[]; // in the file, not in Gmail

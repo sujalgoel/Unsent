@@ -55,6 +55,11 @@ Watching:
   gmail push-start <account> --topic projects/<p>/topics/<t> [--label INBOX]
   gmail push-stop <account>
 
+Contacts, calendar, summaries (link with --with contacts,calendar):
+  gmail contacts <account> "<name>"          calendars, events, event-add, event-delete
+  gmail summarize <account> <threadId> [--last N]   uses your Anthropic API key
+  gmail anthropic-key set [--keychain] | show | remove
+
 Analytics:
   gmail top-senders <account> [--query "in:inbox"] [--scan 500] [--top 20] [--by domain]
   gmail stats <account>                message, folder and label totals

@@ -1,20 +1,9 @@
 import { gmailScope } from '../api/gmail-scope.ts';
+import { EXTRA_SCOPES } from './extra-scopes.ts';
 
 // Basic mail settings: filters, signature, IMAP/POP, vacation. Read-only for
 // anything that would make Gmail send mail by itself (see src/settings).
 const SETTINGS = 'https://www.googleapis.com/auth/gmail.settings.basic';
-
-// Optional extras, asked for only with `gmail link --with contacts,calendar`.
-export const EXTRA_SCOPES: Record<string, string[]> = {
-	contacts: [
-		'https://www.googleapis.com/auth/contacts.readonly',
-		'https://www.googleapis.com/auth/contacts.other.readonly',
-	],
-	calendar: [
-		'https://www.googleapis.com/auth/calendar.events',
-		'https://www.googleapis.com/auth/calendar.calendarlist.readonly',
-	],
-};
 
 // The Google scopes for a link: full use (read, label, draft, settings) or
 // read-only, plus any extras.

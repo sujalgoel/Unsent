@@ -1,6 +1,6 @@
 import type { Account, GmailLabel, NamedFilter } from '../types/index.ts';
 import { settingsRequest } from './settings-request.ts';
-import { toGmail } from './filter-names.ts';
+import { toGmail } from './to-gmail.ts';
 
 // Create one filter. Forwarding filters are refused: this tool never sends.
 export async function createFilter(

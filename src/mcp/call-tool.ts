@@ -4,18 +4,7 @@ import { commandTable } from '../commands/command-table.ts';
 import type { Flags } from '../types/index.ts';
 import { mcpFlag } from './mcp-flag.ts';
 import { readOnlyReason } from '../config/read-only-reason.ts';
-
-// Commands an agent may not run: they need a person (browser sign-in), give
-// up a login, or are about the CLI itself.
-export const MCP_HIDDEN = new Set([
-	'link',
-	'unlink',
-	'mcp',
-	'shell',
-	'completion',
-	'token-store',
-	'setup',
-]);
+import { MCP_HIDDEN } from './mcp-hidden.ts';
 
 // Run one tool call through the same handler the CLI uses.
 export async function callTool(

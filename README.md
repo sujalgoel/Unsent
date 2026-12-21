@@ -187,7 +187,7 @@ Events are added without guests and changed with `sendUpdates=none`, so no invit
 
 ### Thread summaries
 
-`gmail summarize <account> <threadId>` gives a short summary, the action items, and whether you owe anyone a reply. It uses Claude with your own Anthropic credentials: `ant auth login`, or set `ANTHROPIC_API_KEY`. Only that thread's text is sent. `--last 5` limits it to the latest messages, `--model` (or `GMAIL_SUMMARY_MODEL`) picks another model.
+`gmail summarize <account> <threadId>` gives a short summary, the action items, and whether you owe anyone a reply. It uses Claude with your own Anthropic API key. Save it once with `gmail anthropic-key set` (it asks without showing what you type; add `--keychain` to keep it in the macOS Keychain or Linux Secret Service instead of a file only you can read). `ANTHROPIC_API_KEY` or an `ant auth login` sign-in work too. Only that thread's text is sent. `--last 5` limits it to the latest messages, `--model` (or `GMAIL_SUMMARY_MODEL`) picks another model.
 
 ### Analytics
 

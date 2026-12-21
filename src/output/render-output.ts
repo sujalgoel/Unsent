@@ -1,7 +1,8 @@
 import { formatTable } from './format-table.ts';
 import { formatText } from './format-text.ts';
 import { formatYaml } from './format-yaml.ts';
-import { columnsOf, pickFields } from './pick-fields.ts';
+import { pickFields } from './pick-fields.ts';
+import { columnsOf } from './columns-of.ts';
 import { safeOutput } from './safe-output.ts';
 import { toRows } from './to-rows.ts';
 

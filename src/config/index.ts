@@ -9,3 +9,4 @@ export { keychain } from './keychain.ts';
 export { refreshTokenOf } from './refresh-token-of.ts';
 export { readOnlyReason } from './read-only-reason.ts';
 export { resultCache } from './result-cache.ts';
+export { anthropicKey, type KeyStore } from './anthropic-key.ts';

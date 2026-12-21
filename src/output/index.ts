@@ -7,5 +7,6 @@ export { formatTable } from './format-table.ts';
 export { formatYaml } from './format-yaml.ts';
 export { safeOutput } from './safe-output.ts';
 export { toRows } from './to-rows.ts';
-export { pickFields, columnsOf } from './pick-fields.ts';
+export { pickFields } from './pick-fields.ts';
+export { columnsOf } from './columns-of.ts';
 export { cellText } from './cell-text.ts';

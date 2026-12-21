@@ -50,6 +50,7 @@ export { exportCommand } from './export-command.ts';
 export { cacheClearCommand } from './cache-clear-command.ts';
 export { notmuchSyncCommand } from './notmuch-sync-command.ts';
 export { summarizeCommand } from './summarize-command.ts';
+export { anthropicKeyCommand } from './anthropic-key-command.ts';
 export { contactsCommand } from './contacts-command.ts';
 export { calendarsCommand } from './calendars-command.ts';
 export { eventsCommand } from './events-command.ts';

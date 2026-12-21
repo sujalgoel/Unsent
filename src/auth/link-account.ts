@@ -7,7 +7,8 @@ import { readPastedCode } from './read-pasted-code.ts';
 import { exchangeCode } from './exchange-code.ts';
 import { fetchProfile } from './fetch-profile.ts';
 import { copyToClipboard } from './copy-to-clipboard.ts';
-import { EXTRA_SCOPES, scopeUrl } from './scope-url.ts';
+import { EXTRA_SCOPES } from './extra-scopes.ts';
+import { scopeUrl } from './scope-url.ts';
 
 export interface LinkOptions {
 	readOnly: boolean; // gmail.readonly instead of gmail.modify

@@ -427,6 +427,12 @@ export const commandSpecs: CommandSpec[] = [
 			flag('model', 'Claude model (default claude-opus-5-5)', 'id'),
 		],
 	),
+	spec(
+		'anthropic-key',
+		'save the API key summarize uses (file, or --keychain)',
+		['set|show|remove'],
+		[flag('keychain', 'keep it in the OS keychain instead of a file')],
+	),
 	spec('contacts', 'people matching a name, with their addresses', [
 		'account',
 		'name',

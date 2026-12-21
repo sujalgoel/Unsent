@@ -1,6 +1,8 @@
 export { settingsRequest } from './settings-request.ts';
 export { listFilters } from './list-filters.ts';
-export { toNamed, toGmail, filterKey } from './filter-names.ts';
+export { toNamed } from './to-named.ts';
+export { toGmail } from './to-gmail.ts';
+export { filterKey } from './filter-key.ts';
 export { filterFromFlags } from './filter-from-flags.ts';
 export { filtersXml } from './filters-xml.ts';
 export { planFilters, type FilterPlan } from './plan-filters.ts';

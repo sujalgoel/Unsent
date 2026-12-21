@@ -1,1 +1,2 @@
-export { summarizeThread, threadText } from './summarize-thread.ts';
+export { summarizeThread } from './summarize-thread.ts';
+export { threadText } from './thread-text.ts';

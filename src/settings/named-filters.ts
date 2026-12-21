@@ -1,7 +1,7 @@
 import { listLabels } from '../organize/index.ts';
 import type { Account, GmailLabel, NamedFilter } from '../types/index.ts';
 import { listFilters } from './list-filters.ts';
-import { toNamed } from './filter-names.ts';
+import { toNamed } from './to-named.ts';
 
 // The account's filters with label names, and the labels used to name them.
 export async function namedFilters(

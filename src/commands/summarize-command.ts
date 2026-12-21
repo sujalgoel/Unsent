@@ -1,4 +1,4 @@
-import { resolveAccount } from '../config/index.ts';
+import { anthropicKey, resolveAccount } from '../config/index.ts';
 import { ApiError, gmailRequest } from '../api/index.ts';
 import { flagText } from '../flags/index.ts';
 import { fullMessage, threadUrl } from '../mail/index.ts';
@@ -13,11 +13,17 @@ const USAGE =
 async function summarize(model: string, messages: FullMessage[]) {
 	const { default: Anthropic } = await import('@anthropic-ai/sdk');
 	try {
-		return await summarizeThread(new Anthropic(), model, messages);
+		// ANTHROPIC_API_KEY wins; then a key saved with `gmail anthropic-key set`;
+		// then the SDK's own sources (an `ant auth login` sign-in)
+		const saved = process.env['ANTHROPIC_API_KEY']
+			? undefined
+			: anthropicKey.load()?.key;
+		const client = new Anthropic(saved ? { apiKey: saved } : {});
+		return await summarizeThread(client, model, messages);
 	} catch (e) {
 		if (/authentication method/i.test((e as Error).message))
 			throw new Error(
-				'No Anthropic credentials. Sign in with `ant auth login`, or set ANTHROPIC_API_KEY.',
+				'No Anthropic credentials. Save a key with `gmail anthropic-key set`, sign in with `ant auth login`, or set ANTHROPIC_API_KEY.',
 				{ cause: e },
 			);
 		// keep the HTTP status, so exit codes match the rest of the tool

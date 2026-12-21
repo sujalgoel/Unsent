@@ -4,3 +4,4 @@ export { stdin } from './stdin.ts';
 export { splitWords } from './split-words.ts';
 export { parseDuration } from './parse-duration.ts';
 export { didYouMean } from './did-you-mean.ts';
+export { readSecret } from './read-secret.ts';

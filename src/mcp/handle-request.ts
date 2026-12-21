@@ -1,6 +1,7 @@
 import { commandSpecs } from '../cli/command-specs.ts';
 import { safeOutput } from '../output/index.ts';
-import { callTool, MCP_HIDDEN } from './call-tool.ts';
+import { callTool } from './call-tool.ts';
+import { MCP_HIDDEN } from './mcp-hidden.ts';
 import { toolFromSpec } from './tool-from-spec.ts';
 
 interface Request {

@@ -7,4 +7,5 @@ export { copyToClipboard } from './copy-to-clipboard.ts';
 export { linkAccount } from './link-account.ts';
 export { revokeToken } from './revoke-token.ts';
 export { codeFromRedirect } from './code-from-redirect.ts';
-export { scopeUrl, EXTRA_SCOPES } from './scope-url.ts';
+export { scopeUrl } from './scope-url.ts';
+export { EXTRA_SCOPES } from './extra-scopes.ts';

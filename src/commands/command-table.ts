@@ -50,6 +50,7 @@ import { exportCommand } from './export-command.ts';
 import { cacheClearCommand } from './cache-clear-command.ts';
 import { notmuchSyncCommand } from './notmuch-sync-command.ts';
 import { summarizeCommand } from './summarize-command.ts';
+import { anthropicKeyCommand } from './anthropic-key-command.ts';
 import { contactsCommand } from './contacts-command.ts';
 import { calendarsCommand } from './calendars-command.ts';
 import { eventsCommand } from './events-command.ts';
@@ -118,6 +119,7 @@ export const commandTable: Readonly<Record<string, CommandHandler>> = {
 	'cache-clear': cacheClearCommand,
 	'notmuch-sync': notmuchSyncCommand,
 	summarize: summarizeCommand,
+	'anthropic-key': anthropicKeyCommand,
 	contacts: contactsCommand,
 	calendars: calendarsCommand,
 	events: eventsCommand,
