@@ -1,5 +1,5 @@
 import { resolveAccount } from '../config/index.ts';
-import { gmailRequest } from '../api/index.ts';
+import { ApiError, gmailRequest } from '../api/index.ts';
 import { flagText } from '../flags/index.ts';
 import { fullMessage, threadUrl } from '../mail/index.ts';
 import { summarizeThread } from '../summary/index.ts';
@@ -20,6 +20,10 @@ async function summarize(model: string, messages: FullMessage[]) {
 				'No Anthropic credentials. Sign in with `ant auth login`, or set ANTHROPIC_API_KEY.',
 				{ cause: e },
 			);
+		// keep the HTTP status, so exit codes match the rest of the tool
+		// (401 login, 404 unknown model, 429 rate limited, 5xx service)
+		if (e instanceof Anthropic.APIError && typeof e.status === 'number')
+			throw new ApiError(`Anthropic: ${e.message}`, e.status);
 		throw e;
 	}
 }

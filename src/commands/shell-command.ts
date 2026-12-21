@@ -2,7 +2,7 @@ import { createInterface } from 'node:readline';
 // Direct file imports, not the cli barrel: cli/run-cli imports the commands.
 import { commandSpecs } from '../cli/command-specs.ts';
 import { runCli } from '../cli/run-cli.ts';
-import { splitWords, stdin } from '../util/index.ts';
+import { didYouMean, splitWords, stdin } from '../util/index.ts';
 
 const names = commandSpecs.map((s) => s.name);
 const complete = (line: string): [string[], string] => {
@@ -10,8 +10,32 @@ const complete = (line: string): [string[], string] => {
 	return [hits.length ? hits : names, line];
 };
 
+// One typed line. A typo gets one short line (the CLI would print the whole
+// help); "help" prints it on purpose. shell and mcp can't run inside a shell.
+async function runLine(words: string[]): Promise<void> {
+	const [cmd = ''] = words;
+	if (!cmd) return;
+	if (cmd === 'help') {
+		await runCli([]);
+		return;
+	}
+	if (cmd === 'shell' || cmd === 'mcp') {
+		console.error(
+			`"${cmd}" can't run inside the shell; run "gmail ${cmd}" on its own.`,
+		);
+		return;
+	}
+	if (!names.includes(cmd)) {
+		console.error(
+			`Unknown command "${cmd}".${didYouMean(cmd, names)} Type "help" for all of them.`,
+		);
+		return;
+	}
+	await runCli(words);
+}
+
 // gmail shell: type commands without "gmail" in front; Tab completes command
-// names; "exit" or Ctrl-D leaves. Each line runs exactly like the CLI.
+// names; "help" lists them; "exit" or Ctrl-D leaves. Each line runs like the CLI.
 export async function shellCommand(): Promise<undefined> {
 	stdin.allow(false);
 	const rl = createInterface({
@@ -31,8 +55,7 @@ export async function shellCommand(): Promise<undefined> {
 			}
 		})();
 		if (words[0] === 'exit' || words[0] === 'quit') break;
-		if (words.length && !['shell', 'mcp'].includes(words[0] ?? ''))
-			await runCli(words);
+		await runLine(words);
 		rl.prompt();
 	}
 	rl.close();

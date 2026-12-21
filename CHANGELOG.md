@@ -69,6 +69,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - A message id like `../profile` (or with `%2e%2e`, `?`, `#`) could turn into a different API call; such ids are now refused before anything is sent (exit 2).
 - `archive --query` (and the other organizing commands) failed when the search matched nothing; it now reports 0 changed.
 - `label-create` now says so when the label already exists, `--dry-run` included.
+- A mistyped command says "Did you mean: search?" instead of printing the whole help, in the CLI and in `gmail shell`; the shell also takes `help`.
+- `summarize` errors from the API keep their meaning in the exit code (3 bad key, 4 unknown model, 5 rate limited).
 
 ### Changed
 
