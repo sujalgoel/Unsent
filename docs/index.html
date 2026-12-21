@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+		<title>
+			gmail-cli: every Gmail account from your terminal. It never sends.
+		</title>
+		<meta
+			name="description"
+			content="Read, search, organize and draft Gmail across all your accounts from one command, or let your AI agent do it over MCP. It has no send command."
+		/>
+		<meta property="og:title" content="gmail-cli" />
+		<meta
+			property="og:description"
+			content="Every Gmail account from your terminal, and from your AI agent. It never sends."
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="style.css" />
+		<script src="app.js" defer></script>
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to the docs</a>
+		<header class="top">
+			<a class="brand" href="#">gmail-cli</a>
+			<nav aria-label="Sections">
+				<a href="#install">Install</a>
+				<a href="#setup">Setup</a>
+				<a href="#commands">Commands</a>
+				<a href="#agents">Agents</a>
+				<a href="#safety">Never sends</a>
+				<a href="https://github.com/sujalgoel/gmail-cli">GitHub</a>
+			</nav>
+		</header>
+
+		<main id="main">
+			<section class="hero" aria-labelledby="hero-title">
+				<h1 id="hero-title">
+					Every Gmail account, from your terminal.<br />It never
+					sends.
+				</h1>
+				<p class="lede">
+					Search all your accounts at once, read whole threads, file
+					mail, manage filters, back up, and write drafts that land in
+					the right thread. You press Send yourself, in Gmail.
+				</p>
+
+				<div class="airmail">
+					<div class="airmail-inner">
+						<div class="airmail-head">
+							<h2>Paste this into your AI agent</h2>
+							<button
+								class="copy"
+								type="button"
+								data-copy="prompt"
+							>
+								Copy prompt
+							</button>
+						</div>
+						<p class="hint">
+							Claude Code, Cursor, Codex, Windsurf, or any agent
+							that can run commands. It installs gmail, walks you
+							through the Google Cloud clicks, links your accounts
+							and connects itself. About 10 minutes.
+						</p>
+						<pre class="prompt" id="prompt" tabindex="0">
+Loading the prompt…</pre>
+						<noscript
+							><p>
+								The prompt is in
+								<a href="agent-setup.md">agent-setup.md</a>.
+							</p></noscript
+						>
+					</div>
+				</div>
+			</section>
+
+			<section id="install" aria-labelledby="install-title">
+				<h2 id="install-title">Install it yourself</h2>
+				<div class="cmds">
+					<div class="cmd">
+						<p>npm, with Node 20 or newer</p>
+						<code>npm install -g @sujalgoel/gmail-cli</code>
+						<button
+							class="copy small"
+							type="button"
+							aria-label="Copy the npm command"
+						>
+							Copy
+						</button>
+					</div>
+					<div class="cmd">
+						<p>Homebrew, on macOS or Linux</p>
+						<code>brew install sujalgoel/tap/gmail-cli</code>
+						<button
+							class="copy small"
+							type="button"
+							aria-label="Copy the Homebrew command"
+						>
+							Copy
+						</button>
+					</div>
+					<div class="cmd">
+						<p>
+							One file, no Node needed (checks its SHA-256 first)
+						</p>
+						<code
+							>curl -fsSL
+							https://raw.githubusercontent.com/sujalgoel/gmail-cli/main/install.sh
+							| sh</code
+						>
+						<button
+							class="copy small"
+							type="button"
+							aria-label="Copy the install script command"
+						>
+							Copy
+						</button>
+					</div>
+				</div>
+				<p class="aside">
+					Windows: download <code>gmail-windows-x64.exe</code> from
+					the
+					<a
+						href="https://github.com/sujalgoel/gmail-cli/releases/latest"
+						>latest release</a
+					>. Docker: <code>docker build -t gmail-cli .</code> in the
+					repo, logins in a volume.
+				</p>
+			</section>
+
+			<section id="setup" aria-labelledby="setup-title">
+				<h2 id="setup-title">Set up Google once</h2>
+				<p>
+					gmail-cli signs in through your own Google Cloud app, so
+					your mail never passes through anyone else's server.
+				</p>
+				<ol class="steps">
+					<li>
+						<a href="https://console.cloud.google.com/projectcreate"
+							>Create a project</a
+						>
+						and
+						<a
+							href="https://console.cloud.google.com/apis/library/gmail.googleapis.com"
+							>enable the Gmail API</a
+						>.
+					</li>
+					<li>
+						On the
+						<a href="https://console.cloud.google.com/auth/overview"
+							>OAuth consent screen</a
+						>, choose External, then <strong>Publish app</strong>.
+						In Testing, Google signs you out every 7 days.
+					</li>
+					<li>
+						<a
+							href="https://console.cloud.google.com/auth/clients/create"
+							>Create a Desktop app client</a
+						>
+						and download its JSON.
+					</li>
+					<li>
+						<code
+							>gmail setup --client
+							~/Downloads/client_secret_….json</code
+						>
+					</li>
+					<li>
+						<code>gmail link you@gmail.com</code> for each account.
+						Add <code>--manual</code> on a machine with no browser,
+						<code>--read-only</code> for an account that can't
+						change anything,
+						<code>--with contacts,calendar</code> for those too.
+					</li>
+				</ol>
+			</section>
+
+			<section id="commands" aria-labelledby="commands-title">
+				<h2 id="commands-title">What it does</h2>
+				<p>
+					Every command takes
+					<code>--format json|text|csv|tsv|ndjson|yaml</code> and
+					<code>--fields</code>. Anything that changes mail takes
+					<code>--dry-run</code>. <code>gmail schema</code> lists them
+					all.
+				</p>
+				<dl class="ref">
+					<div>
+						<dt>Read</dt>
+						<dd>
+							<code>search "from:stripe newer_than:7d"</code>
+							across every account, <code>thread</code>,
+							<code>message</code>, <code>raw</code>,
+							<code>attachments</code>, and <code>inbox</code>,
+							<code>unread</code>, <code>today</code>.
+						</dd>
+					</div>
+					<div>
+						<dt>Draft</dt>
+						<dd>
+							<code>draft --reply &lt;id&gt;</code> files the
+							reply inside its thread. Reply-all, forward,
+							Markdown, attachments, send-as aliases.
+							<code>update-draft</code> edits in place.
+						</dd>
+					</div>
+					<div>
+						<dt>Organize</dt>
+						<dd>
+							<code>archive</code>, <code>label</code>,
+							<code>star</code>, <code>mark-read</code>,
+							<code>spam</code>, <code>trash</code> and their
+							undos, by id or by <code>--query</code>. Labels too.
+						</dd>
+					</div>
+					<div>
+						<dt>Filters</dt>
+						<dd>
+							<code>filters</code> exports them,
+							<code>filters-apply file.json --dry-run</code> shows
+							the diff, <code>filter-test</code> shows what a
+							filter would catch. Gmail's XML works too.
+						</dd>
+					</div>
+					<div>
+						<dt>Settings</dt>
+						<dd>
+							<code>signature</code>, <code>imap on|off</code>,
+							<code>pop on|off</code>, <code>vacation-off</code>,
+							<code>mail-settings</code>.
+						</dd>
+					</div>
+					<div>
+						<dt>Watch</dt>
+						<dd>
+							<code>watch "from:client" --timeout 2h</code> waits
+							for a reply. <code>--stream</code> prints each new
+							match. <code>push-start</code> uses Pub/Sub.
+						</dd>
+					</div>
+					<div>
+						<dt>Back up</dt>
+						<dd>
+							<code>backup work ~/Mail</code> saves .eml files and
+							only fetches changes after the first run.
+							<code>export --mbox</code>, <code>restore</code>,
+							<code>notmuch-sync</code>.
+						</dd>
+					</div>
+					<div>
+						<dt>Know your mail</dt>
+						<dd>
+							<code>top-senders</code>, <code>stats</code>,
+							<code>size</code>, <code>contacts</code>,
+							<code>events</code>, and
+							<code>summarize &lt;thread&gt;</code> with your own
+							Anthropic API key.
+						</dd>
+					</div>
+				</dl>
+			</section>
+
+			<section id="agents" aria-labelledby="agents-title">
+				<h2 id="agents-title">Use it from an agent</h2>
+				<p>
+					<code>gmail mcp</code> runs an MCP server: every command
+					becomes a tool, read-only ones are marked, and email text
+					comes back marked untrusted, so an email can't pass itself
+					off as instructions.
+				</p>
+				<div class="cmds">
+					<div class="cmd">
+						<p>Claude Code</p>
+						<code>claude mcp add gmail -- gmail mcp</code>
+						<button
+							class="copy small"
+							type="button"
+							aria-label="Copy the Claude Code command"
+						>
+							Copy
+						</button>
+					</div>
+					<div class="cmd">
+						<p>
+							Claude Desktop, Cursor, anything with MCP over stdio
+						</p>
+						<code
+							>{"mcpServers":{"gmail":{"command":"gmail","args":["mcp"]}}}</code
+						>
+						<button
+							class="copy small"
+							type="button"
+							aria-label="Copy the MCP config"
+						>
+							Copy
+						</button>
+					</div>
+				</div>
+				<p>
+					Want a look-but-don't-touch agent? Set
+					<code>GMAIL_READ_ONLY=1</code>, or allow only some commands
+					with <code>GMAIL_ALLOW=search,thread</code>.
+				</p>
+			</section>
+
+			<section id="safety" aria-labelledby="safety-title">
+				<h2 id="safety-title">How "never sends" works</h2>
+				<p>
+					There is no send command, and the request layer refuses any
+					send call before it reaches Google. Filters that forward,
+					auto-forwarding and turning the vacation reply on are left
+					out for the same reason: each would make Gmail send mail on
+					its own.
+				</p>
+				<p>
+					Google has no permission that allows drafts without also
+					allowing sending, so the promise comes from this tool's
+					code, not from Google. Treat the logins in
+					<code>~/.config/gmail</code> like passwords.
+				</p>
+			</section>
+		</main>
+
+		<footer>
+			<p>
+				MIT licensed.
+				<a href="https://github.com/sujalgoel/gmail-cli">Source</a>,
+				<a href="https://www.npmjs.com/package/@sujalgoel/gmail-cli"
+					>npm</a
+				>,
+				<a
+					href="https://github.com/sujalgoel/gmail-cli/blob/main/CHANGELOG.md"
+					>changelog</a
+				>.
+			</p>
+		</footer>
+	</body>
+</html>
