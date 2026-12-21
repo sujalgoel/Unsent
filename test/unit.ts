@@ -181,6 +181,20 @@ await test('ids given to organizing commands are checked and de-duplicated', asy
 	);
 });
 
+await test('table rows: a list of records is the table, a list of values is not', () => {
+	const message = { id: 'm1', subject: 'Hi', labels: ['INBOX', 'UNREAD'] };
+	assert.deepEqual(toRows(message), [message]);
+	assert.deepEqual(
+		toRows({ account: 'a', labels: [{ name: 'Work', messages: 3 }] }),
+		[{ name: 'Work', messages: 3 }],
+	);
+	assert.deepEqual(toRows({ events: [] }), [{ events: [] }]);
+	assert.equal(
+		formatTable(toRows(message), ['subject', 'labels'], 'tsv'),
+		'subject\tlabels\nHi\tINBOX;UNREAD',
+	);
+});
+
 await test('mbox: From lines escaped, messages read back byte for byte', () => {
 	const a = Buffer.from(
 		'Subject: a\r\n\r\nFrom here\r\n>From there\r\nend\r\n',
@@ -277,7 +291,13 @@ import { globToRegExp, mapLimit } from '../src/util/index.ts';
 import { searchOptionsFromFlags } from '../src/search/index.ts';
 import { resolveAccount } from '../src/config/index.ts';
 import { actions, findLabel, idsFromInput } from '../src/organize/index.ts';
-import { formatYaml, renderOutput, safeOutput } from '../src/output/index.ts';
+import {
+	formatTable,
+	formatYaml,
+	renderOutput,
+	safeOutput,
+	toRows,
+} from '../src/output/index.ts';
 import { commandSpecs, exitCodeFor, exitCodes } from '../src/cli/index.ts';
 import { commandTable } from '../src/commands/index.ts';
 import { handleRequest } from '../src/mcp/index.ts';

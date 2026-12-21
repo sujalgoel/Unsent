@@ -19,6 +19,7 @@ const files = [
 	'end-to-end-google',
 	'end-to-end-edges',
 	'end-to-end-mcp-all',
+	'end-to-end-push',
 ];
 let failed = false;
 for (const f of files) {

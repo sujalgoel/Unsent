@@ -71,6 +71,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - `label-create` now says so when the label already exists, `--dry-run` included.
 - A mistyped command says "Did you mean: search?" instead of printing the whole help, in the CLI and in `gmail shell`; the shell also takes `help`.
 - `summarize` errors from the API keep their meaning in the exit code (3 bad key, 4 unknown model, 5 rate limited).
+- `message --format csv|tsv` printed the message's label list instead of the message; table formats now only expand lists of records (and also do so for `contacts`, `calendars` and `events`).
 
 ### Changed
 
