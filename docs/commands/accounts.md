@@ -1,17 +1,44 @@
 # Accounts and safety switches
 
-## Accounts
+## accounts
 
 ```sh
 gmail accounts
-gmail setup [--client <downloaded.json>] [--force]
-gmail link [email] [--manual] [--read-only] [--with contacts,calendar]
-gmail token-store <account> keychain|file
-gmail unlink <account> [--keep-access] [--dry-run]
-gmail aliases <account>
 ```
 
-See [link accounts](/guide/accounts) for what each one does.
+Every linked account.
+
+## setup
+
+```sh
+gmail setup
+```
+
+Checks the OAuth client file and every login, and says what's left to do. `--client <file>` installs the client JSON downloaded from Google (it won't replace a working one without `--force`).
+
+## link
+
+```sh
+gmail link you@gmail.com
+```
+
+Adds an account through Google sign-in. `--manual` for a machine with no browser, `--read-only` for an account that can't change anything, `--with contacts,calendar` for those too. See [link accounts](/guide/accounts).
+
+## token-store
+
+```sh
+gmail token-store <account> keychain
+```
+
+Moves a login into the macOS Keychain or Linux Secret Service; `file` moves it back.
+
+## unlink
+
+```sh
+gmail unlink <account>
+```
+
+Cancels the login at Google and removes it here. `--keep-access` skips the cancelling.
 
 ## Environment variables
 

@@ -29,12 +29,36 @@ gmail search "has:attachment newer_than:7d" --format csv --fields account,from,s
 | `7`  | A `watch` timed out                                                    |
 | `8`  | Refused: read-only mode, `GMAIL_ALLOW`, or an account linked read-only |
 
-## More
+## schema
 
 ```sh
-gmail schema                         # every command, flag, format and exit code, as JSON
-gmail completion zsh > "${fpath[1]}/_gmail"   # tab completion, account names included (also bash, fish)
-gmail shell                          # type commands without "gmail" in front; "help", "exit"
+gmail schema
 ```
 
-Calls to Google are retried with backoff when Google rate-limits you or has a hiccup. A mistyped command suggests the closest ones.
+Every command, flag, format and exit code, as JSON.
+
+## completion
+
+```sh
+gmail completion zsh > "${fpath[1]}/_gmail"
+```
+
+Tab completion, account names included. `bash` and `fish` work too.
+
+## shell
+
+```sh
+gmail shell
+```
+
+Type commands without `gmail` in front. `help` lists them, `exit` leaves, and a typo suggests the closest command.
+
+## cache-clear
+
+```sh
+gmail cache-clear
+```
+
+Forgets search results saved with `search --cache`.
+
+Calls to Google are retried with backoff when Google rate-limits you or has a hiccup.

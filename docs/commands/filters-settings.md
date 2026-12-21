@@ -1,24 +1,27 @@
 # Filters and settings
 
-Changing settings needs a login made with version 1.2 or later, which asks Google for basic settings access. Older logins can still read them; `gmail link <account>` again upgrades one.
+Changing settings needs a login made with version 1.2 or later, which asks Google for basic settings access. Older logins can still read them; `gmail link <account>` again upgrades one. Every command that changes something takes `--dry-run`.
 
-## Filters as code
+## filters
 
 ```sh
-gmail filters work > filters.json                       # export (add --xml for Gmail's format)
-# edit filters.json
-gmail filters-apply work filters.json --dry-run          # see the diff
-gmail filters-apply work filters.json [--prune]          # apply; --prune removes the rest
+gmail filters <account> > filters.json
 ```
 
-`filters-apply` also reads Gmail's own XML export.
+Exports every filter, with label names, as a file you can edit. `--xml` gives Gmail's own export format.
 
-## One filter at a time
+## filters-apply
+
+```sh
+gmail filters-apply <account> filters.json --dry-run
+```
+
+Filters as code: shows what applying the file would change. Run it without `--dry-run` to apply. `--prune` also removes filters that aren't in the file. Gmail's XML export works as the file too.
+
+## filter-create
 
 ```sh
 gmail filter-create <account> --from x@y.com --label Work --archive
-gmail filter-test <account> --from x@y.com                # how much existing mail it catches
-gmail filter-delete <account> <filterId>...
 ```
 
 Criteria: `--from --to --subject --query --not --has-attachment --larger --smaller`.
@@ -26,14 +29,58 @@ Actions: `--label --category --archive --mark-read --star --trash --important --
 
 Filters that **forward** mail aren't supported: they would make Gmail send mail by itself.
 
-## Settings
+## filter-test
 
 ```sh
-gmail signature <account> [--from alias] [--set "<html>" | --set-file sig.html]
-gmail mail-settings <account>        # vacation reply, IMAP, POP, forwarding, language
-gmail imap <account> on|off
-gmail pop <account> on|off
+gmail filter-test <account> --from x@y.com
+```
+
+How much existing mail a filter would catch. Also takes `--id <filterId>` or `--file filters.json`.
+
+## filter-delete
+
+```sh
+gmail filter-delete <account> <filterId>
+```
+
+Deletes one or more filters by id.
+
+## signature
+
+```sh
+gmail signature <account> --set-file signature.html
+```
+
+Without `--set` or `--set-file` it shows the current signature. `--from alias` picks a send-as address.
+
+## mail-settings
+
+```sh
+gmail mail-settings <account>
+```
+
+Vacation reply, IMAP, POP, auto-forwarding, forwarding addresses and language, read-only.
+
+## imap
+
+```sh
+gmail imap <account> on
+```
+
+Turns IMAP access on or off.
+
+## pop
+
+```sh
+gmail pop <account> off
+```
+
+Turns POP access on or off.
+
+## vacation-off
+
+```sh
 gmail vacation-off <account>
 ```
 
-All of them take `--dry-run`. Turning the vacation reply **on** and setting up auto-forwarding are left out on purpose.
+Turns the vacation auto-reply off. There's no way to turn it **on** here: an auto-reply is Gmail sending mail by itself.

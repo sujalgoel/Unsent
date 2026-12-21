@@ -1,12 +1,20 @@
 # Link accounts
 
+## Link an account
+
 ```sh
-gmail link                         # prints a Google sign-in link (copied to the clipboard on macOS)
-gmail link me@work.com             # pre-selects that account
-gmail accounts                     # what's linked
+gmail link you@gmail.com
 ```
 
-Repeat `gmail link` for each account. Wherever a command takes `<account>`, you can give the full address or any unique part of it (`work`, `personal`). Set `GMAIL_ACCOUNT=work` to use that account whenever you don't name one.
+Prints a Google sign-in link (copied to the clipboard on macOS) with that account pre-selected. Open it and press Allow. Repeat for each account.
+
+## See what's linked
+
+```sh
+gmail accounts
+```
+
+Wherever a command takes `<account>`, you can give the full address or any unique part of it (`work`, `personal`). Set `GMAIL_ACCOUNT=work` to use that account whenever you don't name one.
 
 ## Options
 
@@ -21,7 +29,15 @@ Repeat `gmail link` for each account. Wherever a command takes `<account>`, you 
 In `~/.config/gmail/accounts/`, one file per account, readable only by you. `GMAIL_CONFIG_DIR` moves the folder. To keep a login in the macOS Keychain or Linux Secret Service instead:
 
 ```sh
-gmail token-store work keychain    # and `file` to move it back
+gmail token-store work keychain
 ```
 
-To remove an account, `gmail unlink work` cancels the login at Google too (`--keep-access` skips that).
+`file` moves it back.
+
+## Remove an account
+
+```sh
+gmail unlink work
+```
+
+Cancels the login at Google too (`--keep-access` skips that).

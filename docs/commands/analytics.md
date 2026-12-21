@@ -1,19 +1,41 @@
 # Analytics
 
+## top-senders
+
 ```sh
-gmail top-senders <account> [--query "in:inbox"] [--scan 500] [--top 20] [--by domain]
+gmail top-senders <account>
+```
+
+Who sends you the most, with unread counts and their latest subject. `--query` picks the mail (default `in:inbox`), `--scan 500` how many recent messages to read, `--top 20` how many senders to show.
+
+## top-senders --by domain
+
+```sh
+gmail top-senders <account> --query "category:promotions" --by domain --format csv
+```
+
+The same, grouped by domain, here as a spreadsheet.
+
+## stats
+
+```sh
 gmail stats <account>
-gmail size <account> [--query "<search>"] [--scan 2000]
+```
+
+Totals for the mailbox, Gmail's folders, and every label, biggest first.
+
+## size
+
+```sh
+gmail size <account>
+```
+
+Space used by the mail, the average and biggest message, and an estimate for the whole mailbox. `--query` limits it to a search, `--scan 2000` sets how many messages to read.
+
+## profile
+
+```sh
 gmail profile <account>
 ```
 
-| Command       | What it shows                                                                                            |
-| ------------- | -------------------------------------------------------------------------------------------------------- |
-| `top-senders` | Who sends you the most, with unread counts and their latest subject. `--by domain` groups by domain.     |
-| `stats`       | Totals for the mailbox, Gmail's folders, and every label, biggest first.                                 |
-| `size`        | Space used by the matching mail, the average and biggest message, and an estimate for the whole mailbox. |
-| `profile`     | Address, total messages and threads, history id.                                                         |
-
-```sh
-gmail top-senders work --query "category:promotions" --by domain --format csv --fields sender,messages,unread
-```
+Address, total messages and threads, and the history id.

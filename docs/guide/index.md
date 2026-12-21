@@ -2,10 +2,22 @@
 
 gmail-cli reads and drafts email across **all your Gmail accounts** from one command, through the official Gmail API.
 
+Search every account at once:
+
 ```sh
-gmail search "from:stripe newer_than:7d"          # every linked account at once
-gmail thread work 19f1f193de0b7594 --text         # a whole conversation, readable
-gmail draft work --reply 19f1f193de0b7594 --body-file reply.txt   # filed inside that thread
+gmail search "from:stripe newer_than:7d"
+```
+
+Read a whole conversation:
+
+```sh
+gmail thread work 19f1f193de0b7594 --text
+```
+
+Reply inside that thread, as a draft:
+
+```sh
+gmail draft work --reply 19f1f193de0b7594 --body-file reply.txt
 ```
 
 It can search, read, download attachments, organize, manage filters and settings, watch for new mail, back up, and write, edit and delete drafts. **It cannot send.** It has no send command, and its request layer refuses any send call before it reaches Google. You review each draft in Gmail and press Send yourself.

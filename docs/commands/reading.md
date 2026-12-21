@@ -3,47 +3,81 @@
 ## search
 
 ```sh
-gmail search "<gmail query>" [--account work] [--max 15] [--all] [--page-token t]
-             [--headers List-Id,Message-ID] [--body] [--max-body 500] [--cache 5m]
+gmail search "from:stripe newer_than:7d"
 ```
 
-Runs the query on **every linked account** unless you name one, newest first. The query is Gmail's own search syntax (`from:`, `newer_than:7d`, `has:attachment`, `label:`…).
+Runs the query on **every linked account** unless you name one, newest first. The query is Gmail's own search syntax (`from:`, `newer_than:7d`, `has:attachment`, `label:`…). Every result has a `link` that opens the thread in Gmail, in the right account.
 
 | Flag                   | What it does                                                                               |
 | ---------------------- | ------------------------------------------------------------------------------------------ |
-| `--account`            | Search one account.                                                                        |
-| `--max`                | Messages per account (default 15, max 100).                                                |
+| `--account work`       | Search one account.                                                                        |
+| `--max 15`             | Messages per account (default 15, max 100).                                                |
 | `--all`                | Follow every page, up to 2,000 per account.                                                |
-| `--page-token`         | Continue where a search stopped (the token comes back in the results). Needs `--account`.  |
-| `--headers`            | Add these headers to each result.                                                          |
+| `--page-token t`       | Continue where a search stopped (the token comes back in the results). Needs `--account`.  |
+| `--headers List-Id`    | Add these headers to each result (comma-separated).                                        |
 | `--body`, `--max-body` | Add the message text, trimmed to that many characters.                                     |
 | `--cache 5m`           | Reuse this search's result while it's younger than that. `gmail cache-clear` forgets them. |
 
-Every result has a `link` that opens the thread in Gmail, in the right account.
-
-## inbox, unread, today
+## inbox
 
 ```sh
-gmail inbox | unread | today ["more terms"]
+gmail inbox
 ```
 
-Shortcuts for common searches, with the same flags as `search`.
+Your inbox across every account. Takes the same flags as `search`, and extra search terms: `gmail inbox "from:boss"`.
 
-## thread and message
+## unread
 
 ```sh
-gmail thread <account> <threadId> [--max-body 500]
-gmail message <account> <messageId> [more ids...] [--max-body 500]
-gmail raw <account> <messageId> [--out file.eml]
+gmail unread
 ```
 
-`thread` returns the whole conversation; `message` one or more messages, with HTML turned into text when there's no plain version; `raw` the message exactly as Gmail stores it. Add `--text` (or `--format text`) for a readable view.
+Unread mail across every account.
 
-## Attachments
+## today
 
 ```sh
-gmail attachments <account> <messageId|threadId> <dir> [--match "*.pdf"]
-gmail attachment <account> <messageId> <attachmentId> <filename> <dir>
+gmail today
 ```
 
-`attachments` downloads every file in a message or a whole thread, optionally only those matching a pattern. It never overwrites a file that's already there.
+Everything that arrived today.
+
+## thread
+
+```sh
+gmail thread <account> <threadId>
+```
+
+The whole conversation. `--max-body 500` trims long messages; `--text` gives a readable view.
+
+## message
+
+```sh
+gmail message <account> <messageId>
+```
+
+One message, or several (`gmail message work id1 id2`). HTML is turned into text when there's no plain version.
+
+## raw
+
+```sh
+gmail raw <account> <messageId> --out message.eml
+```
+
+The message exactly as Gmail stores it. Without `--out` it prints it.
+
+## attachments
+
+```sh
+gmail attachments <account> <messageId|threadId> ~/Downloads/files
+```
+
+Downloads every file in a message or a whole thread. `--match "*.pdf"` keeps only matching names. It never overwrites a file that's already there.
+
+## attachment
+
+```sh
+gmail attachment <account> <messageId> <attachmentId> <filename> ~/Downloads
+```
+
+Downloads one file, by the attachment id that `message` shows.

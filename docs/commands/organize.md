@@ -1,12 +1,6 @@
 # Organize
 
-```sh
-gmail archive|unarchive|mark-read|mark-unread|star|unstar <account> <ids...>
-gmail important|unimportant|spam|unspam|trash|untrash <account> <ids...>
-gmail label <account> <ids...> --add "Name" --remove "Name"
-```
-
-Give the messages as ids, as `-` to read ids from stdin, or as `--query "<search>"` (add `--all` for every page). They're changed in batches of up to 1,000.
+Every command here takes the messages as ids, as `-` to read ids from stdin, or as `--query "<search>"` (add `--all` for every page). They're changed in batches of up to 1,000, and every change is logged to `~/.config/gmail/activity.log`.
 
 | Flag        | What it does                                                                               |
 | ----------- | ------------------------------------------------------------------------------------------ |
@@ -14,21 +8,102 @@ Give the messages as ids, as `-` to read ids from stdin, or as `--query "<search
 | `--threads` | Treat the ids as threads.                                                                  |
 | `--dry-run` | Show what would change, change nothing.                                                    |
 
+## archive
+
 ```sh
-gmail archive work --query "category:promotions older_than:30d" --dry-run
+gmail archive <account> --query "category:promotions older_than:30d"
+```
+
+Takes mail out of the inbox. `unarchive` puts it back.
+
+## mark-read
+
+```sh
+gmail mark-read <account> <messageId>
+```
+
+`mark-unread` does the opposite. Ids can come from another command:
+
+```sh
 gmail search "from:newsletter" --account work --format tsv --fields id | tail -n +2 | gmail mark-read work -
 ```
 
-Every change is logged to `~/.config/gmail/activity.log`.
-
-## Labels
+## star
 
 ```sh
-gmail labels <account> [--counts] [--user]
-gmail label-create <account> "<name>"          # "Parent/Child" nests it
-gmail label-rename <account> "<old>" "<new>"
-gmail label-delete <account> "<name>"
+gmail star <account> <messageId>
+```
+
+`unstar` removes it.
+
+## important
+
+```sh
+gmail important <account> <messageId>
+```
+
+`unimportant` removes the marker.
+
+## spam
+
+```sh
+gmail spam <account> <messageId>
+```
+
+Reports as spam. `unspam` moves it back.
+
+## trash
+
+```sh
+gmail trash <account> <messageId>
+```
+
+Moves to Trash. `untrash` brings it back.
+
+## label
+
+```sh
+gmail label <account> <messageId> --add "Work" --remove "Later"
+```
+
+Adds and removes labels in one go.
+
+## labels
+
+```sh
+gmail labels <account>
+```
+
+Every label. `--user` shows only yours, `--counts` adds message counts.
+
+## label-create
+
+```sh
+gmail label-create <account> "Clients/Acme"
+```
+
+A slash nests it under a parent label.
+
+## label-rename
+
+```sh
+gmail label-rename <account> "Old name" "New name"
+```
+
+Gmail's own labels (Inbox, Sent…) can't be renamed.
+
+## label-delete
+
+```sh
+gmail label-delete <account> "Old label"
+```
+
+Gmail's own labels can't be deleted.
+
+## label-suggest
+
+```sh
 gmail label-suggest <account> <messageId>
 ```
 
-Gmail's own system labels (Inbox, Sent…) can't be renamed or deleted. `label-suggest` proposes labels for a message from the labels on up to 60 earlier messages from the same sender.
+Proposes labels for a message from the labels on up to 60 earlier messages from the same sender.
