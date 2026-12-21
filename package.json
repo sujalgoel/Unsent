@@ -1,6 +1,6 @@
 {
 	"name": "@sujalgoel/gmail-cli",
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"description": "Read and draft email across all your Gmail accounts from one command. The tool has no send command: you send each draft yourself in Gmail.",
 	"type": "module",
 	"bin": {

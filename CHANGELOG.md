@@ -2,7 +2,7 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.2.0] - 2026-12-22
 
 ### Added
 
@@ -110,5 +110,6 @@ First release.
 - No send command, and any send request is refused before it reaches Google.
 - Every draft created or changed is logged locally.
 
+[1.2.0]: https://github.com/sujalgoel/gmail-cli/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/sujalgoel/gmail-cli/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/sujalgoel/gmail-cli/releases/tag/v1.0.0

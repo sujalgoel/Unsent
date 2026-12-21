@@ -15,12 +15,14 @@ It can read, search, download attachments, and write, edit and delete drafts, wi
 
 **Know this about the permission:** Google has no permission that allows drafts without also allowing sending. The `gmail.modify` scope this tool asks for is described by Google as "Read, compose, and send emails", and the other scopes that can write drafts (`gmail.compose`, full access) can send too. So the no-send promise comes from this tool's code, not from Google. Treat the saved logins in `~/.config/gmail` like passwords: any program that reads them could send mail as you.
 
-## What's new in 1.1
+## What's new in 1.2
 
-- **Attach files** to any draft: `--attach report.pdf`, repeat it for more.
-- **Edit a draft in place:** `update-draft` changes only what you pass and keeps the thread, text, formatting and attachments. Add or remove files with `--attach` and `--remove-attach`.
-- **Delete a draft:** `gmail delete-draft <account> <draftId>`.
-- **No more broken lines:** drafts carry an HTML version, so Gmail stops hard-wrapping them at about 70 characters when you send.
+- **Organize mail:** archive, label, star, mark read, spam and trash, by id or by search, with `--dry-run`.
+- **Filters as code:** export your filters, edit the file, preview the diff, apply. Gmail's XML export works too.
+- **Backup and export:** incremental `.eml` backups, mbox export, restore that skips what's already there, and two-way sync with notmuch.
+- **Watch for mail:** `gmail watch "from:client"` waits for a reply; Pub/Sub push is supported too.
+- **For scripts and agents:** CSV, TSV, NDJSON and YAML output, `--fields`, exit codes, an MCP server, shell completions, read-only modes.
+- **Contacts and calendar**, thread summaries, analytics, a single-file binary and a Docker image.
 
 Every change, version by version, is in the [changelog](CHANGELOG.md).
 
