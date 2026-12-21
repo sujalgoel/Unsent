@@ -42,4 +42,10 @@ export default tseslint.config(
 		files: ['eslint.config.mjs'],
 		...tseslint.configs.disableTypeChecked,
 	},
+	// the docs site's own script: plain browser JavaScript, outside the TS project
+	{
+		files: ['docs/**/*.js'],
+		...tseslint.configs.disableTypeChecked,
+		languageOptions: { globals: globals.browser },
+	},
 );
