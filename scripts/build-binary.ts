@@ -8,9 +8,12 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
-const root = new URL('..', import.meta.url).pathname;
+// fileURLToPath, not .pathname: on Windows .pathname is "/D:/a/..." and
+// path.join turns that into "D:\D:\a\...".
+const root = fileURLToPath(new URL('..', import.meta.url));
 // .nosync keeps the 100+ MB binary on this machine (the folder isn't synced)
 const out = join(root, process.env.RELEASE_DIR || 'release.nosync');
 const OS: Partial<Record<NodeJS.Platform, string>> = {

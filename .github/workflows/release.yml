@@ -13,6 +13,7 @@ permissions:
 jobs:
     binary:
         strategy:
+            fail-fast: false # one OS failing must not cancel the others
             matrix:
                 os:
                     [
