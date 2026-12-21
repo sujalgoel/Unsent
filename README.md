@@ -5,7 +5,13 @@
 
 Read and draft email across **all your Gmail accounts** from one command, through the official Gmail API.
 
-**Fastest setup:** copy [this prompt](docs/agent-setup.md) into your AI agent (Claude Code, Cursor, Codex…). It installs `gmail`, walks you through the Google Cloud clicks, links your accounts and connects itself to your mail.
+**Docs:** [gmail-cli.js.org](https://gmail-cli.js.org)
+
+**Fastest setup:** paste this one line into your AI agent (Claude Code, Cursor, Codex…). It installs `gmail`, walks you through the Google Cloud clicks, links your accounts and connects itself to your mail.
+
+```text
+Fetch https://raw.githubusercontent.com/sujalgoel/gmail-cli/main/docs/public/agent-setup.md and follow it to set up gmail-cli for me.
+```
 
 ```sh
 gmail search "from:stripe newer_than:7d"          # every linked account at once

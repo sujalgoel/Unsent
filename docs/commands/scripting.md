@@ -1,0 +1,40 @@
+# Output and scripting
+
+## Formats and fields
+
+Every command takes these:
+
+| Flag                                          | What it does                                                                                                   |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `--format json\|text\|tsv\|csv\|ndjson\|yaml` | JSON by default. `--text` is short for `--format text`: readable mail, YAML for anything else.                 |
+| `--fields id,from,subject,headers.List-Id`    | Only these fields, in this order. Dotted paths reach inside.                                                   |
+| `--safe`                                      | Strips hidden characters and wraps email text in markers, so an AI agent can't take an email for instructions. |
+| `--dry-run`                                   | On anything that changes something: show what would happen, change nothing.                                    |
+
+```sh
+gmail search "has:attachment newer_than:7d" --format csv --fields account,from,subject > attachments.csv
+```
+
+## Exit codes
+
+| Code | Meaning                                                                |
+| ---- | ---------------------------------------------------------------------- |
+| `0`  | OK                                                                     |
+| `1`  | Other error                                                            |
+| `2`  | Usage: a wrong command, flag or id                                     |
+| `3`  | Login missing or expired                                               |
+| `4`  | Not found                                                              |
+| `5`  | Still rate-limited after retries                                       |
+| `6`  | Google-side error                                                      |
+| `7`  | A `watch` timed out                                                    |
+| `8`  | Refused: read-only mode, `GMAIL_ALLOW`, or an account linked read-only |
+
+## More
+
+```sh
+gmail schema                         # every command, flag, format and exit code, as JSON
+gmail completion zsh > "${fpath[1]}/_gmail"   # tab completion, account names included (also bash, fish)
+gmail shell                          # type commands without "gmail" in front; "help", "exit"
+```
+
+Calls to Google are retried with backoff when Google rate-limits you or has a hiccup. A mistyped command suggests the closest ones.

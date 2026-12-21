@@ -18,6 +18,13 @@ It makes drafts only. It has no send command: you send drafts in Gmail.
   gmail draft <account> --forward <messageId> [--to ..]   forward as a draft, attachments kept
       also: [--from alias] [--signature] [--markdown] [--body-file -] [--dry-run]
   gmail draft <account> --eml message.eml            save an .eml file as a draft
+      add --attach file.pdf to attach a file; repeat it for more (25 MB in total)
+  gmail update-draft <account> <draftId> [--to ..] [--subject ..] [--body-file ..]
+      [--attach file]... [--remove-attach filename]...
+      edits in place: anything you don't pass stays as it is
+  gmail drafts <account> [--max 15]
+  gmail draft-show <account> <draftId>
+  gmail delete-draft <account> <draftId>      deletes it for good
   gmail aliases <account>                            send-as addresses for --from
 
 Organize (ids, "-" for ids on stdin, or --query "<search>" [--all]; --threads, --dry-run):
@@ -28,15 +35,10 @@ Organize (ids, "-" for ids on stdin, or --query "<search>" [--all]; --threads, -
   gmail label-create|label-delete <account> "<name>"
   gmail label-rename <account> "<old>" "<new>"
   gmail label-suggest <account> <messageId>
-      add --attach file.pdf to attach a file; repeat it for more (25 MB in total)
-  gmail update-draft <account> <draftId> [--to ..] [--subject ..] [--body-file ..]
-      [--attach file]... [--remove-attach filename]...
-      edits in place: anything you don't pass stays as it is
-  gmail drafts <account> [--max 15]
-  gmail draft-show <account> <draftId>
-  gmail delete-draft <account> <draftId>      deletes it for good
+
+Accounts:
   gmail setup [--client <downloaded.json>]   checks the setup, says what's next
-  gmail link [email] [--manual] [--read-only]
+  gmail link [email] [--manual] [--read-only] [--with contacts,calendar]
   gmail token-store <account> keychain|file   where the login is kept
   gmail unlink <account> [--keep-access]     cancels the login at Google and removes it here
 

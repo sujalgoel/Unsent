@@ -3,7 +3,15 @@ import tseslint from 'typescript-eslint';
 import globals from 'globals';
 
 export default tseslint.config(
-	{ ignores: ['node_modules/', 'dist/'] },
+	{
+		ignores: [
+			'node_modules/',
+			'dist/',
+			'docs/node_modules/',
+			'docs/.vitepress/dist/',
+			'docs/.vitepress/cache/',
+		],
+	},
 	js.configs.recommended,
 	...tseslint.configs.strictTypeChecked,
 	{
@@ -42,10 +50,10 @@ export default tseslint.config(
 		files: ['eslint.config.mjs'],
 		...tseslint.configs.disableTypeChecked,
 	},
-	// the docs site's own script: plain browser JavaScript, outside the TS project
+	// the docs site's config and theme: plain JavaScript, outside the TS project
 	{
-		files: ['docs/**/*.js'],
+		files: ['docs/**/*.js', 'docs/**/*.mjs'],
 		...tseslint.configs.disableTypeChecked,
-		languageOptions: { globals: globals.browser },
+		languageOptions: { globals: { ...globals.browser, ...globals.node } },
 	},
 );

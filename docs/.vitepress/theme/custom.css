@@ -1,0 +1,85 @@
+/* Airmail blue as the brand colour, airmail red for the one-line agent prompt. */
+:root {
+	--vp-c-brand-1: #1f4fa8;
+	--vp-c-brand-2: #2b5fc2;
+	--vp-c-brand-3: #1f4fa8;
+	--vp-c-brand-soft: rgb(31 79 168 / 0.12);
+	--airmail-red: #c8102e;
+	--vp-font-family-base:
+		'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif;
+	--vp-font-family-mono: 'IBM Plex Mono', ui-monospace, monospace;
+	--vp-home-hero-name-color: var(--vp-c-text-1);
+}
+
+.dark {
+	--vp-c-brand-1: #7fa4ec;
+	--vp-c-brand-2: #9cb9f1;
+	--vp-c-brand-3: #5d86d6;
+	--vp-c-brand-soft: rgb(127 164 236 / 0.16);
+}
+
+/* a thin airmail stripe along the top of every page */
+.VPNav::before {
+	content: '';
+	position: absolute;
+	inset: 0 0 auto;
+	height: 4px;
+	z-index: 1;
+	background: repeating-linear-gradient(
+		-45deg,
+		var(--airmail-red) 0 12px,
+		transparent 12px 20px,
+		#1f4fa8 20px 32px,
+		transparent 32px 40px
+	);
+}
+
+/* the one-line prompt: an airmail envelope around a single line */
+.agent-line {
+	margin: 1.5rem 0;
+	padding: 8px;
+	border-radius: 8px;
+	background: repeating-linear-gradient(
+		-45deg,
+		var(--airmail-red) 0 14px,
+		var(--vp-c-bg) 14px 24px,
+		#1f4fa8 24px 38px,
+		var(--vp-c-bg) 38px 48px
+	);
+}
+
+.agent-line > div {
+	background: var(--vp-c-bg);
+	border-radius: 4px;
+	padding: 1rem 1.25rem;
+}
+
+.agent-line div[class*='language-'] {
+	margin: 0.5rem 0 0 !important;
+}
+
+.agent-line p {
+	margin: 0;
+}
+
+/* the whole prompt stays visible: wrap it instead of scrolling sideways */
+.agent-line pre,
+.agent-line code {
+	white-space: pre-wrap !important;
+	word-break: break-word;
+}
+
+/* a flag like --account never splits across lines */
+.vp-doc td code,
+.vp-doc p code,
+.vp-doc li code {
+	white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+	.vp-doc td code,
+	.vp-doc p code,
+	.vp-doc li code {
+		white-space: normal;
+	}
+}

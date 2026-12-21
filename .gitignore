@@ -8,6 +8,7 @@ node_modules/
 dist/
 .DS_Store
 *.nosync/
+docs/.vitepress/cache/
 # private build plan and notes
 TODO.md
 BUILD-CONTEXT.md
