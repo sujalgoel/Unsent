@@ -13,7 +13,6 @@ export const MCP_HIDDEN = new Set([
 	'mcp',
 	'shell',
 	'completion',
-	'link-service',
 	'token-store',
 	'setup',
 ]);

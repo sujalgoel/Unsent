@@ -88,11 +88,9 @@ const settingsSpecs: CommandSpec[] = [
 			...filterFlags,
 		],
 	),
-	spec(
-		'mail-settings',
-		'vacation, IMAP, POP, forwarding, delegates, language',
-		['account'],
-	),
+	spec('mail-settings', 'vacation, IMAP, POP, forwarding, language', [
+		'account',
+	]),
 	spec(
 		'vacation-off',
 		'turn the vacation auto-reply off',
@@ -277,13 +275,6 @@ export const commandSpecs: CommandSpec[] = [
 				'contacts,calendar',
 			),
 		],
-		true,
-	),
-	spec(
-		'link-service',
-		'Workspace: act as a user through a service account',
-		['keyFile'],
-		[flag('user', 'the address to act as', 'email')],
 		true,
 	),
 	spec(

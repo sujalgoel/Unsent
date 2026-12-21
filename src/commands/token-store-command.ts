@@ -33,10 +33,6 @@ export function tokenStoreCommand(
 ) {
 	if (where !== 'keychain' && where !== 'file') throw new Error(USAGE);
 	const a = resolveAccount(accountName);
-	if (a.service)
-		throw new Error(
-			`${a.email} uses a service account key, not a saved login.`,
-		);
 	const from = a.store ?? 'file';
 	if (from === where)
 		return { account: a.email, store: where, changed: false };

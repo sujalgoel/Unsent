@@ -37,7 +37,6 @@ Organize (ids, "-" for ids on stdin, or --query "<search>" [--all]; --threads, -
   gmail delete-draft <account> <draftId>      deletes it for good
   gmail setup [--client <downloaded.json>]   checks the setup, says what's next
   gmail link [email] [--manual] [--read-only]
-  gmail link-service <key.json> --user <address>   Workspace service account
   gmail token-store <account> keychain|file   where the login is kept
   gmail unlink <account> [--keep-access]     cancels the login at Google and removes it here
 

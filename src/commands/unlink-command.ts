@@ -23,9 +23,7 @@ export async function unlinkCommand([accountName]: string[], flags: Flags) {
 	const revoked =
 		flags['keep-access'] === true
 			? false
-			: account.service
-				? false // a service account has no per-user login to cancel
-				: await revokeToken(refreshTokenOf(account));
+			: await revokeToken(refreshTokenOf(account));
 	removeAccount(account.email);
 	if (account.store === 'keychain') keychain.remove(account.email);
 	logActivity(`UNLINK ${account.email} revoked=${String(revoked)}`);

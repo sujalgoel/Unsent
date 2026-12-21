@@ -56,12 +56,8 @@ function installClient(given: string, force: boolean): void {
 async function accountStatus() {
 	return Promise.all(
 		listAccounts().map(async (a) => {
-			const kind = a.service
-				? 'service account'
-				: a.scope === 'readonly'
-					? 'read-only'
-					: 'full';
-			const where = a.service ? 'key file' : (a.store ?? 'file');
+			const kind = a.scope === 'readonly' ? 'read-only' : 'full';
+			const where = a.store ?? 'file';
 			const ok = await accessToken(a).then(
 				() => true,
 				() => false,

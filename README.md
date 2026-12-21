@@ -74,8 +74,6 @@ gmail accounts             # what's linked
 
 Repeat `gmail link` for each account. Logins are stored in `~/.config/gmail/accounts/` (mode 600), never in the repo. To keep one in the macOS Keychain (or Linux Secret Service) instead: `gmail token-store <account> keychain` (and `file` to move it back).
 
-**Google Workspace admins** can skip sign-in with a service account that has domain-wide delegation: allow its client ID the `gmail.modify` scope in the Admin console, then `gmail link-service key.json --user person@yourdomain.com`.
-
 **Locking it down:** `GMAIL_READ_ONLY=1` refuses every command that changes something, and `GMAIL_ALLOW=search,thread,message` refuses every command not listed. Both apply to `gmail mcp` too, so you can hand an agent a read-only Gmail.
 
 ## Commands
@@ -153,10 +151,10 @@ gmail watch "is:unread in:inbox" --stream --timeout 8h | while read -r m; do ech
 | `gmail filters-apply <account> filters.json [--prune] [--dry-run]`                            | Filters as code: make Gmail match the file (JSON or Gmail's XML). `--dry-run` shows the diff, `--prune` also removes filters not in the file                                                                      |
 | `gmail filter-delete <account> <id>...`                                                       | Delete filters                                                                                                                                                                                                    |
 | `gmail signature <account> [--set "<html>" \| --set-file sig.html] [--from alias]`            | Show or change a signature                                                                                                                                                                                        |
-| `gmail mail-settings <account>`                                                               | Vacation reply, IMAP, POP, auto-forwarding, forwarding addresses, delegates, language                                                                                                                             |
+| `gmail mail-settings <account>`                                                               | Vacation reply, IMAP, POP, auto-forwarding, forwarding addresses, language                                                                                                                                        |
 | `gmail imap <account> on\|off`, `gmail pop <account> on\|off`, `gmail vacation-off <account>` | Change those                                                                                                                                                                                                      |
 
-Changing settings needs a login made with version 1.2 or later (it asks Google for basic settings access); older logins can still read them, and `gmail link <account>` again upgrades one. Anything that would make Gmail send mail by itself is left out on purpose: filters that forward, auto-forwarding, turning the vacation reply on, and adding delegates.
+Changing settings needs a login made with version 1.2 or later (it asks Google for basic settings access); older logins can still read them, and `gmail link <account>` again upgrades one. Anything that would make Gmail send mail by itself is left out on purpose: filters that forward, auto-forwarding, and turning the vacation reply on.
 
 ### Backup and export
 

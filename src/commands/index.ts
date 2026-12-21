@@ -33,7 +33,6 @@ export { profileCommand } from './profile-command.ts';
 export { watchCommand } from './watch-command.ts';
 export { pushStartCommand } from './push-start-command.ts';
 export { pushStopCommand } from './push-stop-command.ts';
-export { linkServiceCommand } from './link-service-command.ts';
 export { tokenStoreCommand } from './token-store-command.ts';
 export { setupCommand } from './setup-command.ts';
 export { filtersCommand } from './filters-command.ts';

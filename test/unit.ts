@@ -1,8 +1,7 @@
 // Offline unit tests: no Gmail account or network needed. Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createVerify, generateKeyPairSync } from 'node:crypto';
-import { codeFromRedirect, serviceAssertion } from '../src/auth/index.ts';
+import { codeFromRedirect } from '../src/auth/index.ts';
 import { readOnlyReason } from '../src/config/index.ts';
 import {
 	criteriaQuery,
@@ -974,34 +973,6 @@ await test('watch: a timeout exits 7, and MCP does not offer --stream', () => {
 	assert.ok(spec?.flags.some((f) => f.name === 'stream'));
 	const props = spec ? toolFromSpec(spec).inputSchema.properties : {};
 	assert.ok('timeout' in props && !('stream' in props));
-});
-
-await test('service account: a signed RS256 JWT acting as the user', () => {
-	const { privateKey, publicKey } = generateKeyPairSync('rsa', {
-		modulusLength: 2048,
-	});
-	const key = {
-		client_email: 'bot@p.iam.gserviceaccount.com',
-		private_key: privateKey.export({ type: 'pkcs8', format: 'pem' }),
-	};
-	const jwt = serviceAssertion(key, 'person@co.com', 1_700_000_000_000);
-	const [h = '', c = '', s = ''] = jwt.split('.');
-	const claims = JSON.parse(Buffer.from(c, 'base64url').toString()) as Record<
-		string,
-		unknown
-	>;
-	assert.deepEqual(JSON.parse(Buffer.from(h, 'base64url').toString()), {
-		alg: 'RS256',
-		typ: 'JWT',
-	});
-	assert.equal(claims['sub'], 'person@co.com');
-	assert.equal(claims['iss'], key.client_email);
-	assert.equal(Number(claims['exp']) - Number(claims['iat']), 3600);
-	assert.ok(
-		createVerify('RSA-SHA256')
-			.update(`${h}.${c}`)
-			.verify(publicKey, Buffer.from(s, 'base64url')),
-	);
 });
 
 await test('codeFromRedirect checks the state', () => {

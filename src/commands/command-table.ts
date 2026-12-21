@@ -33,7 +33,6 @@ import { profileCommand } from './profile-command.ts';
 import { watchCommand } from './watch-command.ts';
 import { pushStartCommand } from './push-start-command.ts';
 import { pushStopCommand } from './push-stop-command.ts';
-import { linkServiceCommand } from './link-service-command.ts';
 import { tokenStoreCommand } from './token-store-command.ts';
 import { setupCommand } from './setup-command.ts';
 import { filtersCommand } from './filters-command.ts';
@@ -101,7 +100,6 @@ export const commandTable: Readonly<Record<string, CommandHandler>> = {
 	watch: watchCommand,
 	'push-start': pushStartCommand,
 	'push-stop': pushStopCommand,
-	'link-service': linkServiceCommand,
 	'token-store': tokenStoreCommand,
 	setup: setupCommand,
 	filters: filtersCommand,

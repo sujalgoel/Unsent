@@ -1,5 +1,4 @@
 import { readClient, refreshTokenOf } from '../config/index.ts';
-import { readServiceKey, serviceAssertion } from '../auth/service-token.ts';
 import type { Account } from '../types/index.ts';
 import { fetchWithRetry } from './fetch-with-retry.ts';
 
@@ -11,16 +10,8 @@ interface TokenResponse {
 
 const cache = new Map<string, { token: string; expires: number }>();
 
-// What to send Google for a token: a refresh token, or a service account's
-// signed assertion for domain-wide delegation.
+// What to send Google for a fresh token: the account's refresh token.
 function grant(account: Account): URLSearchParams {
-	if (account.service) {
-		const key = readServiceKey(account.service.keyFile);
-		return new URLSearchParams({
-			grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-			assertion: serviceAssertion(key, account.email),
-		});
-	}
 	const client = readClient();
 	return new URLSearchParams({
 		client_id: client.id,
