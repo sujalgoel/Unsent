@@ -6,8 +6,8 @@
 class Unsent < Formula
   desc "Read, search, organize and draft Gmail across accounts (no send command)"
   homepage "https://unsent.js.org"
-  url "https://registry.npmjs.org/unsent/-/unsent-2.0.0.tgz"
-  sha256 "d63dd4429f5740748790e647637dae116a30d8ab5beda1fd8e43eeba4b87af3a"
+  url "https://registry.npmjs.org/unsent/-/unsent-2.0.1.tgz"
+  sha256 "e56a6771a2813cd1dddb472abf0380cacf171ca26aed385df518cc4db212a0c3"
   license "MIT"
 
   depends_on "node"
