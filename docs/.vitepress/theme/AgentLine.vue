@@ -82,6 +82,8 @@ code {
 
 button {
 	flex: none;
+	min-width: 88px; /* fits "Copied" too, so the text beside it never moves */
+	text-align: center;
 	padding: 8px 16px;
 	border-radius: 999px;
 	font-size: 14px;
