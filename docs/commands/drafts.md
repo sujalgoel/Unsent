@@ -1,6 +1,6 @@
 # Drafts
 
-gmail-cli writes drafts; you send them yourself in Gmail. See [how "never sends" works](/guide/never-sends).
+Unsent writes drafts; you send them yourself in Gmail. See [how "never sends" works](/guide/never-sends).
 
 ## New draft
 

@@ -1,6 +1,6 @@
 {
-	"name": "@sujalgoel/gmail-cli",
-	"version": "1.2.1",
+	"name": "unsent",
+	"version": "1.3.0",
 	"description": "Give your AI agent your Gmail: it reads, organizes and drafts across all your accounts, and you press Send. CLI and MCP server.",
 	"type": "module",
 	"bin": {
@@ -28,8 +28,8 @@
 		"access": "public",
 		"provenance": false
 	},
-	"homepage": "https://gmail-cli.js.org",
-	"bugs": "https://github.com/sujalgoel/gmail-cli/issues",
+	"homepage": "https://unsent.js.org",
+	"bugs": "https://github.com/sujalgoel/Unsent/issues",
 	"keywords": [
 		"gmail",
 		"mcp",
@@ -47,7 +47,7 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/sujalgoel/gmail-cli.git"
+		"url": "git+https://github.com/sujalgoel/Unsent.git"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

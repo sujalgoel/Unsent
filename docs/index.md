@@ -1,6 +1,6 @@
 ---
 layout: home
-title: gmail-cli
+title: Unsent
 titleTemplate: Give your AI agent your Gmail
 pageClass: home-page
 markdownStyles: false
@@ -12,15 +12,15 @@ footer: false
 ::: code-group
 
 ```sh [npm]
-npm install -g @sujalgoel/gmail-cli
+npm install -g unsent
 ```
 
 ```sh [Homebrew]
-brew install sujalgoel/tap/gmail-cli
+brew install sujalgoel/tap/unsent
 ```
 
 ```sh [One file]
-curl -fsSL https://raw.githubusercontent.com/sujalgoel/gmail-cli/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/sujalgoel/Unsent/main/install.sh | sh
 ```
 
 :::

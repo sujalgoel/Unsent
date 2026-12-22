@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive } from 'vue';
 
-// The hero's right side: a terminal where an agent works with gmail-cli, and
+// The hero's right side: a terminal where an agent works with Unsent, and
 // the letter it writes. It types itself through four scenes and loops. Visitors
 // can pick a scene, answer the agent, type a request of their own, or tell it
 // to send, which it can't. The stamp on the letter is theirs to press. With
@@ -27,7 +27,7 @@ const refusal = (request) => [
 	['busy', 'Looking for a send command', 1500],
 	[
 		'say',
-		"I can't. gmail-cli has no send command. The drafts are in Gmail, and Send is yours to press.",
+		"I can't. Unsent has no send command. The drafts are in Gmail, and Send is yours to press.",
 	],
 	['nudge'],
 ];
@@ -92,8 +92,8 @@ const scenes = [
 	{
 		label: 'Set up',
 		steps: [
-			['you', 'Install gmail-cli and walk me through it.'],
-			['run', 'npm install -g @sujalgoel/gmail-cli'],
+			['you', 'Install Unsent and walk me through it.'],
+			['run', 'npm install -g unsent'],
 			['out', 'added 1 package'],
 			['run', 'gmail setup'],
 			['out', 'next: create your Google Cloud app'],
@@ -356,7 +356,7 @@ onBeforeUnmount(() => {
 			<div
 				class="term"
 				role="group"
-				aria-label="Example: an AI agent using gmail-cli in a terminal"
+				aria-label="Example: an AI agent using Unsent in a terminal"
 			>
 				<div class="bar">
 					<div class="tabs" role="group" aria-label="Pick an example">

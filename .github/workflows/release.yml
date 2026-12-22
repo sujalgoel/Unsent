@@ -40,7 +40,7 @@ jobs:
             - name: Smoke-test the binary on this OS
               shell: bash
               run: |
-                  bin=$(ls release/gmail-* | grep -v sha256)
+                  bin=$(ls release/unsent-* | grep -v sha256)
                   "$bin" | grep -q "gmail search" || "$bin" 2>&1 | grep -q "gmail search"
                   "$bin" schema | grep -q '"sends": false'
                   "$bin" completion bash | grep -q complete
@@ -51,7 +51,7 @@ jobs:
             - uses: actions/upload-artifact@v4
               with:
                   name: binary-${{ matrix.os }}
-                  path: release/gmail-*
+                  path: release/unsent-*
 
     publish:
         needs: binary
@@ -68,4 +68,4 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
               run: |
                   gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md"
-                  gh release upload "$GITHUB_REF_NAME" release/gmail-* --clobber
+                  gh release upload "$GITHUB_REF_NAME" release/unsent-* --clobber

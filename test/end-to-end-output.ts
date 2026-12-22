@@ -217,7 +217,7 @@ const text = (id: number) =>
 check(
 	done &&
 		(byId(1)?.result?.['serverInfo'] as { name?: string } | undefined)
-			?.name === 'gmail-cli',
+			?.name === 'unsent',
 	'mcp: initialize answers with the server info',
 );
 check(

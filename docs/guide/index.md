@@ -1,12 +1,12 @@
 # Introduction
 
-gmail-cli gives your AI agent your Gmail, **without the ability to send**.
+Unsent gives your AI agent your Gmail, **without the ability to send**.
 
 Your agent (Claude Code, Cursor, Codex, or anything that speaks [MCP](/guide/mcp)) can search every one of your accounts at once, read whole threads, archive and label, manage filters, watch for replies, back up, and write drafts that land inside the right thread. It can't send any of them. You read each draft in Gmail and press Send yourself.
 
 ## Why "can't send" matters
 
-Giving an agent email access is useful and risky: one wrong step and it emails your boss, or obeys instructions hidden in a phishing email. gmail-cli removes the step that can't be undone:
+Giving an agent email access is useful and risky: one wrong step and it emails your boss, or obeys instructions hidden in a phishing email. Unsent removes the step that can't be undone:
 
 - **No send command**, and its request layer refuses any send call before it reaches Google.
 - **Email text is untrusted.** It reaches the agent wrapped and marked, so an email can't pose as instructions.
@@ -23,7 +23,7 @@ The details are in [how "never sends" works](/guide/never-sends).
 
 ## Without an agent
 
-It's an ordinary command-line tool too, good for scripts:
+It's an ordinary command-line tool too, `gmail`, good for scripts:
 
 ```sh
 gmail search "from:stripe newer_than:7d"

@@ -1,7 +1,8 @@
 // Builds a single executable for this machine's OS and CPU: bundles the CLI
 // into one file with esbuild, then wraps it with Node's single executable
-// application support (node --build-sea). Writes gmail-<os>-<arch> (.exe on
+// application support (node --build-sea). Writes unsent-<os>-<arch> (.exe on
 // Windows) and a .sha256 file beside it, in release.nosync/ (RELEASE_DIR).
+// install.sh fetches that name and installs it as the gmail command.
 // Usage: node scripts/build-binary.ts (SEA_NODE=/path/to/official/node if this
 // Node was built without single executables, as Homebrew's is)
 import { execFileSync } from 'node:child_process';
@@ -22,7 +23,7 @@ const OS: Partial<Record<NodeJS.Platform, string>> = {
 	win32: 'windows',
 };
 const os = OS[process.platform] ?? process.platform;
-const name = `gmail-${os}-${process.arch}${process.platform === 'win32' ? '.exe' : ''}`;
+const name = `unsent-${os}-${process.arch}${process.platform === 'win32' ? '.exe' : ''}`;
 const bundle = join(out, 'gmail.cjs');
 const exe = join(out, name);
 const { version } = JSON.parse(

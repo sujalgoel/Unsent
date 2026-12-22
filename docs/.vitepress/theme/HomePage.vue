@@ -44,7 +44,7 @@ const asks = [
 const steps = [
 	{
 		who: 'agent',
-		title: 'Installs gmail-cli',
+		title: 'Installs Unsent',
 		text: 'From npm, Homebrew, or as one file with no Node needed.',
 	},
 	{
@@ -96,8 +96,8 @@ const steps = [
 					<AgentLine />
 					<p class="time">
 						About 10 minutes, once. Most of that is making your own
-						Google Cloud app, which is why there's no gmail-cli
-						server in the middle.
+						Google Cloud app, which is why there's no Unsent server
+						in the middle.
 						<a href="#setup">See the steps</a> or
 						<a href="#limits">read what it can't do</a>.
 					</p>
@@ -132,7 +132,7 @@ const steps = [
 		</section>
 
 		<section id="route" class="wide">
-			<h2>There is no gmail-cli server</h2>
+			<h2>There is no Unsent server</h2>
 			<p class="intro">
 				Mail goes from Google to your computer, then to the agent you
 				picked. This is the whole route.
@@ -149,7 +149,7 @@ const steps = [
 					<div class="words">
 						<h3>Gmail</h3>
 						<p>
-							gmail-cli asks Google directly, through the official
+							Unsent asks Google directly, through the official
 							Gmail API and an app only you own.
 						</p>
 					</div>
@@ -234,7 +234,7 @@ const steps = [
 						<p>
 							Google has no permission for drafts that doesn't
 							also allow sending. The no-send rule lives in
-							gmail-cli's code, so any program that can read
+							Unsent's code, so any program that can read
 							<code>~/.config/gmail</code> could send as you.
 							Treat those files like passwords.
 							<a :href="withBase('/guide/never-sends')"
@@ -291,14 +291,14 @@ const steps = [
 			<div class="footer-row">
 				<span>MIT licensed. No send command.</span>
 				<nav aria-label="Project">
-					<a href="https://github.com/sujalgoel/gmail-cli"
+					<a href="https://github.com/sujalgoel/Unsent"
 						>Read the source</a
 					>
 					<a
-						href="https://github.com/sujalgoel/gmail-cli/blob/main/CHANGELOG.md"
+						href="https://github.com/sujalgoel/Unsent/blob/main/CHANGELOG.md"
 						>Changelog</a
 					>
-					<a href="https://github.com/sujalgoel/gmail-cli/issues"
+					<a href="https://github.com/sujalgoel/Unsent/issues"
 						>Report a bug</a
 					>
 				</nav>

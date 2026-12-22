@@ -1,6 +1,6 @@
-# gmail-cli in a container. Logins live in a volume, never in the image:
-#   docker build -t gmail-cli .
-#   docker run --rm -it -v ~/.config/gmail:/config gmail-cli search "is:unread"
+# Unsent in a container. Logins live in a volume, never in the image:
+#   docker build -t unsent .
+#   docker run --rm -it -v ~/.config/gmail:/config unsent search "is:unread"
 # Link accounts with `gmail link --manual` (no browser in the container).
 FROM node:22-alpine AS build
 WORKDIR /app

@@ -48,7 +48,7 @@ const methods: Record<string, (p: Params) => unknown> = {
 		protocolVersion:
 			(p['protocolVersion'] as string | undefined) ?? '2025-06-18',
 		capabilities: { tools: {} },
-		serverInfo: { name: 'gmail-cli', version: '1' },
+		serverInfo: { name: 'unsent', version: '1' },
 		instructions: INSTRUCTIONS,
 	}),
 	ping: () => ({}),

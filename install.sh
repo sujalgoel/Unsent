@@ -1,24 +1,24 @@
 #!/bin/sh
-# Installs the gmail single binary for this machine from GitHub releases and
-# checks its SHA-256 before putting it on your PATH.
-#   curl -fsSL https://raw.githubusercontent.com/sujalgoel/gmail-cli/main/install.sh | sh
-# GMAIL_CLI_VERSION=1.2.0 picks a version (default: latest); GMAIL_CLI_DIR sets
+# Installs the Unsent single binary for this machine from GitHub releases and
+# checks its SHA-256 before putting it on your PATH as the gmail command.
+#   curl -fsSL https://raw.githubusercontent.com/sujalgoel/Unsent/main/install.sh | sh
+# GMAIL_CLI_VERSION=1.3.0 picks a version (default: latest); GMAIL_CLI_DIR sets
 # where it goes (default: ~/.local/bin).
 set -eu
 
-repo="sujalgoel/gmail-cli"
+repo="sujalgoel/Unsent"
 version="${GMAIL_CLI_VERSION:-latest}"
 dir="${GMAIL_CLI_DIR:-$HOME/.local/bin}"
 
 case "$(uname -s)" in
 	Darwin) os=macos ;;
 	Linux) os=linux ;;
-	*) echo "gmail: no binary for $(uname -s); use npm install -g @sujalgoel/gmail-cli" >&2; exit 1 ;;
+	*) echo "gmail: no binary for $(uname -s); use npm install -g unsent" >&2; exit 1 ;;
 esac
 case "$(uname -m)" in
 	arm64 | aarch64) arch=arm64 ;;
 	x86_64 | amd64) arch=x64 ;;
-	*) echo "gmail: no binary for $(uname -m); use npm install -g @sujalgoel/gmail-cli" >&2; exit 1 ;;
+	*) echo "gmail: no binary for $(uname -m); use npm install -g unsent" >&2; exit 1 ;;
 esac
 
 if [ "$version" = latest ]; then
@@ -27,11 +27,15 @@ else
 	base="https://github.com/$repo/releases/download/v$version"
 fi
 base="${GMAIL_CLI_BASE_URL:-$base}"
-file="gmail-$os-$arch"
+file="unsent-$os-$arch"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-curl -fsSL "$base/$file" -o "$tmp/$file"
+if ! curl -fsSL "$base/$file" -o "$tmp/$file" 2>/dev/null; then
+	# Releases before 1.3.0 named the binary gmail-<os>-<arch>.
+	file="gmail-$os-$arch"
+	curl -fsSL "$base/$file" -o "$tmp/$file"
+fi
 curl -fsSL "$base/$file.sha256" -o "$tmp/$file.sha256"
 
 expected="$(cut -d ' ' -f 1 "$tmp/$file.sha256")"

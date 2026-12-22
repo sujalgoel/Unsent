@@ -24,7 +24,7 @@ const commands = [
 ];
 
 export default defineConfig({
-	title: 'gmail-cli',
+	title: 'Unsent',
 	description:
 		'Give your AI agent your Gmail. It reads, organizes and drafts across all your accounts. You press Send.',
 	cleanUrls: true,
@@ -41,7 +41,9 @@ export default defineConfig({
 				href: 'https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap',
 			},
 		],
-		['meta', { property: 'og:title', content: 'gmail-cli' }],
+		['meta', { property: 'og:title', content: 'Unsent' }],
+		['meta', { property: 'og:site_name', content: 'Unsent' }],
+		['meta', { property: 'og:url', content: 'https://unsent.js.org' }],
 		[
 			'meta',
 			{
@@ -58,11 +60,11 @@ export default defineConfig({
 			{ text: 'Commands', link: '/commands/reading' },
 			{
 				text: 'Changelog',
-				link: 'https://github.com/sujalgoel/gmail-cli/blob/main/CHANGELOG.md',
+				link: 'https://github.com/sujalgoel/Unsent/blob/main/CHANGELOG.md',
 			},
 			{
 				text: 'npm',
-				link: 'https://www.npmjs.com/package/@sujalgoel/gmail-cli',
+				link: 'https://www.npmjs.com/package/unsent',
 			},
 		],
 		sidebar: [
@@ -71,11 +73,10 @@ export default defineConfig({
 		],
 		search: { provider: 'local' },
 		socialLinks: [
-			{ icon: 'github', link: 'https://github.com/sujalgoel/gmail-cli' },
+			{ icon: 'github', link: 'https://github.com/sujalgoel/Unsent' },
 		],
 		editLink: {
-			pattern:
-				'https://github.com/sujalgoel/gmail-cli/edit/main/docs/:path',
+			pattern: 'https://github.com/sujalgoel/Unsent/edit/main/docs/:path',
 			text: 'Edit this page on GitHub',
 		},
 		footer: {

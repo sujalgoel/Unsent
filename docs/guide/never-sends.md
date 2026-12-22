@@ -1,6 +1,6 @@
 # How "never sends" works
 
-gmail-cli has **no send command**, and its request layer refuses any call to a send endpoint before it reaches Google. You review each draft in Gmail and press Send yourself.
+Unsent has **no send command**, and its request layer refuses any call to a send endpoint before it reaches Google. You review each draft in Gmail and press Send yourself.
 
 Some features would make Gmail send mail by itself, so they're left out on purpose:
 

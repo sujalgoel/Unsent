@@ -1,6 +1,6 @@
 # Use it from an agent (MCP)
 
-`gmail mcp` runs gmail-cli as an [MCP](https://modelcontextprotocol.io) server over stdio. Every command becomes a tool, and:
+`gmail mcp` runs Unsent as an [MCP](https://modelcontextprotocol.io) server over stdio. Every command becomes a tool, and:
 
 - read-only tools are marked, so clients can trust them;
 - email text in every result is wrapped and marked as untrusted, so an email can't pose as instructions;

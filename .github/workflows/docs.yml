@@ -1,5 +1,5 @@
 # Build the docs site (VitePress, in docs/) and publish it to GitHub Pages,
-# served at gmail-cli.js.org.
+# served at unsent.js.org.
 name: docs
 
 on:
