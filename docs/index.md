@@ -7,7 +7,7 @@ hero:
     tagline: Your agent searches every account, cleans up your inbox and drafts replies. You press Send.
     actions:
         - theme: brand
-          text: Set it up with your agent
+          text: How setup works
           link: /guide/agent-setup
         - theme: alt
           text: Why it can't send
@@ -27,21 +27,9 @@ features:
       details: Email text reaches the agent marked as untrusted, every change has a dry run, and you can make it read-only with one setting.
 ---
 
-## Set it up with your AI agent
-
-<div class="agent-line"><div>
-
-Paste this one line into Claude Code, Cursor, Codex or any agent that can run commands:
-
-```text
-Fetch https://raw.githubusercontent.com/sujalgoel/gmail-cli/main/docs/public/agent-setup.md and follow it to set up gmail-cli for me.
-```
-
-</div></div>
-
-[Read exactly what your agent will follow](https://github.com/sujalgoel/gmail-cli/blob/main/docs/public/agent-setup.md).
-
 ## Then just ask
+
+The line at the top has your agent install gmail-cli, walk you through the Google clicks only you can do, link your accounts and connect itself, in about 10 minutes. [Read exactly what it will follow](https://github.com/sujalgoel/gmail-cli/blob/main/docs/public/agent-setup.md).
 
 Once it's connected, talk to your agent the way you'd talk to an assistant who can see your inbox:
 
