@@ -48,6 +48,83 @@
 	text-wrap: balance;
 }
 
+/* home sections below the hero */
+.home-block {
+	max-width: 1152px;
+	margin: 0 auto;
+	padding: 56px 0 8px;
+}
+
+.home-block h2 {
+	border-top: 0 !important;
+	margin-top: 0 !important;
+	padding-top: 0 !important;
+	font-size: 28px;
+}
+
+.home-block > p {
+	max-width: 60ch;
+	color: var(--vp-c-text-2);
+}
+
+/* requests, shown as chat bubbles with the command each one becomes */
+.asks {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: 14px;
+	margin-top: 24px;
+}
+
+.ask {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.ask p {
+	margin: 0 !important;
+	padding: 12px 16px;
+	border-radius: 16px 16px 16px 4px;
+	background: var(--vp-c-bg-soft);
+	border: 1px solid var(--vp-c-divider);
+	line-height: 1.5 !important;
+}
+
+.ask code {
+	margin-left: 12px;
+	font-size: 12px !important;
+	color: var(--vp-c-brand-1) !important;
+}
+
+.ask code::before {
+	content: '↳ gmail ';
+	color: var(--vp-c-text-3);
+}
+
+/* three safety points, each under a short airmail-red rule */
+.safety {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 32px;
+	margin-top: 24px;
+}
+
+.safety > div {
+	border-top: 3px solid var(--airmail-red-text);
+	padding-top: 14px;
+}
+
+.safety h3 {
+	margin: 0 0 6px !important;
+	font-size: 18px;
+}
+
+.safety p {
+	margin: 0 !important;
+	color: var(--vp-c-text-2);
+}
+
 /* the agent demo beside the headline: on narrow screens it goes below the
    text (the default theme gives this slot a fixed square sized for a logo) */
 @media (max-width: 959px) {

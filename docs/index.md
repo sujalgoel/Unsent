@@ -15,36 +15,51 @@ hero:
         - theme: alt
           text: Commands
           link: /commands/reading
-
-features:
-    - title: One line to set up
-      details: Your agent installs it, walks you through the Google clicks only you can do, links your accounts and connects itself. About 10 minutes.
-    - title: It can never send
-      details: There's no send command, and send calls are refused in code. The worst your agent can do is write a bad draft.
-    - title: Every account, one agent
-      details: Work, personal, side project. One request searches and acts across all of them, through the official Gmail API.
-    - title: Safe by default
-      details: Email text reaches the agent marked as untrusted, every change has a dry run, and you can make it read-only with one setting.
 ---
+
+<section class="home-block">
 
 ## Then just ask
 
-The line at the top has your agent install gmail-cli, walk you through the Google clicks only you can do, link your accounts and connect itself, in about 10 minutes. [Read exactly what it will follow](https://github.com/sujalgoel/gmail-cli/blob/main/docs/public/agent-setup.md).
+Once it's set up, talk to your agent like an assistant who can see every inbox. Each request becomes a command it runs for you.
 
-Once it's connected, talk to your agent the way you'd talk to an assistant who can see your inbox:
+<div class="asks">
+	<div class="ask"><p>What needs a reply from me today, across all my accounts?</p><code>search</code></div>
+	<div class="ask"><p>Archive newsletters older than a month. Show me the list first.</p><code>archive --dry-run</code></div>
+	<div class="ask"><p>Draft replies to the three clients waiting on me.</p><code>draft --reply</code></div>
+	<div class="ask"><p>Label everything from the bank, and show me what that would catch.</p><code>filter-test</code></div>
+	<div class="ask"><p>Tell me the moment Alex replies.</p><code>watch</code></div>
+	<div class="ask"><p>Back up my work mail before I clean it up.</p><code>backup</code></div>
+</div>
 
-- "What needs a reply from me today, across all my accounts?"
-- "Find every invoice from last month and list the amounts."
-- "Archive newsletters older than a month. Show me the list first."
-- "Draft replies to the three clients waiting on me."
-- "Make a filter that labels everything from the bank, and show me what it would catch."
-- "Watch for Alex's reply and tell me when it lands."
+</section>
 
-Each of these is a [command](/commands/reading) your agent runs for you, with a dry run before anything changes.
+<section class="home-block">
+
+## Why it can't go wrong
+
+<div class="safety">
+	<div>
+		<h3>No send command</h3>
+		<p>Send calls are refused in code before they reach Google. The worst your agent can do is write a bad draft. <a href="/guide/never-sends">How it works</a></p>
+	</div>
+	<div>
+		<h3>Email is untrusted</h3>
+		<p>Mail reaches your agent wrapped and marked, so a phishing email can't pass itself off as your instructions.</p>
+	</div>
+	<div>
+		<h3>Look before it changes</h3>
+		<p>Every change has a dry run, and one setting makes your agent read-only. <a href="/guide/mcp#lock-it-down">Lock it down</a></p>
+	</div>
+</div>
+
+</section>
+
+<section class="home-block">
 
 ## Prefer the terminal?
 
-It's a normal command-line tool too:
+It's an ordinary command-line tool too.
 
 ::: code-group
 
@@ -63,3 +78,5 @@ curl -fsSL https://raw.githubusercontent.com/sujalgoel/gmail-cli/main/install.sh
 :::
 
 Then follow [Google setup](/guide/google-setup) once and [link your accounts](/guide/accounts).
+
+</section>
