@@ -7,7 +7,7 @@ import {
 } from '../config/index.ts';
 import type { Account, Flags } from '../types/index.ts';
 
-const USAGE = 'Usage: gmail token-store <account> keychain|file';
+const USAGE = 'Usage: unsent token-store <account> keychain|file';
 
 // Keychain: save there, read it back, and only then drop it from the file.
 function toKeychain(a: Account, token: string): Account {
@@ -25,7 +25,7 @@ function toKeychain(a: Account, token: string): Account {
 	return moved;
 }
 
-// gmail token-store <account> keychain|file [--dry-run]
+// unsent token-store <account> keychain|file [--dry-run]
 // Moves an account's saved login between its file and the OS keychain.
 export function tokenStoreCommand(
 	[accountName, where]: string[],

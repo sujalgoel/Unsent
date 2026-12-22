@@ -24,7 +24,7 @@ async function readDraft(account: Account, id: string) {
 	};
 }
 
-// gmail drafts <account> [--max n]: the newest drafts first.
+// unsent drafts <account> [--max n]: the newest drafts first.
 export async function draftsCommand([accountName]: string[], flags: Flags) {
 	const account = resolveAccount(accountName);
 	const max = limitFromFlag(flags.max, 15, MAX_DRAFTS);

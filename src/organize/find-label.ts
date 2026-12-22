@@ -14,6 +14,6 @@ export function findLabel(
 		.filter((l) => l.name.toLowerCase().includes(w))
 		.map((l) => l.name);
 	throw new Error(
-		`No label "${wanted}".${close.length ? ` Did you mean: ${close.slice(0, 5).join(', ')}?` : ''} Create it with: gmail label-create <account> "${wanted}"`,
+		`No label "${wanted}".${close.length ? ` Did you mean: ${close.slice(0, 5).join(', ')}?` : ''} Create it with: unsent label-create <account> "${wanted}"`,
 	);
 }

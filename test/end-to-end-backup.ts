@@ -21,7 +21,7 @@ import { gmailRequest } from '../src/api/index.ts';
 import { mbox } from '../src/backup/index.ts';
 
 const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
-const cli = new URL(`../bin/gmail.${ext}`, import.meta.url).pathname;
+const cli = new URL(`../bin/unsent.${ext}`, import.meta.url).pathname;
 const gm = (args: string[]) =>
 	spawnSync('node', [cli, ...args], {
 		encoding: 'utf8',
@@ -31,7 +31,7 @@ function run<T>(args: string[], fallback?: T): T {
 	const r = gm(args);
 	if (r.status !== 0) {
 		if (fallback !== undefined) return fallback;
-		throw new Error(`gmail ${args.join(' ')}: ${r.stderr}`);
+		throw new Error(`unsent ${args.join(' ')}: ${r.stderr}`);
 	}
 	return JSON.parse(r.stdout) as T;
 }

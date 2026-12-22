@@ -8,7 +8,7 @@ interface Profile {
 	historyId: string;
 }
 
-// gmail profile <account>: the address, total messages and threads, and the
+// unsent profile <account>: the address, total messages and threads, and the
 // current history id (where `watch` starts from).
 export async function profileCommand([accountName]: string[]) {
 	const account = resolveAccount(accountName);

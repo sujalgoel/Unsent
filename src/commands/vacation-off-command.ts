@@ -7,7 +7,7 @@ interface Vacation {
 	[k: string]: unknown;
 }
 
-// gmail vacation-off <account> [--dry-run]: turn the vacation auto-reply off.
+// unsent vacation-off <account> [--dry-run]: turn the vacation auto-reply off.
 // There is no "on": an auto-reply is Gmail sending mail, and this tool never sends.
 export async function vacationOffCommand(
 	[accountName]: string[],

@@ -1,7 +1,7 @@
 # Unsent in a container. Logins live in a volume, never in the image:
 #   docker build -t unsent .
 #   docker run --rm -it -v ~/.config/gmail:/config unsent search "is:unread"
-# Link accounts with `gmail link --manual` (no browser in the container).
+# Link accounts with `unsent link --manual` (no browser in the container).
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json tsconfig.json ./
@@ -16,7 +16,7 @@ WORKDIR /app
 COPY package.json ./
 COPY --from=build /app/dist/bin ./dist/bin
 COPY --from=build /app/dist/src ./dist/src
-ENV GMAIL_CONFIG_DIR=/config GMAIL_NO_CLIPBOARD=1
+ENV UNSENT_CONFIG_DIR=/config UNSENT_NO_CLIPBOARD=1
 VOLUME /config
 USER node
-ENTRYPOINT ["node", "/app/dist/bin/gmail.js"]
+ENTRYPOINT ["node", "/app/dist/bin/unsent.js"]

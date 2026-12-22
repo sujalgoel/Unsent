@@ -1,7 +1,7 @@
 // Live test of auth and setup. Everything that writes works on a COPY of the
-// config in a temp folder (GMAIL_CONFIG_DIR); the real logins are only read.
+// config in a temp folder (UNSENT_CONFIG_DIR); the real logins are only read.
 // Covers: setup (real, empty, --client, refusing to replace a client), moving a
-// login to the OS keychain and back, GMAIL_READ_ONLY / GMAIL_ALLOW (CLI and
+// login to the OS keychain and back, UNSENT_READ_ONLY / UNSENT_ALLOW (CLI and
 // MCP), an account linked read-only, and `link --manual` / the browser
 // sign-in up to Google's token exchange (with a made-up code, so it fails there).
 // Usage: node test/end-to-end-auth.ts [account]
@@ -19,7 +19,7 @@ import { join } from 'node:path';
 import { configDir, keychain, listAccounts } from '../src/config/index.ts';
 
 const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
-const cli = new URL(`../bin/gmail.${ext}`, import.meta.url).pathname;
+const cli = new URL(`../bin/unsent.${ext}`, import.meta.url).pathname;
 const check = (pass: boolean, label: string): void => {
 	console.log(`${pass ? 'PASS' : 'FAIL'}  ${label}`);
 	if (!pass) process.exitCode = 1;
@@ -32,8 +32,8 @@ const cfg = join(tmp, 'cfg');
 const empty = join(tmp, 'empty');
 const env = (dir: string, extra: Record<string, string> = {}) => ({
 	...process.env,
-	GMAIL_CONFIG_DIR: dir,
-	GMAIL_NO_CLIPBOARD: '1',
+	UNSENT_CONFIG_DIR: dir,
+	UNSENT_NO_CLIPBOARD: '1',
 	...extra,
 });
 const gm = (args: string[], e: NodeJS.ProcessEnv = env(cfg), input?: string) =>
@@ -57,7 +57,7 @@ const original = JSON.parse(readFileSync(accountFile, 'utf8')) as {
 	refresh_token: string;
 };
 
-// Start `gmail link ...`, wait for the sign-in link, return it and the process.
+// Start `unsent link ...`, wait for the sign-in link, return it and the process.
 async function startLink(args: string[]) {
 	const p = spawn('node', [cli, 'link', ...args], {
 		env: env(empty),
@@ -82,7 +82,7 @@ async function startLink(args: string[]) {
 }
 
 try {
-	const real = gm(['setup'], { ...process.env, GMAIL_NO_CLIPBOARD: '1' });
+	const real = gm(['setup'], { ...process.env, UNSENT_NO_CLIPBOARD: '1' });
 	const r = json(real) as {
 		ready: boolean;
 		accounts: { email: string; ok: boolean }[];
@@ -154,17 +154,17 @@ try {
 		);
 	} else console.log('SKIP  keychain (none on this machine)');
 
-	const ro = env(cfg, { GMAIL_READ_ONLY: '1' });
+	const ro = env(cfg, { UNSENT_READ_ONLY: '1' });
 	check(
 		gm(['archive', email, 'x'], ro).status === 8 &&
 			gm(['labels', email], ro).status === 0,
-		'GMAIL_READ_ONLY=1 refuses changes (exit 8), reading still works',
+		'UNSENT_READ_ONLY=1 refuses changes (exit 8), reading still works',
 	);
-	const allow = env(cfg, { GMAIL_ALLOW: 'search,accounts' });
+	const allow = env(cfg, { UNSENT_ALLOW: 'search,accounts' });
 	check(
 		gm(['labels', email], allow).status === 8 &&
 			gm(['accounts'], allow).status === 0,
-		'GMAIL_ALLOW refuses commands not on the list',
+		'UNSENT_ALLOW refuses commands not on the list',
 	);
 	const mcpIn = [
 		'{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"archive","arguments":{"args":["' +
@@ -174,9 +174,9 @@ try {
 	].join('\n');
 	const mcp = gm(['mcp'], ro, mcpIn);
 	check(
-		/GMAIL_READ_ONLY/.test(mcp.stdout) &&
+		/UNSENT_READ_ONLY/.test(mcp.stdout) &&
 			/"isError":\s*true/.test(mcp.stdout),
-		'MCP honours GMAIL_READ_ONLY too',
+		'MCP honours UNSENT_READ_ONLY too',
 	);
 
 	writeAccount({ ...original, scope: 'readonly' });

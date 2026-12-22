@@ -1,9 +1,10 @@
 import { execFileSync } from 'node:child_process';
+import { envSetting } from '../config/index.ts';
 
-// Put text on the clipboard on macOS (GMAIL_NO_CLIPBOARD=1 turns it off).
+// Put text on the clipboard on macOS (UNSENT_NO_CLIPBOARD=1 turns it off).
 // Returns false (and says why) elsewhere, so the caller can still print the link.
 export function copyToClipboard(text: string): boolean {
-	if (process.platform !== 'darwin' || process.env['GMAIL_NO_CLIPBOARD'])
+	if (process.platform !== 'darwin' || envSetting('NO_CLIPBOARD'))
 		return false;
 	try {
 		execFileSync('pbcopy', { input: text });

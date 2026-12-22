@@ -21,8 +21,8 @@ const STEPS = [
 	'2. Enable the Gmail API in it: https://console.cloud.google.com/apis/library/gmail.googleapis.com',
 	'3. OAuth consent screen: https://console.cloud.google.com/auth/overview → External, then Publish app on the Audience page (in Testing, Google expires logins after 7 days).',
 	'4. Create a client: https://console.cloud.google.com/auth/clients/create → Desktop app → Download JSON.',
-	'5. gmail setup --client ~/Downloads/client_secret_....json',
-	'6. gmail link   (or gmail link --manual on a machine with no browser)',
+	'5. unsent setup --client ~/Downloads/client_secret_....json',
+	'6. unsent link   (or unsent link --manual on a machine with no browser)',
 ];
 
 function clientStatus(): { ok: boolean; detail: string } {
@@ -67,7 +67,7 @@ async function accountStatus() {
 	);
 }
 
-// gmail setup [--client <downloaded.json>]: checks everything this tool needs,
+// unsent setup [--client <downloaded.json>]: checks everything this tool needs,
 // installs the OAuth client file if given, and says what to do next.
 export async function setupCommand(_args: string[], flags: Flags) {
 	const given = flagText(flags.client);
@@ -78,7 +78,9 @@ export async function setupCommand(_args: string[], flags: Flags) {
 		? STEPS
 		: !accounts.length
 			? STEPS.slice(5)
-			: accounts.filter((a) => !a.ok).map((a) => `gmail link ${a.email}`);
+			: accounts
+					.filter((a) => !a.ok)
+					.map((a) => `unsent link ${a.email}`);
 	return {
 		configDir,
 		node: process.version,

@@ -9,7 +9,7 @@ import { listAccounts, resolveAccount } from '../src/config/index.ts';
 import { gmailRequest } from '../src/api/index.ts';
 
 const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
-const cli = new URL(`../bin/gmail.${ext}`, import.meta.url).pathname;
+const cli = new URL(`../bin/unsent.${ext}`, import.meta.url).pathname;
 const check = (pass: boolean, label: string): void => {
 	console.log(`${pass ? 'PASS' : 'FAIL'}  ${label}`);
 	if (!pass) process.exitCode = 1;
@@ -40,7 +40,7 @@ async function insert(subject: string): Promise<string> {
 	return m.id;
 }
 
-// Start `gmail watch ...` and collect its output and exit code.
+// Start `unsent watch ...` and collect its output and exit code.
 function watch(args: string[]) {
 	const p = spawn(
 		'node',

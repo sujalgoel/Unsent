@@ -3,7 +3,7 @@
 ## top-senders
 
 ```sh
-gmail top-senders <account>
+unsent top-senders <account>
 ```
 
 Who sends you the most, with unread counts and their latest subject. `--query` picks the mail (default `in:inbox`), `--scan 500` how many recent messages to read, `--top 20` how many senders to show.
@@ -11,7 +11,7 @@ Who sends you the most, with unread counts and their latest subject. `--query` p
 ## top-senders --by domain
 
 ```sh
-gmail top-senders <account> --query "category:promotions" --by domain --format csv
+unsent top-senders <account> --query "category:promotions" --by domain --format csv
 ```
 
 The same, grouped by domain, here as a spreadsheet.
@@ -19,7 +19,7 @@ The same, grouped by domain, here as a spreadsheet.
 ## stats
 
 ```sh
-gmail stats <account>
+unsent stats <account>
 ```
 
 Totals for the mailbox, Gmail's folders, and every label, biggest first.
@@ -27,7 +27,7 @@ Totals for the mailbox, Gmail's folders, and every label, biggest first.
 ## size
 
 ```sh
-gmail size <account>
+unsent size <account>
 ```
 
 Space used by the mail, the average and biggest message, and an estimate for the whole mailbox. `--query` limits it to a search, `--scan 2000` sets how many messages to read.
@@ -35,7 +35,7 @@ Space used by the mail, the average and biggest message, and an estimate for the
 ## profile
 
 ```sh
-gmail profile <account>
+unsent profile <account>
 ```
 
 Address, total messages and threads, and the history id.

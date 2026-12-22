@@ -29,7 +29,7 @@ async function count(account: Account, f: NamedFilter) {
 	};
 }
 
-// gmail filter-test <account> [--file filters.json | --id <filterId> | --from x ...]
+// unsent filter-test <account> [--file filters.json | --id <filterId> | --from x ...]
 // How much existing mail each filter would catch, by running its criteria as a search.
 export async function filterTestCommand([accountName]: string[], flags: Flags) {
 	const account = resolveAccount(accountName);

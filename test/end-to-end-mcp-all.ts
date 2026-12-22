@@ -1,4 +1,4 @@
-// Every MCP tool, called through one real `gmail mcp` session. Reading tools
+// Every MCP tool, called through one real `unsent mcp` session. Reading tools
 // run for real; tools that change mail run with dry-run; one draft is made
 // for real (drafts are what this tool is for) and deleted at the end. Inputs
 // that should fail are checked to fail cleanly (isError, not a crash).
@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { listAccounts } from '../src/config/index.ts';
 
 const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
-const cli = new URL(`../bin/gmail.${ext}`, import.meta.url).pathname;
+const cli = new URL(`../bin/unsent.${ext}`, import.meta.url).pathname;
 const email = process.argv[2] ?? listAccounts()[0]?.email;
 if (!email) throw new Error('No linked account to test with.');
 const tmp = mkdtempSync(join(tmpdir(), 'gmail-mcp-all-'));
@@ -26,7 +26,7 @@ const srv = spawn('node', [cli, 'mcp'], {
 	stdio: ['pipe', 'pipe', 'inherit'],
 	env: {
 		...process.env,
-		GMAIL_NO_CLIPBOARD: '1',
+		UNSENT_NO_CLIPBOARD: '1',
 		...(key ? { ANTHROPIC_API_KEY: key } : {}),
 	},
 });

@@ -27,10 +27,10 @@ Unsent lets your AI agent (Claude Code, Cursor, Codex, anything with MCP) work a
 Paste this line into your AI agent:
 
 ```text
-Install Unsent with `npm install -g unsent`, run `gmail setup` and walk me through what's left. Then connect `gmail mcp` as an MCP server and show me my 3 newest emails.
+Install Unsent with `npm install -g unsent`, run `unsent setup` and walk me through what's left. Then connect `unsent mcp` as an MCP server and show me my 3 newest emails.
 ```
 
-Or install it yourself (either way, the command is `gmail`):
+Or install it yourself:
 
 ```sh
 npm install -g unsent

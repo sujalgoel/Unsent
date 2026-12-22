@@ -13,4 +13,4 @@ Some features would make Gmail send mail by itself, so they're left out on purpo
 
 Google has no permission that allows drafts without also allowing sending. The `gmail.modify` scope this tool asks for is described by Google as "Read, compose, and send emails", and every other scope that can write drafts can send too. So the no-send promise comes from this tool's code, not from Google.
 
-Treat the saved logins in `~/.config/gmail` like passwords: any program that reads them could send mail as you. For an agent that only needs to read, link with [`--read-only`](/guide/accounts) or set [`GMAIL_READ_ONLY=1`](/guide/mcp#lock-it-down).
+Treat the saved logins in `~/.config/gmail` like passwords: any program that reads them could send mail as you. For an agent that only needs to read, link with [`--read-only`](/guide/accounts) or set [`UNSENT_READ_ONLY=1`](/guide/mcp#lock-it-down).

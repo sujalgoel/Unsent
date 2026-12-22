@@ -1,12 +1,12 @@
 // Live test of the reading and search features against a real linked account:
 // links, paging (--max, --page-token, --all), --headers, --body/--max-body, the
-// inbox/unread/today shortcuts and the GMAIL_ACCOUNT default. Read-only.
+// inbox/unread/today shortcuts and the UNSENT_ACCOUNT default. Read-only.
 // Usage: node test/end-to-end-search.ts [account]
 import { execFileSync, spawnSync } from 'node:child_process';
 import { listAccounts } from '../src/config/index.ts';
 
 const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
-const cli = new URL(`../bin/gmail.${ext}`, import.meta.url).pathname;
+const cli = new URL(`../bin/unsent.${ext}`, import.meta.url).pathname;
 const run = (args: string[], env: Record<string, string> = {}): unknown =>
 	JSON.parse(
 		execFileSync('node', [cli, ...args], {
@@ -117,10 +117,10 @@ for (const s of ['inbox', 'unread', 'today']) {
 }
 
 const tid = msgs(first)[0]?.threadId ?? '';
-const viaEnv = run(['thread', '', tid], { GMAIL_ACCOUNT: email }) as {
+const viaEnv = run(['thread', '', tid], { UNSENT_ACCOUNT: email }) as {
 	account: string;
 };
 check(
 	viaEnv.account === email,
-	'GMAIL_ACCOUNT is used when no account is named',
+	'UNSENT_ACCOUNT is used when no account is named',
 );

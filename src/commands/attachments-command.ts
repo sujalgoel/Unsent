@@ -48,7 +48,7 @@ async function wantedFiles(
 	);
 }
 
-// gmail attachments <account> <messageId|threadId> <dir> [--match "*.pdf"]
+// unsent attachments <account> <messageId|threadId> <dir> [--match "*.pdf"]
 // Saves every attachment of a message (or of every message in a thread).
 export async function attachmentsCommand(
 	[accountName, id, dir]: string[],
@@ -56,7 +56,7 @@ export async function attachmentsCommand(
 ) {
 	if (!id || !dir)
 		throw new Error(
-			'Usage: gmail attachments <account> <messageId|threadId> <dir> [--match "*.pdf"]',
+			'Usage: unsent attachments <account> <messageId|threadId> <dir> [--match "*.pdf"]',
 		);
 	const account = resolveAccount(accountName);
 	const folder = resolve(dir);

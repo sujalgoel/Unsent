@@ -5,7 +5,7 @@ import { findLabel, listLabels } from '../organize/index.ts';
 import type { Account, Flags } from '../types/index.ts';
 
 const USAGE =
-	'Usage: gmail push-start <account> --topic projects/<project>/topics/<topic> [--label INBOX]';
+	'Usage: unsent push-start <account> --topic projects/<project>/topics/<topic> [--label INBOX]';
 
 // Label names or ids to ids.
 async function labelIds(account: Account, names: string[]): Promise<string[]> {
@@ -14,7 +14,7 @@ async function labelIds(account: Account, names: string[]): Promise<string[]> {
 	return names.map((n) => findLabel(labels, n).id);
 }
 
-// gmail push-start <account> --topic projects/<p>/topics/<t> [--label INBOX]...
+// unsent push-start <account> --topic projects/<p>/topics/<t> [--label INBOX]...
 // Asks Gmail to notify a Google Cloud Pub/Sub topic whenever mail changes.
 // The topic must let gmail-api-push@system.gserviceaccount.com publish to it.
 // Gmail stops after 7 days unless this is run again.

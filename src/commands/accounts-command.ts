@@ -1,7 +1,7 @@
 import { listAccounts } from '../config/index.ts';
 import { draftsUrl } from '../drafts/index.ts';
 
-// gmail accounts
+// unsent accounts
 export function accountsCommand(): { email: string; drafts: string }[] {
 	return listAccounts().map((a) => ({
 		email: a.email,

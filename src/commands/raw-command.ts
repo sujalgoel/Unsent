@@ -5,12 +5,12 @@ import { gmailRequest } from '../api/index.ts';
 import { flagText } from '../flags/index.ts';
 import type { Flags } from '../types/index.ts';
 
-// gmail raw <account> <messageId> [--out file.eml]
+// unsent raw <account> <messageId> [--out file.eml]
 // The message exactly as Gmail stores it (RFC 822), saved to a file or printed.
 export async function rawCommand([accountName, id]: string[], flags: Flags) {
 	if (!id)
 		throw new Error(
-			'Usage: gmail raw <account> <messageId> [--out file.eml]',
+			'Usage: unsent raw <account> <messageId> [--out file.eml]',
 		);
 	const account = resolveAccount(accountName);
 	const { raw } = await gmailRequest<{ raw: string }>(

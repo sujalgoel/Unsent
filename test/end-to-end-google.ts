@@ -1,17 +1,17 @@
 // Live test of contacts and calendar. Needs a login made with
-// `gmail link <account> --with contacts,calendar`; skips what it lacks. Adds
+// `unsent link <account> --with contacts,calendar`; skips what it lacks. Adds
 // one test event a year ahead on the primary calendar (no guests, no email)
 // and deletes it. Usage: node test/end-to-end-google.ts [account]
 import { spawnSync } from 'node:child_process';
 import { listAccounts, resolveAccount } from '../src/config/index.ts';
 
 const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
-const cli = new URL(`../bin/gmail.${ext}`, import.meta.url).pathname;
+const cli = new URL(`../bin/unsent.${ext}`, import.meta.url).pathname;
 function run<T>(args: string[], fallback?: T): T {
 	const r = spawnSync('node', [cli, ...args], { encoding: 'utf8' });
 	if (r.status !== 0) {
 		if (fallback !== undefined) return fallback;
-		throw new Error(`gmail ${args.join(' ')}: ${r.stderr}`);
+		throw new Error(`unsent ${args.join(' ')}: ${r.stderr}`);
 	}
 	return JSON.parse(r.stdout) as T;
 }

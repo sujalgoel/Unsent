@@ -11,7 +11,7 @@ Every command here takes the messages as ids, as `-` to read ids from stdin, or 
 ## archive
 
 ```sh
-gmail archive <account> --query "category:promotions older_than:30d"
+unsent archive <account> --query "category:promotions older_than:30d"
 ```
 
 Takes mail out of the inbox. `unarchive` puts it back.
@@ -19,19 +19,19 @@ Takes mail out of the inbox. `unarchive` puts it back.
 ## mark-read
 
 ```sh
-gmail mark-read <account> <messageId>
+unsent mark-read <account> <messageId>
 ```
 
 `mark-unread` does the opposite. Ids can come from another command:
 
 ```sh
-gmail search "from:newsletter" --account work --format tsv --fields id | tail -n +2 | gmail mark-read work -
+unsent search "from:newsletter" --account work --format tsv --fields id | tail -n +2 | unsent mark-read work -
 ```
 
 ## star
 
 ```sh
-gmail star <account> <messageId>
+unsent star <account> <messageId>
 ```
 
 `unstar` removes it.
@@ -39,7 +39,7 @@ gmail star <account> <messageId>
 ## important
 
 ```sh
-gmail important <account> <messageId>
+unsent important <account> <messageId>
 ```
 
 `unimportant` removes the marker.
@@ -47,7 +47,7 @@ gmail important <account> <messageId>
 ## spam
 
 ```sh
-gmail spam <account> <messageId>
+unsent spam <account> <messageId>
 ```
 
 Reports as spam. `unspam` moves it back.
@@ -55,7 +55,7 @@ Reports as spam. `unspam` moves it back.
 ## trash
 
 ```sh
-gmail trash <account> <messageId>
+unsent trash <account> <messageId>
 ```
 
 Moves to Trash. `untrash` brings it back.
@@ -63,7 +63,7 @@ Moves to Trash. `untrash` brings it back.
 ## label
 
 ```sh
-gmail label <account> <messageId> --add "Work" --remove "Later"
+unsent label <account> <messageId> --add "Work" --remove "Later"
 ```
 
 Adds and removes labels in one go.
@@ -71,7 +71,7 @@ Adds and removes labels in one go.
 ## labels
 
 ```sh
-gmail labels <account>
+unsent labels <account>
 ```
 
 Every label. `--user` shows only yours, `--counts` adds message counts.
@@ -79,7 +79,7 @@ Every label. `--user` shows only yours, `--counts` adds message counts.
 ## label-create
 
 ```sh
-gmail label-create <account> "Clients/Acme"
+unsent label-create <account> "Clients/Acme"
 ```
 
 A slash nests it under a parent label.
@@ -87,7 +87,7 @@ A slash nests it under a parent label.
 ## label-rename
 
 ```sh
-gmail label-rename <account> "Old name" "New name"
+unsent label-rename <account> "Old name" "New name"
 ```
 
 Gmail's own labels (Inbox, Sent…) can't be renamed.
@@ -95,7 +95,7 @@ Gmail's own labels (Inbox, Sent…) can't be renamed.
 ## label-delete
 
 ```sh
-gmail label-delete <account> "Old label"
+unsent label-delete <account> "Old label"
 ```
 
 Gmail's own labels can't be deleted.
@@ -103,7 +103,7 @@ Gmail's own labels can't be deleted.
 ## label-suggest
 
 ```sh
-gmail label-suggest <account> <messageId>
+unsent label-suggest <account> <messageId>
 ```
 
 Proposes labels for a message from the labels on up to 60 earlier messages from the same sender.

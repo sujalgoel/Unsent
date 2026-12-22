@@ -23,7 +23,7 @@ export async function googleRequest<T>(
 	const extra = extraFor(url);
 	if (extra && !account.extras?.includes(extra))
 		throw new Error(
-			`${account.email} was linked without ${extra} access. Link it again with: gmail link ${account.email} --with ${extra}`,
+			`${account.email} was linked without ${extra} access. Link it again with: unsent link ${account.email} --with ${extra}`,
 		);
 	const { method = 'GET', body } = options;
 	const res = await fetchWithRetry(url, {

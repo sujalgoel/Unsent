@@ -1,7 +1,7 @@
 // Live test of Gmail push through Pub/Sub. Needs a topic Gmail can publish to
 // and a pull subscription on it, both in the OAuth client's Cloud project, and
 // the gcloud CLI signed in to that project:
-//   GMAIL_TEST_TOPIC=projects/<p>/topics/<t> GMAIL_TEST_SUB=<subscription>
+//   UNSENT_TEST_TOPIC=projects/<p>/topics/<t> UNSENT_TEST_SUB=<subscription>
 // Skips without them. Starts push, inserts one test message (never sent or
 // delivered, kept out of the inbox), checks the notification arrives, stops
 // push and moves the message to Trash. Usage: node test/end-to-end-push.ts [account]
@@ -10,14 +10,14 @@ import { listAccounts, resolveAccount } from '../src/config/index.ts';
 import { gmailRequest } from '../src/api/index.ts';
 
 const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
-const cli = new URL(`../bin/gmail.${ext}`, import.meta.url).pathname;
+const cli = new URL(`../bin/unsent.${ext}`, import.meta.url).pathname;
 const check = (pass: boolean, label: string): void => {
 	console.log(`${pass ? 'PASS' : 'FAIL'}  ${label}`);
 	if (!pass) process.exitCode = 1;
 };
 const email = process.argv[2] ?? listAccounts()[0]?.email;
-const topic = process.env['GMAIL_TEST_TOPIC'];
-const sub = process.env['GMAIL_TEST_SUB'];
+const topic = process.env['UNSENT_TEST_TOPIC'];
+const sub = process.env['UNSENT_TEST_SUB'];
 if (
 	!email ||
 	!topic ||
@@ -25,7 +25,7 @@ if (
 	spawnSync('gcloud', ['--version']).status !== 0
 ) {
 	console.log(
-		'SKIP  push (set GMAIL_TEST_TOPIC and GMAIL_TEST_SUB, with gcloud signed in)',
+		'SKIP  push (set UNSENT_TEST_TOPIC and UNSENT_TEST_SUB, with gcloud signed in)',
 	);
 	process.exit(0);
 }

@@ -1,4 +1,4 @@
-// End-to-end test of the `gmail` command against a real linked account.
+// End-to-end test of the `unsent` command against a real linked account.
 // Creates ONE reply draft addressed to the account itself, with attachments,
 // checks it joined the right thread with the right headers, edits it in place
 // (adding and removing files), then deletes it with delete-draft (and again
@@ -15,7 +15,7 @@ import type { GmailMessage, MessageSummary } from '../src/types/index.ts';
 
 // Run the CLI the same way this file runs: from source (.ts) or built (.js).
 const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
-const cli = new URL(`../bin/gmail.${ext}`, import.meta.url).pathname;
+const cli = new URL(`../bin/unsent.${ext}`, import.meta.url).pathname;
 const run = (...args: string[]): unknown =>
 	JSON.parse(execFileSync('node', [cli, ...args], { encoding: 'utf8' }));
 const fails = (...args: string[]): boolean =>
@@ -26,12 +26,12 @@ const check = (pass: boolean, label: string): void => {
 };
 
 const email = process.argv[2] ?? listAccounts()[0]?.email;
-if (!email) throw new Error('No linked account to test with. Run gmail link.');
+if (!email) throw new Error('No linked account to test with. Run unsent link.');
 const account = resolveAccount(email);
 
 const help = spawnSync('node', [cli], { encoding: 'utf8' }).stderr;
-check(help.includes('gmail draft'), 'help lists the commands');
-check(!/^\s*gmail send/m.test(help), 'help has no send command');
+check(help.includes('unsent draft'), 'help lists the commands');
+check(!/^\s*unsent send/m.test(help), 'help has no send command');
 check(
 	(run('accounts') as { email: string }[]).some((a) => a.email === email),
 	`accounts has ${email}`,

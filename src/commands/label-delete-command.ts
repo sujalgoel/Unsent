@@ -3,14 +3,14 @@ import { gmailRequest } from '../api/index.ts';
 import { findLabel, listLabels } from '../organize/index.ts';
 import type { Flags } from '../types/index.ts';
 
-// gmail label-delete <account> "<name or id>" [--dry-run]
+// unsent label-delete <account> "<name or id>" [--dry-run]
 // Removes the label; the messages it was on stay where they are.
 export async function labelDeleteCommand(
 	[accountName, wanted]: string[],
 	flags: Flags = {},
 ) {
 	if (!wanted)
-		throw new Error('Usage: gmail label-delete <account> "<name>"');
+		throw new Error('Usage: unsent label-delete <account> "<name>"');
 	const account = resolveAccount(accountName);
 	const label = findLabel(await listLabels(account), wanted);
 	if (label.type === 'system')

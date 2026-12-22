@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-22
+
+### Changed
+
+- The command is now `unsent` (was `gmail`): `unsent search`, `unsent mcp`, and so on. Environment variables are now `UNSENT_*`; the old `GMAIL_*` names still work. Your logins in `~/.config/gmail` are unchanged.
+
 ## [1.3.0] - 2026-12-22
 
 ### Changed
@@ -125,6 +131,7 @@ First release.
 - No send command, and any send request is refused before it reaches Google.
 - Every draft created or changed is logged locally.
 
+[2.0.0]: https://github.com/sujalgoel/Unsent/compare/v1.3.0...v2.0.0
 [1.3.0]: https://github.com/sujalgoel/Unsent/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/sujalgoel/Unsent/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/sujalgoel/Unsent/compare/v1.1.0...v1.2.0

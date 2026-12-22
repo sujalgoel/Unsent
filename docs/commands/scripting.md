@@ -12,27 +12,27 @@ Every command takes these:
 | `--dry-run`                                   | On anything that changes something: show what would happen, change nothing.                                    |
 
 ```sh
-gmail search "has:attachment newer_than:7d" --format csv --fields account,from,subject > attachments.csv
+unsent search "has:attachment newer_than:7d" --format csv --fields account,from,subject > attachments.csv
 ```
 
 ## Exit codes
 
-| Code | Meaning                                                                |
-| ---- | ---------------------------------------------------------------------- |
-| `0`  | OK                                                                     |
-| `1`  | Other error                                                            |
-| `2`  | Usage: a wrong command, flag or id                                     |
-| `3`  | Login missing or expired                                               |
-| `4`  | Not found                                                              |
-| `5`  | Still rate-limited after retries                                       |
-| `6`  | Google-side error                                                      |
-| `7`  | A `watch` timed out                                                    |
-| `8`  | Refused: read-only mode, `GMAIL_ALLOW`, or an account linked read-only |
+| Code | Meaning                                                                 |
+| ---- | ----------------------------------------------------------------------- |
+| `0`  | OK                                                                      |
+| `1`  | Other error                                                             |
+| `2`  | Usage: a wrong command, flag or id                                      |
+| `3`  | Login missing or expired                                                |
+| `4`  | Not found                                                               |
+| `5`  | Still rate-limited after retries                                        |
+| `6`  | Google-side error                                                       |
+| `7`  | A `watch` timed out                                                     |
+| `8`  | Refused: read-only mode, `UNSENT_ALLOW`, or an account linked read-only |
 
 ## schema
 
 ```sh
-gmail schema
+unsent schema
 ```
 
 Every command, flag, format and exit code, as JSON.
@@ -40,7 +40,7 @@ Every command, flag, format and exit code, as JSON.
 ## completion
 
 ```sh
-gmail completion zsh > "${fpath[1]}/_gmail"
+unsent completion zsh > "${fpath[1]}/_unsent"
 ```
 
 Tab completion, account names included. `bash` and `fish` work too.
@@ -48,15 +48,15 @@ Tab completion, account names included. `bash` and `fish` work too.
 ## shell
 
 ```sh
-gmail shell
+unsent shell
 ```
 
-Type commands without `gmail` in front. `help` lists them, `exit` leaves, and a typo suggests the closest command.
+Type commands without `unsent` in front. `help` lists them, `exit` leaves, and a typo suggests the closest command.
 
 ## cache-clear
 
 ```sh
-gmail cache-clear
+unsent cache-clear
 ```
 
 Forgets search results saved with `search --cache`.

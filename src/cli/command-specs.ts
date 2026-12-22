@@ -141,7 +141,7 @@ const actionSpecs: CommandSpec[] = [
 	['untrash', 'move out of Trash'],
 ].map(([n, s]) => spec(n ?? '', s ?? '', ids, organizeFlags, true));
 
-// Every command, for `gmail schema`, shell completion and the MCP server.
+// Every command, for `unsent schema`, shell completion and the MCP server.
 // There is no send command.
 export const commandSpecs: CommandSpec[] = [
 	spec('accounts', 'list linked accounts', []),

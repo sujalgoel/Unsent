@@ -34,7 +34,7 @@ async function save(account: Account, d: ComposedDraft) {
 	return created;
 }
 
-// gmail draft <account> [--to ..] [--reply <id> | --reply-thread <id> | --forward <id>]
+// unsent draft <account> [--to ..] [--reply <id> | --reply-thread <id> | --forward <id>]
 //   [--all] [--quote] [--signature] [--from alias] [--markdown] [--dry-run] [--force]
 //   [--eml file.eml] --body-file f.txt|-
 // Creates a draft. It never sends. --dry-run shows the draft and saves nothing.

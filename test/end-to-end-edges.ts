@@ -17,7 +17,7 @@ import { join } from 'node:path';
 import { listAccounts } from '../src/config/index.ts';
 
 const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
-const cli = new URL(`../bin/gmail.${ext}`, import.meta.url).pathname;
+const cli = new URL(`../bin/unsent.${ext}`, import.meta.url).pathname;
 const email = process.argv[2] ?? listAccounts()[0]?.email;
 if (!email) throw new Error('No linked account to test with.');
 const tmp = mkdtempSync(join(tmpdir(), 'gmail-edges-'));
@@ -53,7 +53,7 @@ const rows: Row[] = [
 		'no command prints help, exit 0',
 		[],
 		0,
-		(o) => o.err.includes('gmail search'),
+		(o) => o.err.includes('unsent search'),
 	],
 	['unknown command', ['frobnicate'], 2],
 	['message with no id', ['message', email], 2],
@@ -75,11 +75,11 @@ const rows: Row[] = [
 		(o) => o.err.includes('more than one'),
 	],
 	[
-		'GMAIL_ACCOUNT picks the default',
+		'UNSENT_ACCOUNT picks the default',
 		['labels', '--user'],
 		0,
 		undefined,
-		{ GMAIL_ACCOUNT: email },
+		{ UNSENT_ACCOUNT: email },
 	],
 	// search
 	[
@@ -516,35 +516,35 @@ const rows: Row[] = [
 	],
 	// read-only switches
 	[
-		'GMAIL_READ_ONLY=false still allows changes',
+		'UNSENT_READ_ONLY=false still allows changes',
 		['archive', email, BAD_MSG, '--dry-run'],
 		0,
 		undefined,
-		{ GMAIL_READ_ONLY: 'false' },
+		{ UNSENT_READ_ONLY: 'false' },
 	],
 	[
-		'GMAIL_READ_ONLY=0 still allows changes',
+		'UNSENT_READ_ONLY=0 still allows changes',
 		['archive', email, BAD_MSG, '--dry-run'],
 		0,
 		undefined,
-		{ GMAIL_READ_ONLY: '0' },
+		{ UNSENT_READ_ONLY: '0' },
 	],
 	[
-		'GMAIL_READ_ONLY=yes refuses changes',
+		'UNSENT_READ_ONLY=yes refuses changes',
 		['archive', email, BAD_MSG, '--dry-run'],
 		8,
 		undefined,
-		{ GMAIL_READ_ONLY: 'yes' },
+		{ UNSENT_READ_ONLY: 'yes' },
 	],
 	[
-		'GMAIL_ALLOW with spaces',
+		'UNSENT_ALLOW with spaces',
 		['labels', email, '--user'],
 		0,
 		undefined,
-		{ GMAIL_ALLOW: ' search , labels ' },
+		{ UNSENT_ALLOW: ' search , labels ' },
 	],
 	[
-		'GMAIL_READ_ONLY also blocks drafts',
+		'UNSENT_READ_ONLY also blocks drafts',
 		[
 			'draft',
 			email,
@@ -558,7 +558,7 @@ const rows: Row[] = [
 		],
 		8,
 		undefined,
-		{ GMAIL_READ_ONLY: '1' },
+		{ UNSENT_READ_ONLY: '1' },
 	],
 	// never send
 	[
@@ -594,7 +594,7 @@ try {
 		const a = args.map((x) => (x === '__THREAD__' ? anyThread : x));
 		const r = spawnSync('node', [cli, ...a], {
 			encoding: 'utf8',
-			env: { ...process.env, GMAIL_NO_CLIPBOARD: '1', ...env },
+			env: { ...process.env, UNSENT_NO_CLIPBOARD: '1', ...env },
 			timeout: 120_000,
 			...(input !== undefined
 				? { input }

@@ -41,11 +41,11 @@ async function pastLabels(
 	return msgs.map((m) => m.labelIds ?? []);
 }
 
-// gmail label-suggest <account> <messageId>
+// unsent label-suggest <account> <messageId>
 // Your own labels ranked by how often you used them on mail from this sender.
 export async function labelSuggestCommand([accountName, id]: string[]) {
 	if (!id)
-		throw new Error('Usage: gmail label-suggest <account> <messageId>');
+		throw new Error('Usage: unsent label-suggest <account> <messageId>');
 	const account = resolveAccount(accountName);
 	const sender = await senderOf(account, id);
 	const past = await pastLabels(account, sender);

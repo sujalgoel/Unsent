@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import { configDir, listAccounts } from '../src/config/index.ts';
 
 const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
-const cli = new URL(`../bin/gmail.${ext}`, import.meta.url).pathname;
+const cli = new URL(`../bin/unsent.${ext}`, import.meta.url).pathname;
 const run = (args: string[], env: Record<string, string> = {}): unknown =>
 	JSON.parse(
 		execFileSync('node', [cli, ...args], {
@@ -108,7 +108,7 @@ try {
 			refresh_token: 'not-a-real-token',
 		}),
 	);
-	const gone = run(['unlink', 'fake.user'], { GMAIL_CONFIG_DIR: fake }) as {
+	const gone = run(['unlink', 'fake.user'], { UNSENT_CONFIG_DIR: fake }) as {
 		unlinked: string;
 		revokedAtGoogle: boolean;
 	};
@@ -126,7 +126,7 @@ try {
 	);
 	const none = spawnSync('node', [cli, 'unlink'], {
 		encoding: 'utf8',
-		env: { ...process.env, GMAIL_CONFIG_DIR: fake },
+		env: { ...process.env, UNSENT_CONFIG_DIR: fake },
 	});
 	check(
 		none.status !== 0 && /Usage/.test(none.stderr),

@@ -3,12 +3,12 @@ import { gmailRequest } from '../api/index.ts';
 import { listLabels } from '../organize/index.ts';
 import type { Flags, GmailLabel } from '../types/index.ts';
 
-// gmail label-create <account> "<name>" [--dry-run]   ("Parent/Child" nests it)
+// unsent label-create <account> "<name>" [--dry-run]   ("Parent/Child" nests it)
 export async function labelCreateCommand(
 	[accountName, name]: string[],
 	flags: Flags = {},
 ) {
-	if (!name) throw new Error('Usage: gmail label-create <account> "<name>"');
+	if (!name) throw new Error('Usage: unsent label-create <account> "<name>"');
 	const account = resolveAccount(accountName);
 	const taken = (await listLabels(account)).find(
 		(l) => l.name.toLowerCase() === name.toLowerCase() || l.id === name,

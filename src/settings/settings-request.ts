@@ -19,7 +19,7 @@ export async function settingsRequest<T>(
 			/scope|insufficient/i.test(e.message)
 		)
 			throw new ApiError(
-				`${account.email} was linked before settings access was added. Link it again to allow it: gmail link ${account.email}`,
+				`${account.email} was linked before settings access was added. Link it again to allow it: unsent link ${account.email}`,
 				403,
 			);
 		throw e;

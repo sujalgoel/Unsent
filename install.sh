@@ -1,24 +1,24 @@
 #!/bin/sh
 # Installs the Unsent single binary for this machine from GitHub releases and
-# checks its SHA-256 before putting it on your PATH as the gmail command.
+# checks its SHA-256 before putting it on your PATH as the unsent command.
 #   curl -fsSL https://raw.githubusercontent.com/sujalgoel/Unsent/main/install.sh | sh
-# GMAIL_CLI_VERSION=1.3.0 picks a version (default: latest); GMAIL_CLI_DIR sets
-# where it goes (default: ~/.local/bin).
+# UNSENT_VERSION=2.0.0 picks a version (default: latest); UNSENT_DIR sets
+# where it goes (default: ~/.local/bin). The older GMAIL_CLI_* names still work.
 set -eu
 
 repo="sujalgoel/Unsent"
-version="${GMAIL_CLI_VERSION:-latest}"
-dir="${GMAIL_CLI_DIR:-$HOME/.local/bin}"
+version="${UNSENT_VERSION:-${GMAIL_CLI_VERSION:-latest}}"
+dir="${UNSENT_DIR:-${GMAIL_CLI_DIR:-$HOME/.local/bin}}"
 
 case "$(uname -s)" in
 	Darwin) os=macos ;;
 	Linux) os=linux ;;
-	*) echo "gmail: no binary for $(uname -s); use npm install -g unsent" >&2; exit 1 ;;
+	*) echo "unsent: no binary for $(uname -s); use npm install -g unsent" >&2; exit 1 ;;
 esac
 case "$(uname -m)" in
 	arm64 | aarch64) arch=arm64 ;;
 	x86_64 | amd64) arch=x64 ;;
-	*) echo "gmail: no binary for $(uname -m); use npm install -g unsent" >&2; exit 1 ;;
+	*) echo "unsent: no binary for $(uname -m); use npm install -g unsent" >&2; exit 1 ;;
 esac
 
 if [ "$version" = latest ]; then
@@ -26,7 +26,7 @@ if [ "$version" = latest ]; then
 else
 	base="https://github.com/$repo/releases/download/v$version"
 fi
-base="${GMAIL_CLI_BASE_URL:-$base}"
+base="${UNSENT_BASE_URL:-${GMAIL_CLI_BASE_URL:-$base}}"
 file="unsent-$os-$arch"
 
 tmp="$(mktemp -d)"
@@ -45,15 +45,15 @@ else
 	actual="$(shasum -a 256 "$tmp/$file" | cut -d ' ' -f 1)"
 fi
 if [ "$expected" != "$actual" ]; then
-	echo "gmail: checksum mismatch for $file (expected $expected, got $actual). Nothing was installed." >&2
+	echo "unsent: checksum mismatch for $file (expected $expected, got $actual). Nothing was installed." >&2
 	exit 1
 fi
 
 mkdir -p "$dir"
-mv "$tmp/$file" "$dir/gmail"
-chmod 755 "$dir/gmail"
-echo "Installed gmail to $dir/gmail (sha256 $actual)"
+mv "$tmp/$file" "$dir/unsent"
+chmod 755 "$dir/unsent"
+echo "Installed unsent to $dir/unsent (sha256 $actual)"
 case ":$PATH:" in
 	*":$dir:"*) ;;
-	*) echo "Add $dir to your PATH to run it as: gmail" ;;
+	*) echo "Add $dir to your PATH to run it as: unsent" ;;
 esac

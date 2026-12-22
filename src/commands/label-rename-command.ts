@@ -14,13 +14,13 @@ async function rename(account: Account, old: GmailLabel, to: string) {
 	return label;
 }
 
-// gmail label-rename <account> "<old name or id>" "<new name>" [--dry-run]
+// unsent label-rename <account> "<old name or id>" "<new name>" [--dry-run]
 export async function labelRenameCommand(
 	[accountName, from, to]: string[],
 	flags: Flags = {},
 ) {
 	if (!from || !to)
-		throw new Error('Usage: gmail label-rename <account> "<old>" "<new>"');
+		throw new Error('Usage: unsent label-rename <account> "<old>" "<new>"');
 	const account = resolveAccount(accountName);
 	const old = findLabel(await listLabels(account), from);
 	if (old.type === 'system')

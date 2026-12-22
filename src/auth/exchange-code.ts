@@ -32,7 +32,7 @@ export async function exchangeCode(
 		);
 	if (!String(tokens.scope).includes(`gmail.${scope}`))
 		throw new Error(
-			`Gmail access was not granted (got: ${tokens.scope}). Run gmail link again and tick the Gmail box.`,
+			`Gmail access was not granted (got: ${tokens.scope}). Run unsent link again and tick the Gmail box.`,
 		);
 	return tokens as Tokens;
 }

@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { configDir, listAccounts } from '../src/config/index.ts';
 
 const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
-const cli = new URL(`../bin/gmail.${ext}`, import.meta.url).pathname;
+const cli = new URL(`../bin/unsent.${ext}`, import.meta.url).pathname;
 const out = (
 	args: string[],
 	env: Record<string, string> = {},
@@ -124,7 +124,7 @@ try {
 		JSON.stringify({ email: 'x@example.com', refresh_token: 'bad' }),
 	);
 	check(
-		status(['labels', 'x@example.com'], { GMAIL_CONFIG_DIR: fake }) === 3,
+		status(['labels', 'x@example.com'], { UNSENT_CONFIG_DIR: fake }) === 3,
 		'a dead login exits 3',
 	);
 

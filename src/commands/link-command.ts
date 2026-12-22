@@ -2,7 +2,7 @@ import { EXTRA_SCOPES, linkAccount } from '../auth/index.ts';
 import { flagList } from '../flags/index.ts';
 import type { Flags } from '../types/index.ts';
 
-// gmail link [email] [--read-only] [--manual] [--with contacts,calendar]
+// unsent link [email] [--read-only] [--manual] [--with contacts,calendar]
 // Add an account through Google sign-in. --manual is for a machine with no
 // browser: sign in anywhere and paste the address back. --with asks for extra
 // access the contacts and calendar commands need.

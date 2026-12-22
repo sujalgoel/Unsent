@@ -589,17 +589,17 @@ await test('searchOptionsFromFlags reads paging, headers and body flags', () => 
 	});
 });
 
-await test('GMAIL_ACCOUNT picks the default account when none is named', () => {
-	const before = process.env['GMAIL_ACCOUNT'];
-	process.env['GMAIL_ACCOUNT'] = 'nobody-matches-this';
+await test('UNSENT_ACCOUNT picks the default account when none is named', () => {
+	const before = process.env['UNSENT_ACCOUNT'];
+	process.env['UNSENT_ACCOUNT'] = 'nobody-matches-this';
 	try {
 		assert.throws(
 			() => resolveAccount(undefined),
 			/nobody-matches-this|No Gmail accounts/,
 		);
 	} finally {
-		if (before === undefined) delete process.env['GMAIL_ACCOUNT'];
-		else process.env['GMAIL_ACCOUNT'] = before;
+		if (before === undefined) delete process.env['UNSENT_ACCOUNT'];
+		else process.env['UNSENT_ACCOUNT'] = before;
 	}
 });
 
@@ -818,7 +818,7 @@ await test('exitCodeFor maps failures to distinct codes', () => {
 	assert.equal(exitCodeFor(new ApiError('x', 429)), exitCodes.rateLimited);
 	assert.equal(exitCodeFor(new ApiError('x', 503)), exitCodes.google);
 	assert.equal(
-		exitCodeFor(new Error('Usage: gmail raw <account> <id>')),
+		exitCodeFor(new Error('Usage: unsent raw <account> <id>')),
 		exitCodes.usage,
 	);
 	assert.equal(
@@ -1002,31 +1002,45 @@ await test('codeFromRedirect checks the state', () => {
 	);
 });
 
-await test('readOnlyReason: GMAIL_READ_ONLY and GMAIL_ALLOW', () => {
+await test('readOnlyReason: UNSENT_READ_ONLY and UNSENT_ALLOW', () => {
 	assert.equal(readOnlyReason('archive', true, {}), undefined);
 	assert.match(
-		readOnlyReason('archive', true, { GMAIL_READ_ONLY: '1' }) ?? '',
-		/GMAIL_READ_ONLY/,
+		readOnlyReason('archive', true, { UNSENT_READ_ONLY: '1' }) ?? '',
+		/UNSENT_READ_ONLY/,
 	);
 	assert.equal(
-		readOnlyReason('search', false, { GMAIL_READ_ONLY: '1' }),
+		readOnlyReason('search', false, { UNSENT_READ_ONLY: '1' }),
 		undefined,
 	);
 	assert.equal(
-		readOnlyReason('archive', true, { GMAIL_READ_ONLY: '0' }),
+		readOnlyReason('archive', true, { UNSENT_READ_ONLY: '0' }),
 		undefined,
 	);
 	assert.match(
-		readOnlyReason('labels', false, { GMAIL_ALLOW: 'search, thread' }) ??
+		readOnlyReason('labels', false, { UNSENT_ALLOW: 'search, thread' }) ??
 			'',
-		/GMAIL_ALLOW/,
+		/UNSENT_ALLOW/,
 	);
 	assert.equal(
-		readOnlyReason('thread', false, { GMAIL_ALLOW: 'search, thread' }),
+		readOnlyReason('thread', false, { UNSENT_ALLOW: 'search, thread' }),
 		undefined,
 	);
 	assert.equal(
 		exitCodeFor(new Error('x is linked read-only, so...')),
 		exitCodes.refused,
+	);
+});
+
+await test('readOnlyReason: the old GMAIL_* names still work', () => {
+	const ro = readOnlyReason('archive', true, { GMAIL_READ_ONLY: '1' });
+	assert.match(ro ?? '', /READ_ONLY/);
+	assert.equal(exitCodeFor(new Error(ro)), exitCodes.refused);
+	assert.ok(readOnlyReason('labels', false, { GMAIL_ALLOW: 'search' }));
+	assert.equal(
+		readOnlyReason('archive', true, {
+			UNSENT_READ_ONLY: '0',
+			GMAIL_READ_ONLY: '1',
+		}),
+		undefined,
 	);
 });

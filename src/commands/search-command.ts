@@ -7,9 +7,9 @@ import { parseDuration } from '../util/index.ts';
 const time = (r: SearchRow): number =>
 	'date' in r ? Date.parse(r.date) || 0 : 0;
 
-// gmail search "<query>" [--account a] [--max n] [--all] [--page-token t]
+// unsent search "<query>" [--account a] [--max n] [--all] [--page-token t]
 //   [--headers List-Id,...] [--body] [--max-body n] [--cache 5m]
-// Every linked account unless one is named (or GMAIL_ACCOUNT is set), newest
+// Every linked account unless one is named (or UNSENT_ACCOUNT is set), newest
 // first. --cache reuses the same search's result while it is that young.
 export async function searchCommand(
 	[query = '']: string[],

@@ -13,7 +13,7 @@ import { mapLimit } from '../util/index.ts';
 import type { Account, Flags } from '../types/index.ts';
 
 const USAGE =
-	'Usage: gmail backup <account> <folder> [--query "<search>"] [--max N] [--dry-run]';
+	'Usage: unsent backup <account> <folder> [--query "<search>"] [--max N] [--dry-run]';
 
 // The size of what a plan would download, from up to 100 of its messages.
 async function estimate(account: Account, plan: BackupPlan) {
@@ -50,7 +50,7 @@ const progress = (total: number) => (n: number) => {
 	if (total > 50) console.error(`  ${String(n)}/${String(total)}`);
 };
 
-// gmail backup <account> <folder> [--query "<search>"] [--max N] [--dry-run]
+// unsent backup <account> <folder> [--query "<search>"] [--max N] [--dry-run]
 // Saves every message (or every match) as an .eml file with its labels. Run it
 // again to add only what changed; a stopped run picks up where it left off.
 export async function backupCommand(

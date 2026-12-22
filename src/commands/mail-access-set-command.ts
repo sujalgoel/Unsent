@@ -2,7 +2,7 @@ import { logActivity, resolveAccount } from '../config/index.ts';
 import { settingsRequest } from '../settings/index.ts';
 import type { Flags } from '../types/index.ts';
 
-// gmail imap|pop <account> on|off [--dry-run]: turn IMAP or POP access on or off.
+// unsent imap|pop <account> on|off [--dry-run]: turn IMAP or POP access on or off.
 // (Reading mail over IMAP/POP; neither sends anything.)
 export async function mailAccessSet(
 	kind: 'imap' | 'pop',
@@ -10,7 +10,7 @@ export async function mailAccessSet(
 	flags: Flags,
 ) {
 	if (state !== 'on' && state !== 'off')
-		throw new Error(`Usage: gmail ${kind} <account> on|off`);
+		throw new Error(`Usage: unsent ${kind} <account> on|off`);
 	const account = resolveAccount(accountName);
 	const now = await settingsRequest<Record<string, unknown>>(
 		account,

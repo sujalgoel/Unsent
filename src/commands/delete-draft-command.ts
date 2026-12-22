@@ -3,7 +3,7 @@ import { gmailRequest } from '../api/index.ts';
 import { loadDraft } from '../drafts/index.ts';
 import type { Flags } from '../types/index.ts';
 
-// gmail delete-draft <account> <draftId> [--dry-run]
+// unsent delete-draft <account> <draftId> [--dry-run]
 // Deletes one draft for good (Gmail doesn't move drafts to Trash). The log
 // keeps who it was to and its subject.
 export async function deleteDraftCommand(
@@ -11,7 +11,7 @@ export async function deleteDraftCommand(
 	flags: Flags = {},
 ) {
 	if (!draftId)
-		throw new Error('Usage: gmail delete-draft <account> <draftId>');
+		throw new Error('Usage: unsent delete-draft <account> <draftId>');
 	const account = resolveAccount(accountName);
 	const old = await loadDraft(account, draftId);
 	const view = { account: account.email, to: old.to, subject: old.subject };

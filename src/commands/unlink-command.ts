@@ -8,11 +8,11 @@ import {
 import { revokeToken } from '../auth/index.ts';
 import type { Flags } from '../types/index.ts';
 
-// gmail unlink <account> [--keep-access]
+// unsent unlink <account> [--keep-access]
 // Cancels the login at Google (unless --keep-access) and deletes it from this machine.
 export async function unlinkCommand([accountName]: string[], flags: Flags) {
 	if (!accountName)
-		throw new Error('Usage: gmail unlink <account> [--keep-access]');
+		throw new Error('Usage: unsent unlink <account> [--keep-access]');
 	const account = resolveAccount(accountName);
 	if (flags['dry-run'] === true)
 		return {

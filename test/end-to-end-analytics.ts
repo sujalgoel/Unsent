@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { listAccounts } from '../src/config/index.ts';
 
 const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
-const cli = new URL(`../bin/gmail.${ext}`, import.meta.url).pathname;
+const cli = new URL(`../bin/unsent.${ext}`, import.meta.url).pathname;
 const run = (args: string[]): unknown =>
 	JSON.parse(
 		execFileSync('node', [cli, ...args], {

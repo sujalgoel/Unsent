@@ -1,5 +1,5 @@
 # Homebrew formula for Unsent, built from the npm package. It installs the
-# gmail command.
+# unsent command.
 # Lives in the tap repo sujalgoel/homebrew-tap as Formula/unsent.rb:
 #   brew install sujalgoel/tap/unsent
 # For a new release, update url and sha256 (scripts/homebrew-bump.ts prints both).
@@ -19,6 +19,6 @@ class Unsent < Formula
 
   test do
     # With no command it prints the help and exits 0; no account is needed.
-    assert_match "gmail search", shell_output("#{bin}/gmail 2>&1")
+    assert_match "unsent search", shell_output("#{bin}/unsent 2>&1")
   end
 end

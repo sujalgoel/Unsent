@@ -6,7 +6,7 @@ import {
 } from '../organize/index.ts';
 import type { CommandHandler } from '../types/index.ts';
 
-// gmail archive|read|unread|star|unstar|important|unimportant|spam|unspam|trash|untrash
+// unsent archive|read|unread|star|unstar|important|unimportant|spam|unspam|trash|untrash
 //   <account> <id...> | - | --query "<search>" [--all] [--threads] [--dry-run]
 export function actionCommand(name: ActionName): CommandHandler {
 	const a = actions[name];

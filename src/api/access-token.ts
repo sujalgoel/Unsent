@@ -33,7 +33,7 @@ export async function accessToken(account: Account): Promise<string> {
 	const json = (await res.json().catch(() => ({}))) as TokenResponse;
 	if (!json.access_token)
 		throw new Error(
-			`${account.email}: the login is no longer valid (${json.error ?? res.status}). Link it again: gmail link ${account.email}`,
+			`${account.email}: the login is no longer valid (${json.error ?? res.status}). Link it again: unsent link ${account.email}`,
 		);
 	const expires = Date.now() + (json.expires_in ?? 0) * 1000;
 	cache.set(account.email, { token: json.access_token, expires });

@@ -3,7 +3,7 @@ import { rankSenders, scanMessages } from '../analytics/index.ts';
 import { flagText } from '../flags/index.ts';
 import type { Flags } from '../types/index.ts';
 
-// gmail top-senders <account> [--query "in:inbox"] [--scan 500] [--top 20] [--by domain]
+// unsent top-senders <account> [--query "in:inbox"] [--scan 500] [--top 20] [--by domain]
 // Who sends you the most, from the newest messages matching the query.
 export async function topSendersCommand([accountName]: string[], flags: Flags) {
 	const account = resolveAccount(accountName);

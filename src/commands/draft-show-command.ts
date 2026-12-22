@@ -2,10 +2,10 @@ import { resolveAccount } from '../config/index.ts';
 import { loadDraft } from '../drafts/index.ts';
 import { threadUrl } from '../mail/index.ts';
 
-// gmail draft-show <account> <draftId>: one draft in full.
+// unsent draft-show <account> <draftId>: one draft in full.
 export async function draftShowCommand([accountName, draftId]: string[]) {
 	if (!draftId)
-		throw new Error('Usage: gmail draft-show <account> <draftId>');
+		throw new Error('Usage: unsent draft-show <account> <draftId>');
 	const account = resolveAccount(accountName);
 	const d = await loadDraft(account, draftId);
 	return {

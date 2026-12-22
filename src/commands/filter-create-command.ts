@@ -3,7 +3,7 @@ import { listLabels } from '../organize/index.ts';
 import { createFilter, filterFromFlags, toGmail } from '../settings/index.ts';
 import type { Flags } from '../types/index.ts';
 
-// gmail filter-create <account> --from x [--subject y] --label L --archive ...
+// unsent filter-create <account> --from x [--subject y] --label L --archive ...
 export async function filterCreateCommand(
 	[accountName]: string[],
 	flags: Flags,

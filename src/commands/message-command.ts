@@ -24,7 +24,7 @@ async function readOne(
 	return { ...full, body: trimBody(full.body, maxBody) };
 }
 
-// gmail message <account> <messageId> [more ids...] [--max-body n]
+// unsent message <account> <messageId> [more ids...] [--max-body n]
 // One id gives one message; several give a list, read 8 at a time.
 export async function messageCommand(
 	[accountName, ...ids]: string[],
@@ -32,7 +32,7 @@ export async function messageCommand(
 ) {
 	if (!ids.length)
 		throw new Error(
-			'Usage: gmail message <account> <messageId> [more ids]',
+			'Usage: unsent message <account> <messageId> [more ids]',
 		);
 	if (ids.length > MAX_IDS)
 		throw new Error(`At most ${MAX_IDS} ids at once.`);

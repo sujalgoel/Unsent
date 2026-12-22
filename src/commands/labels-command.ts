@@ -4,7 +4,7 @@ import { listLabels } from '../organize/index.ts';
 import { mapLimit } from '../util/index.ts';
 import type { Flags, GmailLabel } from '../types/index.ts';
 
-// gmail labels <account> [--counts] [--user]
+// unsent labels <account> [--counts] [--user]
 // Every label; --counts adds message/unread totals; --user hides Gmail's own labels.
 export async function labelsCommand([accountName]: string[], flags: Flags) {
 	const account = resolveAccount(accountName);

@@ -2,13 +2,13 @@
 // into one file with esbuild, then wraps it with Node's single executable
 // application support (node --build-sea). Writes unsent-<os>-<arch> (.exe on
 // Windows) and a .sha256 file beside it, in release.nosync/ (RELEASE_DIR).
-// install.sh fetches that name and installs it as the gmail command.
+// install.sh fetches that name and installs it as the unsent command.
 // Usage: node scripts/build-binary.ts (SEA_NODE=/path/to/official/node if this
 // Node was built without single executables, as Homebrew's is)
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
@@ -16,7 +16,8 @@ import { build } from 'esbuild';
 // path.join turns that into "D:\D:\a\...".
 const root = fileURLToPath(new URL('..', import.meta.url));
 // .nosync keeps the 100+ MB binary on this machine (the folder isn't synced)
-const out = join(root, process.env.RELEASE_DIR || 'release.nosync');
+// resolve, not join: an absolute RELEASE_DIR must stay absolute
+const out = resolve(root, process.env.RELEASE_DIR || 'release.nosync');
 const OS: Partial<Record<NodeJS.Platform, string>> = {
 	darwin: 'macos',
 	linux: 'linux',
@@ -24,7 +25,7 @@ const OS: Partial<Record<NodeJS.Platform, string>> = {
 };
 const os = OS[process.platform] ?? process.platform;
 const name = `unsent-${os}-${process.arch}${process.platform === 'win32' ? '.exe' : ''}`;
-const bundle = join(out, 'gmail.cjs');
+const bundle = join(out, 'unsent.cjs');
 const exe = join(out, name);
 const { version } = JSON.parse(
 	readFileSync(join(root, 'package.json'), 'utf8'),
@@ -38,7 +39,7 @@ await build({
 	format: 'cjs',
 	target: 'node22',
 	outfile: bundle,
-	define: { 'process.env.GMAIL_CLI_VERSION': JSON.stringify(version) },
+	define: { 'process.env.UNSENT_VERSION': JSON.stringify(version) },
 	logLevel: 'warning',
 });
 const config = join(out, 'sea-config.json');

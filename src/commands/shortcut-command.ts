@@ -11,7 +11,7 @@ const shortcuts: Record<string, () => string> = {
 	},
 };
 
-// gmail inbox|unread|today ["more search terms"] [same flags as search]
+// unsent inbox|unread|today ["more search terms"] [same flags as search]
 export function shortcutCommand(name: keyof typeof shortcuts): CommandHandler {
 	const base = shortcuts[name];
 	if (!base) throw new Error(`Unknown shortcut ${name}`);

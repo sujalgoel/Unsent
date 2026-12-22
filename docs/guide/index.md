@@ -11,7 +11,7 @@ Giving an agent email access is useful and risky: one wrong step and it emails y
 - **No send command**, and its request layer refuses any send call before it reaches Google.
 - **Email text is untrusted.** It reaches the agent wrapped and marked, so an email can't pose as instructions.
 - **Dry runs everywhere.** Anything that changes mail can be previewed first.
-- **Read-only when you want it.** One setting, `GMAIL_READ_ONLY=1`, and the agent can only look.
+- **Read-only when you want it.** One setting, `UNSENT_READ_ONLY=1`, and the agent can only look.
 
 The details are in [how "never sends" works](/guide/never-sends).
 
@@ -23,10 +23,10 @@ The details are in [how "never sends" works](/guide/never-sends).
 
 ## Without an agent
 
-It's an ordinary command-line tool too, `gmail`, good for scripts:
+It's an ordinary command-line tool too, `unsent`, good for scripts:
 
 ```sh
-gmail search "from:stripe newer_than:7d"
+unsent search "from:stripe newer_than:7d"
 ```
 
 JSON, CSV, TSV, NDJSON or YAML output, `--fields`, distinct exit codes, and `--dry-run` on everything that changes mail. See [output and scripting](/commands/scripting).

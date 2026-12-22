@@ -2,7 +2,7 @@ import { anthropicKey, logActivity } from '../config/index.ts';
 import { readSecret } from '../util/index.ts';
 import type { Flags } from '../types/index.ts';
 
-const USAGE = 'Usage: gmail anthropic-key set [--keychain] | show | remove';
+const USAGE = 'Usage: unsent anthropic-key set [--keychain] | show | remove';
 
 // "sk-ant-api03…wxyz": the key's type and last 4, enough to tell keys apart
 // and nothing of the secret part beyond that.
@@ -21,9 +21,9 @@ async function set(flags: Flags) {
 	return { saved: mask(key), where };
 }
 
-// gmail anthropic-key set [--keychain]   reads the key from a hidden prompt, or stdin
-// gmail anthropic-key show                where it is, masked
-// gmail anthropic-key remove              forgets it
+// unsent anthropic-key set [--keychain]   reads the key from a hidden prompt, or stdin
+// unsent anthropic-key show                where it is, masked
+// unsent anthropic-key remove              forgets it
 // The key `summarize` uses when ANTHROPIC_API_KEY isn't set.
 export async function anthropicKeyCommand([action]: string[], flags: Flags) {
 	if (action === 'set') return set(flags);

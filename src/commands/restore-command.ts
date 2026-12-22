@@ -7,7 +7,7 @@ import { mapLimit } from '../util/index.ts';
 import type { Account, Flags } from '../types/index.ts';
 
 const USAGE =
-	'Usage: gmail restore <account> <backup folder | .eml folder | file.mbox> [--label Restored] [--inbox] [--dry-run]';
+	'Usage: unsent restore <account> <backup folder | .eml folder | file.mbox> [--label Restored] [--inbox] [--dry-run]';
 
 // The id of the label restored mail gets, made if it doesn't exist yet.
 async function restoreLabel(account: Account, name: string): Promise<string> {
@@ -23,7 +23,7 @@ async function restoreLabel(account: Account, name: string): Promise<string> {
 	).id;
 }
 
-// gmail restore <account> <backup folder | folder of .eml | file.mbox>
+// unsent restore <account> <backup folder | folder of .eml | file.mbox>
 //   [--label Restored] [--inbox] [--dry-run]
 // Puts messages back into the mailbox (as received mail, never sent anywhere),
 // labelled "Restored" and kept out of the inbox unless --inbox. A message that

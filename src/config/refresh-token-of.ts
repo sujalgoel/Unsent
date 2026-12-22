@@ -9,7 +9,7 @@ export function refreshTokenOf(account: Account): string {
 			: account.refresh_token;
 	if (!token)
 		throw new Error(
-			`${account.email}: the login is no longer valid (no saved token${account.store === 'keychain' ? ' in the keychain' : ''}). Link it again: gmail link ${account.email}`,
+			`${account.email}: the login is no longer valid (no saved token${account.store === 'keychain' ? ' in the keychain' : ''}). Link it again: unsent link ${account.email}`,
 		);
 	return token;
 }

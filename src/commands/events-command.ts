@@ -3,7 +3,7 @@ import { calendarApi } from '../calendar/index.ts';
 import { flagText } from '../flags/index.ts';
 import type { Flags } from '../types/index.ts';
 
-// gmail events <account> [--days 7] [--query text] [--calendar id]: upcoming events.
+// unsent events <account> [--days 7] [--query text] [--calendar id]: upcoming events.
 export async function eventsCommand([accountName]: string[], flags: Flags) {
 	const account = resolveAccount(accountName);
 	const calendar = flagText(flags.calendar) ?? 'primary';

@@ -15,7 +15,7 @@ import { flagText } from '../flags/index.ts';
 import type { Account, Flags } from '../types/index.ts';
 
 const USAGE =
-	'Usage: gmail notmuch-sync <account> <maildir> [--query "<search>"] [--max N] [--dry-run]';
+	'Usage: unsent notmuch-sync <account> <maildir> [--query "<search>"] [--max N] [--dry-run]';
 
 interface Sync {
 	account: Account;
@@ -42,7 +42,7 @@ async function open(
 	};
 }
 
-// gmail notmuch-sync <account> <maildir> [--query "<search>"] [--max N] [--dry-run]
+// unsent notmuch-sync <account> <maildir> [--query "<search>"] [--max N] [--dry-run]
 // Two-way sync with notmuch: mail comes down into a maildir, Gmail labels
 // become notmuch tags, and tags changed in notmuch go back up as labels.
 // Local changes are sent first, so a tag you changed wins over the old label.

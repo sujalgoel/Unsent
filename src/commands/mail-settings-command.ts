@@ -10,7 +10,7 @@ const PARTS: [string, string][] = [
 	['language', '/language'],
 ];
 
-// gmail mail-settings <account>: vacation reply, IMAP, POP, auto-forwarding,
+// unsent mail-settings <account>: vacation reply, IMAP, POP, auto-forwarding,
 // forwarding addresses and language, read-only. A part Google won't show
 // says why instead of failing the whole command.
 export async function mailSettingsCommand([accountName]: string[]) {

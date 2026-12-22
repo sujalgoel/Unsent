@@ -1,7 +1,7 @@
 # Setting up Unsent for your user
 
 You are an AI agent and your user asked you to set up Unsent
-(https://github.com/sujalgoel/Unsent): a command-line tool, run as `gmail`, that reads,
+(https://github.com/sujalgoel/Unsent): a command-line tool, run as `unsent`, that reads,
 searches, organizes and drafts their Gmail across accounts. It has no send command and
 cannot send email.
 
@@ -19,11 +19,11 @@ or, if they use Homebrew, `brew install sujalgoel/tap/unsent`. With no Node at a
 
     curl -fsSL https://raw.githubusercontent.com/sujalgoel/Unsent/main/install.sh | sh
 
-Confirm with `gmail`. It prints its help.
+Confirm with `unsent`. It prints its help.
 
 ## 2. Check the setup
 
-Run `gmail setup`. It prints JSON with `ready` and `next`. If `ready` is true, go to
+Run `unsent setup`. It prints JSON with `ready` and `next`. If `ready` is true, go to
 step 5.
 
 ## 3. Their own Google Cloud app (the user does this in a browser)
@@ -40,7 +40,7 @@ Walk them through it one step at a time:
 4. Create a client: https://console.cloud.google.com/auth/clients/create. Application
    type "Desktop app", any name, Create, then "Download JSON".
 5. Ask where the downloaded file is (usually `~/Downloads/client_secret_....json`), then
-   run `gmail setup --client <that path>`.
+   run `unsent setup --client <that path>`.
 
 ## 4. Optional: contacts and calendar
 
@@ -51,29 +51,29 @@ in the same project, and add `--with contacts,calendar` to the link command in s
 
 ## 5. Link their accounts
 
-Ask which Gmail addresses to link. For each, run `gmail link <address>` and tell them to
+Ask which Gmail addresses to link. For each, run `unsent link <address>` and tell them to
 open the link it prints and press Allow. If Google says the app isn't verified, that's
 expected for their own app: Advanced, then "Go to <app name>". On a machine with no
-browser, use `gmail link <address> --manual`; they paste back the address of the page
-that fails to load. Then run `gmail accounts` to confirm.
+browser, use `unsent link <address> --manual`; they paste back the address of the page
+that fails to load. Then run `unsent accounts` to confirm.
 
 ## 6. Connect yourself
 
 Add Unsent as an MCP server so you can use their mail as tools. Ask first whether you
-should be read-only; if yes, set `GMAIL_READ_ONLY=1` on the server.
+should be read-only; if yes, set `UNSENT_READ_ONLY=1` on the server.
 
-- Claude Code: `claude mcp add gmail -- gmail mcp`
-  (read-only: `claude mcp add gmail -e GMAIL_READ_ONLY=1 -- gmail mcp`)
-- Claude Desktop: add `{"mcpServers":{"gmail":{"command":"gmail","args":["mcp"]}}}` to
+- Claude Code: `claude mcp add unsent -- unsent mcp`
+  (read-only: `claude mcp add unsent -e UNSENT_READ_ONLY=1 -- unsent mcp`)
+- Claude Desktop: add `{"mcpServers":{"unsent":{"command":"unsent","args":["mcp"]}}}` to
   `claude_desktop_config.json`, then restart the app.
 - Cursor: the same JSON in `~/.cursor/mcp.json`.
-- Anything else with MCP over stdio: command `gmail`, argument `mcp`.
+- Anything else with MCP over stdio: command `unsent`, argument `mcp`.
 
 Tell them to restart or reload their agent if the tools don't appear.
 
 ## 7. Prove it works
 
-Run `gmail search "newer_than:2d" --max 3 --format tsv --fields from,subject` and show
+Run `unsent search "newer_than:2d" --max 3 --format tsv --fields from,subject` and show
 them the result. Tell them setup is done and point them to https://unsent.js.org for
 the full docs.
 
@@ -85,4 +85,4 @@ the full docs.
   `--dry-run`, show them what it would do, and wait for their yes.
 - Replies are drafts. They review and send them in Gmail. Never try to send mail any
   other way.
-- `gmail schema` lists every command and flag.
+- `unsent schema` lists every command and flag.

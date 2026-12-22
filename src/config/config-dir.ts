@@ -1,7 +1,9 @@
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { envSetting } from './env-setting.ts';
 
 // Logins and the OAuth client live here, per machine, never in the repo.
-// GMAIL_CONFIG_DIR moves it (handy for tests or a second set of logins).
+// UNSENT_CONFIG_DIR moves it (handy for tests or a second set of logins).
+// The default keeps its old name so existing logins stay where they are.
 export const configDir: string =
-	process.env['GMAIL_CONFIG_DIR'] || join(homedir(), '.config', 'gmail');
+	envSetting('CONFIG_DIR') || join(homedir(), '.config', 'gmail');

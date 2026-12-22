@@ -13,7 +13,7 @@ function unknown(command: string): number {
 	const hint = didYouMean(command, Object.keys(commandTable));
 	console.error(
 		hint
-			? `Unknown command "${command}".${hint} Run "gmail" for all of them.`
+			? `Unknown command "${command}".${hint} Run "unsent" for all of them.`
 			: `Unknown command "${command}".\n\n${usageText}`,
 	);
 	return exitCodes.usage;
@@ -31,7 +31,7 @@ export async function runCli(argv: readonly string[]): Promise<number> {
 	const changes = commandSpecs.find((s) => s.name === command)?.changes;
 	const refused = readOnlyReason(command, changes ?? false);
 	if (refused) {
-		console.error(`gmail ${command}: ${refused}`);
+		console.error(`unsent ${command}: ${refused}`);
 		return exitCodes.refused;
 	}
 	try {
@@ -40,7 +40,7 @@ export async function runCli(argv: readonly string[]): Promise<number> {
 		if (result !== undefined) console.log(renderOutput(result, opt));
 		return exitCodes.ok;
 	} catch (e) {
-		console.error(`gmail ${command}: ${(e as Error).message}`);
+		console.error(`unsent ${command}: ${(e as Error).message}`);
 		return exitCodeFor(e);
 	}
 }

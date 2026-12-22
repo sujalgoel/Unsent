@@ -3,7 +3,7 @@ import { calendarApi, eventBody } from '../calendar/index.ts';
 import { flagText } from '../flags/index.ts';
 import type { Flags } from '../types/index.ts';
 
-// gmail event-add <account> --title ".." --start .. [--end ..] [--location ..] [--dry-run]
+// unsent event-add <account> --title ".." --start .. [--end ..] [--location ..] [--dry-run]
 // Adds an event on your own calendar. No guests, no emails.
 export async function eventAddCommand([accountName]: string[], flags: Flags) {
 	const body = eventBody(flags);

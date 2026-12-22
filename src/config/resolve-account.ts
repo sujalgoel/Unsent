@@ -1,14 +1,15 @@
 import type { Account } from '../types/index.ts';
+import { envSetting } from './env-setting.ts';
 import { listAccounts } from './list-accounts.ts';
 
 // Find an account by its full address or a unique part of it ("work").
-// With no name, GMAIL_ACCOUNT (if set) picks the default.
+// With no name, UNSENT_ACCOUNT (if set) picks the default.
 export function resolveAccount(given: string | undefined): Account {
 	const all = listAccounts();
 	const emails = all.map((a) => a.email).join(', ');
 	if (!all.length)
-		throw new Error('No Gmail accounts are linked. Run: gmail link');
-	const name = given || process.env['GMAIL_ACCOUNT'];
+		throw new Error('No Gmail accounts are linked. Run: unsent link');
+	const name = given || envSetting('ACCOUNT');
 	if (!name) throw new Error(`Say which account: ${emails}`);
 	const n = name.toLowerCase().trim();
 	const exact = all.find((a) => a.email === n);

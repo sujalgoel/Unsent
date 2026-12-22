@@ -7,7 +7,7 @@ import { mapLimit } from '../util/index.ts';
 import type { Flags } from '../types/index.ts';
 
 const USAGE =
-	'Usage: gmail export <account> --query "<search>" (--mbox out.mbox | --eml folder) [--max 1000]';
+	'Usage: unsent export <account> --query "<search>" (--mbox out.mbox | --eml folder) [--max 1000]';
 
 // Where and how to write: one mbox file (never overwritten) or a folder of .eml.
 interface Target {
@@ -46,7 +46,7 @@ function target(flags: Flags): Target {
 	};
 }
 
-// gmail export <account> --query "<search>" --mbox out.mbox | --eml folder [--max N]
+// unsent export <account> --query "<search>" --mbox out.mbox | --eml folder [--max N]
 // Matching mail as one mbox file (Apple Mail, Thunderbird, mutt open it) or
 // one .eml file per message.
 export async function exportCommand([accountName]: string[], flags: Flags) {

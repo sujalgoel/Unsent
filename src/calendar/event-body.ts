@@ -23,13 +23,13 @@ const nextDay = (date: string) =>
 		.toISOString()
 		.slice(0, 10);
 
-// gmail event-add flags → an event. No guests: adding them would email them.
+// unsent event-add flags → an event. No guests: adding them would email them.
 export function eventBody(flags: Flags) {
 	const title = flagText(flags.title);
 	const start = flagText(flags.start);
 	if (!title || !start)
 		throw new Error(
-			'Usage: gmail event-add <account> --title "..." --start 2027-01-05 [--end ...] [--location ..] [--description ..]',
+			'Usage: unsent event-add <account> --title "..." --start 2027-01-05 [--end ...] [--location ..] [--description ..]',
 		);
 	if (flags.guest !== undefined || flags.attendee !== undefined)
 		throw new Error(

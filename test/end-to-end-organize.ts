@@ -9,7 +9,7 @@ import { listAccounts, resolveAccount } from '../src/config/index.ts';
 import { gmailRequest } from '../src/api/index.ts';
 
 const ext = import.meta.url.endsWith('.ts') ? 'ts' : 'js';
-const cli = new URL(`../bin/gmail.${ext}`, import.meta.url).pathname;
+const cli = new URL(`../bin/unsent.${ext}`, import.meta.url).pathname;
 const run = (args: string[], input?: string): unknown =>
 	JSON.parse(
 		execFileSync('node', [cli, ...args], {

@@ -23,7 +23,7 @@ async function save(
 	return updated.id;
 }
 
-// gmail update-draft <account> <draftId> [--to ..] [--subject ..] [--body-file ..]
+// unsent update-draft <account> <draftId> [--to ..] [--subject ..] [--body-file ..]
 //   [--attach file]... [--remove-attach name]... [--dry-run]
 // Edits the draft in place: whatever isn't passed stays as it is. Never sends.
 export async function updateDraftCommand(
@@ -31,7 +31,7 @@ export async function updateDraftCommand(
 	flags: Flags,
 ) {
 	if (!draftId)
-		throw new Error('Usage: gmail update-draft <account> <draftId> ...');
+		throw new Error('Usage: unsent update-draft <account> <draftId> ...');
 	const account = resolveAccount(accountName);
 	const d = await editDraft(account, draftId, draftInputFromFlags(flags));
 	const view = {

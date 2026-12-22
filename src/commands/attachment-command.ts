@@ -4,9 +4,9 @@ import { resolveAccount } from '../config/index.ts';
 import { gmailRequest } from '../api/index.ts';
 
 const USAGE =
-	'Usage: gmail attachment <account> <messageId> <attachmentId> <filename> <dir>';
+	'Usage: unsent attachment <account> <messageId> <attachmentId> <filename> <dir>';
 
-// gmail attachment <account> <messageId> <attachmentId> <filename> <dir>
+// unsent attachment <account> <messageId> <attachmentId> <filename> <dir>
 export async function attachmentCommand(
 	args: string[],
 ): Promise<{ saved: string; bytes: number }> {

@@ -2,14 +2,14 @@ import { logActivity, resolveAccount } from '../config/index.ts';
 import { namedFilters, settingsRequest } from '../settings/index.ts';
 import type { Flags } from '../types/index.ts';
 
-// gmail filter-delete <account> <filterId>... [--dry-run]
+// unsent filter-delete <account> <filterId>... [--dry-run]
 export async function filterDeleteCommand(
 	[accountName, ...ids]: string[],
 	flags: Flags,
 ) {
 	if (!ids.length)
 		throw new Error(
-			'Usage: gmail filter-delete <account> <filterId>... (ids from gmail filters)',
+			'Usage: unsent filter-delete <account> <filterId>... (ids from unsent filters)',
 		);
 	const account = resolveAccount(accountName);
 	const { filters } = await namedFilters(account);

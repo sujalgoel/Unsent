@@ -1,6 +1,6 @@
 import { runCli } from './run-cli.ts';
 
-// The entry point the single binary is built from (bin/gmail.ts uses top-level
+// The entry point the single binary is built from (bin/unsent.ts uses top-level
 // await, which a CommonJS bundle can't).
 runCli(process.argv.slice(2)).then(
 	(code) => {

@@ -2,7 +2,7 @@ import { flagList } from '../flags/index.ts';
 import { findLabel, listLabels, runChange } from '../organize/index.ts';
 import type { Flags } from '../types/index.ts';
 
-// gmail label <account> <id...> | - | --query "<search>" --add "Name" --remove "Name"
+// unsent label <account> <id...> | - | --query "<search>" --add "Name" --remove "Name"
 //   [--threads] [--dry-run]. Labels by name or id; repeat --add/--remove for more.
 export function labelCommand(args: string[], flags: Flags) {
 	const add = flagList(flags.add);

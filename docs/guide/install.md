@@ -19,9 +19,9 @@ curl -fsSL https://raw.githubusercontent.com/sujalgoel/Unsent/main/install.sh | 
 - **npm** needs Node 20 or newer.
 - **Homebrew** works on macOS and Linux.
 - **One file** needs no Node: it downloads the binary for your machine, checks its SHA-256, and installs it to `~/.local/bin`.
-- **Windows:** download `unsent-windows-x64.exe` from the [latest release](https://github.com/sujalgoel/Unsent/releases/latest) and save it as `gmail.exe`, or use npm.
+- **Windows:** download `unsent-windows-x64.exe` from the [latest release](https://github.com/sujalgoel/Unsent/releases/latest) and save it as `unsent.exe`, or use npm.
 
-Every option installs the same command, `gmail`. Run it on its own to check: it prints its help.
+Every option installs the same command, `unsent`. Run it on its own to check: it prints its help.
 
 ## Docker
 
@@ -37,7 +37,7 @@ Run it with your logins in a volume (never in the image):
 docker run --rm -it -v ~/.config/gmail:/config unsent search "is:unread"
 ```
 
-A container has no browser, so link accounts with `gmail link --manual`.
+A container has no browser, so link accounts with `unsent link --manual`.
 
 ## From source
 

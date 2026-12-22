@@ -45,7 +45,7 @@ jobs:
               shell: bash
               run: |
                   bin=$(ls release/unsent-* | grep -v sha256)
-                  "$bin" | grep -q "gmail search" || "$bin" 2>&1 | grep -q "gmail search"
+                  "$bin" | grep -q "unsent search" || "$bin" 2>&1 | grep -q "unsent search"
                   "$bin" schema | grep -q '"sends": false'
                   "$bin" completion bash | grep -q complete
                   printf '{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n' | "$bin" mcp | grep -q '"top_senders"'

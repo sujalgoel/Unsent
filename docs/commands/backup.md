@@ -3,7 +3,7 @@
 ## backup
 
 ```sh
-gmail backup <account> ~/MailBackup
+unsent backup <account> ~/MailBackup
 ```
 
 Saves every message as an `.eml` file, with an index of labels. Run it again later and only what changed is fetched, using Gmail's history; a stopped run picks up where it left off. A folder belongs to one account and one search.
@@ -11,7 +11,7 @@ Saves every message as an `.eml` file, with an index of labels. Run it again lat
 ## backup --dry-run
 
 ```sh
-gmail backup <account> ~/MailBackup --dry-run
+unsent backup <account> ~/MailBackup --dry-run
 ```
 
 How much there is to download, and roughly how big.
@@ -19,7 +19,7 @@ How much there is to download, and roughly how big.
 ## backup --query
 
 ```sh
-gmail backup <account> ~/Receipts --query "label:receipts"
+unsent backup <account> ~/Receipts --query "label:receipts"
 ```
 
 Backs up only the mail matching a search. `--max N` caps how many.
@@ -27,7 +27,7 @@ Backs up only the mail matching a search. `--max N` caps how many.
 ## restore
 
 ```sh
-gmail restore <account> ~/MailBackup
+unsent restore <account> ~/MailBackup
 ```
 
 Puts mail back into Gmail as received mail (never sent anywhere), from a backup folder, a folder of `.eml` files or an mbox file. It's labelled "Restored" (`--label` picks another) and kept out of the inbox unless `--inbox`. A message that's already there (same Message-ID) is skipped, so it's safe to run twice.
@@ -35,7 +35,7 @@ Puts mail back into Gmail as received mail (never sent anywhere), from a backup 
 ## export --mbox
 
 ```sh
-gmail export <account> --query "from:bank" --mbox bank.mbox
+unsent export <account> --query "from:bank" --mbox bank.mbox
 ```
 
 One mbox file that opens in Apple Mail, Thunderbird or mutt. It never overwrites an existing file. `--max 1000` is the default cap.
@@ -43,7 +43,7 @@ One mbox file that opens in Apple Mail, Thunderbird or mutt. It never overwrites
 ## export --eml
 
 ```sh
-gmail export <account> --query "from:bank" --eml ~/bank-mail
+unsent export <account> --query "from:bank" --eml ~/bank-mail
 ```
 
 One `.eml` file per message.
@@ -51,7 +51,7 @@ One `.eml` file per message.
 ## notmuch-sync
 
 ```sh
-gmail notmuch-sync <account> ~/Mail/work
+unsent notmuch-sync <account> ~/Mail/work
 ```
 
 Keeps a maildir and a notmuch database in step with Gmail, both ways: labels become tags (starred is `flagged`, trash is `deleted`, your labels keep their names), and tags you change in notmuch go back up as labels. It uses its own notmuch config inside that folder. Takes `--query`, `--max` and `--dry-run`.

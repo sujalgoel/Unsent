@@ -1,4 +1,5 @@
 export { configDir } from './config-dir.ts';
+export { envSetting } from './env-setting.ts';
 export { readClient } from './read-client.ts';
 export { listAccounts } from './list-accounts.ts';
 export { saveAccount } from './save-account.ts';

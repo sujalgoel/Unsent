@@ -33,7 +33,7 @@ function criteriaFrom(flags: Flags): NamedFilter['criteria'] {
 	);
 }
 
-// gmail filter-create flags → a filter. Forwarding is refused: it would make
+// unsent filter-create flags → a filter. Forwarding is refused: it would make
 // Gmail send mail by itself, and this tool never sends.
 export function filterFromFlags(flags: Flags): NamedFilter {
 	if (flags.forward !== undefined)
@@ -43,7 +43,7 @@ export function filterFromFlags(flags: Flags): NamedFilter {
 	const criteria = criteriaFrom(flags);
 	if (!Object.keys(criteria).length)
 		throw new Error(
-			'Usage: gmail filter-create <account> --from/--to/--subject/--query ... then actions like --label X --archive',
+			'Usage: unsent filter-create <account> --from/--to/--subject/--query ... then actions like --label X --archive',
 		);
 	const add = [
 		...flagList(flags.label),

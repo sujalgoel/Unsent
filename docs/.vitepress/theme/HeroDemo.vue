@@ -38,17 +38,17 @@ const scenes = [
 		steps: [
 			['you', 'What needs a reply from me today?'],
 			['busy', 'Checking both inboxes', 1500],
-			['run', 'gmail search "is:unread newer_than:1d"'],
+			['run', 'unsent search "is:unread newer_than:1d"'],
 			['out', '3 threads: 2 in work, 1 in personal'],
 			['busy', 'Writing replies', 1300],
 			['letter'],
-			['run', 'gmail draft work --reply 19f1f193 --body-file alex.txt'],
+			['run', 'unsent draft work --reply 19f1f193 --body-file alex.txt'],
 			['out', 'draft saved in "Contract for March"'],
-			['run', 'gmail draft work --reply 19f1c02a --body-file priya.txt'],
+			['run', 'unsent draft work --reply 19f1c02a --body-file priya.txt'],
 			['out', 'draft saved in "Interview slots"'],
 			[
 				'run',
-				'gmail draft personal --reply 19f0b7e4 --body-file mum.txt',
+				'unsent draft personal --reply 19f0b7e4 --body-file mum.txt',
 			],
 			['out', 'draft saved in "Sunday lunch"'],
 			['say', 'Three replies drafted, each in its own thread.'],
@@ -60,14 +60,14 @@ const scenes = [
 		steps: [
 			['you', 'Archive newsletters older than a month.'],
 			['busy', 'Doing a dry run first', 1200],
-			['run', `gmail archive work --query "${NEWSLETTERS}" --dry-run`],
+			['run', `unsent archive work --query "${NEWSLETTERS}" --dry-run`],
 			['out', 'would archive 412 messages'],
 			[
 				'ask',
 				'412 newsletters. Archive them?',
 				{
 					yes: [
-						['run', `gmail archive work --query "${NEWSLETTERS}"`],
+						['run', `unsent archive work --query "${NEWSLETTERS}"`],
 						['out', '412 archived'],
 						['say', 'Done. 412 archived, nothing deleted.'],
 					],
@@ -80,7 +80,7 @@ const scenes = [
 		label: 'Watch',
 		steps: [
 			['you', 'Tell me when Alex replies.'],
-			['run', 'gmail watch "from:alex" --timeout 2h'],
+			['run', 'unsent watch "from:alex" --timeout 2h'],
 			['busy', 'Waiting for Alex', 2600],
 			['out', '1 new message, 14 min later'],
 			[
@@ -95,14 +95,14 @@ const scenes = [
 			['you', 'Install Unsent and walk me through it.'],
 			['run', 'npm install -g unsent'],
 			['out', 'added 1 package'],
-			['run', 'gmail setup'],
+			['run', 'unsent setup'],
 			['out', 'next: create your Google Cloud app'],
 			[
 				'say',
 				"That part is yours. Here's the link. Tell me when the file has downloaded.",
 			],
 			['you', 'Done.'],
-			['run', 'gmail setup --client ~/Downloads/client_secret.json'],
+			['run', 'unsent setup --client ~/Downloads/client_secret.json'],
 			['out', 'ready'],
 			['say', "You're set. Ask me anything about your mail."],
 		],

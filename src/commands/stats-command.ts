@@ -32,7 +32,7 @@ async function countedLabels(account: Account): Promise<GmailLabel[]> {
 	);
 }
 
-// gmail stats <account>: totals for the mailbox, Gmail's own folders, and your
+// unsent stats <account>: totals for the mailbox, Gmail's own folders, and your
 // labels (biggest first).
 export async function statsCommand([accountName]: string[]) {
 	const account = resolveAccount(accountName);

@@ -24,7 +24,7 @@ async function estimate(
 	};
 }
 
-// gmail size <account> [--query "<search>"] [--scan 2000]
+// unsent size <account> [--query "<search>"] [--scan 2000]
 // How much space mail takes: the exact total for the messages read, the
 // average, the biggest, and an estimate for the whole mailbox.
 export async function sizeCommand([accountName]: string[], flags: Flags) {

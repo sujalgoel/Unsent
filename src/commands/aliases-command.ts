@@ -1,7 +1,7 @@
 import { resolveAccount } from '../config/index.ts';
 import { listSendAs } from '../drafts/index.ts';
 
-// gmail aliases <account>: the "Send mail as" addresses --from accepts.
+// unsent aliases <account>: the "Send mail as" addresses --from accepts.
 export async function aliasesCommand([accountName]: string[]) {
 	const account = resolveAccount(accountName);
 	const list = await listSendAs(account);

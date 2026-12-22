@@ -11,32 +11,32 @@ import { SETUP_LINE } from './setup-line.js';
 const asks = [
 	{
 		say: 'What needs a reply from me today, across all my accounts?',
-		run: 'gmail search',
+		run: 'unsent search',
 		get: 'One list from every inbox, newest first.',
 	},
 	{
 		say: 'Archive newsletters older than a month. Show me the list first.',
-		run: 'gmail archive --dry-run',
+		run: 'unsent archive --dry-run',
 		get: 'What would move. Nothing has moved yet.',
 	},
 	{
 		say: 'Draft replies to the three clients waiting on me.',
-		run: 'gmail draft --reply',
+		run: 'unsent draft --reply',
 		get: 'Three drafts in Gmail, each inside its own thread.',
 	},
 	{
 		say: 'Label everything from the bank, and show me what that would catch.',
-		run: 'gmail filter-test',
+		run: 'unsent filter-test',
 		get: 'How much of your existing mail the filter would catch.',
 	},
 	{
 		say: 'Tell me the moment Alex replies.',
-		run: 'gmail watch',
+		run: 'unsent watch',
 		get: 'The message, when it lands. It can wait up to 24 hours.',
 	},
 	{
 		say: 'Back up my work mail before I clean it up.',
-		run: 'gmail backup',
+		run: 'unsent backup',
 		get: 'Every message as an .eml file on your disk, plus its labels.',
 	},
 ];
@@ -246,14 +246,14 @@ const steps = [
 						<p>
 							Have Google enforce it: link the account read-only
 						</p>
-						<pre><code>gmail link --read-only</code></pre>
+						<pre><code>unsent link --read-only</code></pre>
 						<p>
 							Or make just your agent
 							<a :href="withBase('/guide/mcp#lock-it-down')"
 								>read-only</a
 							>
 						</p>
-						<pre><code>claude mcp add gmail -e GMAIL_READ_ONLY=1 -- gmail mcp</code></pre>
+						<pre><code>claude mcp add unsent -e UNSENT_READ_ONLY=1 -- unsent mcp</code></pre>
 					</div>
 				</div>
 			</div>

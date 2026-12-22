@@ -11,7 +11,7 @@ import {
 import type { Account, Flags, GmailLabel } from '../types/index.ts';
 
 const USAGE =
-	'Usage: gmail filters-apply <account> <filters.json|filters.xml> [--prune] [--dry-run]';
+	'Usage: unsent filters-apply <account> <filters.json|filters.xml> [--prune] [--dry-run]';
 
 async function apply(account: Account, plan: FilterPlan, labels: GmailLabel[]) {
 	for (const f of plan.create) await createFilter(account, f, labels);
@@ -22,7 +22,7 @@ async function apply(account: Account, plan: FilterPlan, labels: GmailLabel[]) {
 			});
 }
 
-// gmail filters-apply <account> <file.json|file.xml> [--prune] [--dry-run]
+// unsent filters-apply <account> <file.json|file.xml> [--prune] [--dry-run]
 // Filters as code: make Gmail's filters match a file. Adds the ones missing;
 // with --prune also deletes the ones not in the file. --dry-run shows the plan.
 export async function filtersApplyCommand(

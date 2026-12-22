@@ -13,13 +13,13 @@ async function addressFor(account: Account, from: string | undefined) {
 		: (all.find((s) => s.isDefault) ?? all[0]);
 	if (!hit)
 		throw new Error(
-			`No send-as address ${from ?? ''} on ${account.email}. See gmail aliases.`,
+			`No send-as address ${from ?? ''} on ${account.email}. See unsent aliases.`,
 		);
 	return hit;
 }
 
-// gmail signature <account> [--from alias]: show the signature (HTML).
-// gmail signature <account> --set-file sig.html | --set "<b>Text</b>" [--dry-run]: change it.
+// unsent signature <account> [--from alias]: show the signature (HTML).
+// unsent signature <account> --set-file sig.html | --set "<b>Text</b>" [--dry-run]: change it.
 export async function signatureCommand([accountName]: string[], flags: Flags) {
 	const account = resolveAccount(accountName);
 	const sa = await addressFor(account, flagText(flags.from));

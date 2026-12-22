@@ -21,7 +21,7 @@ async function runLine(words: string[]): Promise<void> {
 	}
 	if (cmd === 'shell' || cmd === 'mcp') {
 		console.error(
-			`"${cmd}" can't run inside the shell; run "gmail ${cmd}" on its own.`,
+			`"${cmd}" can't run inside the shell; run "unsent ${cmd}" on its own.`,
 		);
 		return;
 	}
@@ -34,7 +34,7 @@ async function runLine(words: string[]): Promise<void> {
 	await runCli(words);
 }
 
-// gmail shell: type commands without "gmail" in front; Tab completes command
+// unsent shell: type commands without "unsent" in front; Tab completes command
 // names; "help" lists them; "exit" or Ctrl-D leaves. Each line runs like the CLI.
 export async function shellCommand(): Promise<undefined> {
 	stdin.allow(false);
@@ -42,7 +42,7 @@ export async function shellCommand(): Promise<undefined> {
 		input: process.stdin,
 		output: process.stdout,
 		completer: complete,
-		prompt: 'gmail> ',
+		prompt: 'unsent> ',
 	});
 	rl.prompt();
 	for await (const line of rl) {
