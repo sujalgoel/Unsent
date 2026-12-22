@@ -1,6 +1,9 @@
 # On a version tag (v1.2.0), build the single binary on each OS and attach
 # them, with their .sha256 files, to that GitHub release. install.sh downloads
-# from there. npm publishing stays manual (it needs the owner's 2FA).
+# from there. Then it publishes the npm package through npm trusted publishing
+# (OIDC from this workflow): no token, no login, no passkey. That needs the
+# package's npm settings to list sujalgoel/Unsent + release.yml as a trusted
+# publisher with direct `npm publish` allowed.
 name: release
 
 on:
@@ -10,6 +13,7 @@ on:
 
 permissions:
     contents: write
+    id-token: write # npm trusted publishing
 
 jobs:
     binary:
@@ -69,3 +73,19 @@ jobs:
               run: |
                   gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md"
                   gh release upload "$GITHUB_REF_NAME" release/unsent-* --clobber
+            # npm trusted publishing needs npm 11.5.1+ on Node 22.14+, on a
+            # GitHub-hosted runner, with id-token: write (set above).
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  registry-url: https://registry.npmjs.org
+            - run: npm install -g npm@latest
+            - run: npm ci
+            - name: Publish to npm (skipped if this version is already there)
+              run: |
+                  version=$(node -p "require('./package.json').version")
+                  if npm view "unsent@$version" version >/dev/null 2>&1; then
+                    echo "unsent@$version is already on npm"
+                  else
+                    npm publish --access public
+                  fi
