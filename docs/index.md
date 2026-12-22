@@ -4,7 +4,7 @@ layout: home
 hero:
     name: Give your AI agent your Gmail.
     text: It can never send.
-    tagline: Paste one line into Claude Code, Cursor or Codex. Your agent reads every account, cleans up your inbox, manages filters and drafts replies inside the right thread. You read the drafts and press Send.
+    tagline: Your agent searches every account, cleans up your inbox and drafts replies. You press Send.
     actions:
         - theme: brand
           text: Set it up with your agent

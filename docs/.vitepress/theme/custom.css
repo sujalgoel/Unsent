@@ -11,7 +11,60 @@
 	--vp-home-hero-name-color: var(--vp-c-text-1);
 }
 
+:root {
+	--airmail-red-text: #c8102e;
+}
+
+/* the hero: a balanced headline, then the promise in airmail red */
+.VPHero .name,
+.VPHero .text {
+	text-wrap: balance;
+	max-width: 15ch;
+}
+
+.VPHero .main .text {
+	color: var(--airmail-red-text);
+	font-size: 28px;
+	line-height: 36px;
+	padding-top: 6px;
+}
+
+@media (min-width: 640px) {
+	.VPHero .main .text {
+		font-size: 40px;
+		line-height: 48px;
+	}
+}
+
+@media (min-width: 960px) {
+	.VPHero .main .text {
+		font-size: 46px;
+		line-height: 54px;
+	}
+}
+
+.VPHero .tagline {
+	max-width: 34ch;
+	text-wrap: balance;
+}
+
+/* the agent demo beside the headline: on narrow screens it goes below the
+   text (the default theme gives this slot a fixed square sized for a logo) */
+@media (max-width: 959px) {
+	.VPHero .container .image {
+		order: 3;
+		margin: 40px 0 0;
+	}
+
+	.VPHero .container .image-container {
+		width: 100%;
+		height: auto;
+		transform: none;
+	}
+}
+
 .dark {
+	--airmail-red-text: #ff6b7f; /* the same red, light enough to read on dark */
 	--vp-c-brand-1: #7fa4ec;
 	--vp-c-brand-2: #9cb9f1;
 	--vp-c-brand-3: #5d86d6;
