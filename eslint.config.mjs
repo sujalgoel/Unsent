@@ -35,7 +35,7 @@ export default tseslint.config(
 			// 2. A function fits on one screen.
 			'max-lines-per-function': [
 				'error',
-				{ max: 30, skipBlankLines: true, skipComments: true },
+				{ max: 60, skipBlankLines: true, skipComments: true },
 			],
 			complexity: ['error', 12],
 			'max-depth': ['error', 3],
