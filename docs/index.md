@@ -2,29 +2,29 @@
 layout: home
 
 hero:
-    name: Every Gmail account, from your terminal.
-    text: It never sends.
-    tagline: Search all your accounts at once, read threads, organize, manage filters, back up, and write drafts that land in the right thread. Or let your AI agent do it.
+    name: Give your AI agent your Gmail.
+    text: It can never send.
+    tagline: Paste one line into Claude Code, Cursor or Codex. Your agent reads every account, cleans up your inbox, manages filters and drafts replies inside the right thread. You read the drafts and press Send.
     actions:
         - theme: brand
-          text: Get started
-          link: /guide/
+          text: Set it up with your agent
+          link: /guide/agent-setup
         - theme: alt
-          text: Command reference
+          text: Why it can't send
+          link: /guide/never-sends
+        - theme: alt
+          text: Commands
           link: /commands/reading
-        - theme: alt
-          text: GitHub
-          link: https://github.com/sujalgoel/gmail-cli
 
 features:
-    - title: Every account at once
-      details: One search runs across all your linked Gmail accounts, newest first, through the official Gmail API.
-    - title: Drafts, never sends
-      details: Replies are filed inside the right thread as drafts. There is no send command, and send calls are refused in code.
-    - title: Built for agents
-      details: An MCP server with every command as a tool, read-only modes, and email text marked as untrusted.
-    - title: Organize and automate
-      details: Archive and label by search, manage filters as code, watch for replies, back up incrementally, sync with notmuch.
+    - title: One line to set up
+      details: Your agent installs it, walks you through the Google clicks only you can do, links your accounts and connects itself. About 10 minutes.
+    - title: It can never send
+      details: There's no send command, and send calls are refused in code. The worst your agent can do is write a bad draft.
+    - title: Every account, one agent
+      details: Work, personal, side project. One request searches and acts across all of them, through the official Gmail API.
+    - title: Safe by default
+      details: Email text reaches the agent marked as untrusted, every change has a dry run, and you can make it read-only with one setting.
 ---
 
 ## Set it up with your AI agent
@@ -39,9 +39,24 @@ Fetch https://raw.githubusercontent.com/sujalgoel/gmail-cli/main/docs/public/age
 
 </div></div>
 
-It installs gmail, walks you through the Google Cloud clicks only you can do, links your accounts and connects itself. [Read what the agent will follow](https://github.com/sujalgoel/gmail-cli/blob/main/docs/public/agent-setup.md).
+[Read exactly what your agent will follow](https://github.com/sujalgoel/gmail-cli/blob/main/docs/public/agent-setup.md).
 
-## Or install it yourself
+## Then just ask
+
+Once it's connected, talk to your agent the way you'd talk to an assistant who can see your inbox:
+
+- "What needs a reply from me today, across all my accounts?"
+- "Find every invoice from last month and list the amounts."
+- "Archive newsletters older than a month. Show me the list first."
+- "Draft replies to the three clients waiting on me."
+- "Make a filter that labels everything from the bank, and show me what it would catch."
+- "Watch for Alex's reply and tell me when it lands."
+
+Each of these is a [command](/commands/reading) your agent runs for you, with a dry run before anything changes.
+
+## Prefer the terminal?
+
+It's a normal command-line tool too:
 
 ::: code-group
 

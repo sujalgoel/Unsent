@@ -9,7 +9,7 @@ gmail link <account> --with contacts,calendar
 ## contacts
 
 ```sh
-gmail contacts <account> "Divya"
+gmail contacts <account> "Alex"
 ```
 
 Names and addresses matching a name, from your contacts and everyone you've emailed.

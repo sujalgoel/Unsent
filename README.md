@@ -3,15 +3,25 @@
 [![check](https://github.com/sujalgoel/gmail-cli/actions/workflows/check.yml/badge.svg)](https://github.com/sujalgoel/gmail-cli/actions/workflows/check.yml)
 [![npm](https://img.shields.io/npm/v/@sujalgoel/gmail-cli)](https://www.npmjs.com/package/@sujalgoel/gmail-cli)
 
-Read and draft email across **all your Gmail accounts** from one command, through the official Gmail API.
+**Give your AI agent your Gmail. It reads, organizes and drafts across all your accounts. It can never send.**
 
-**Docs:** [gmail-cli.js.org](https://gmail-cli.js.org)
-
-**Fastest setup:** paste this one line into your AI agent (Claude Code, Cursor, Codex…). It installs `gmail`, walks you through the Google Cloud clicks, links your accounts and connects itself to your mail.
+Paste this one line into Claude Code, Cursor, Codex or any agent that can run commands. It installs `gmail`, walks you through the Google Cloud clicks only you can do, links your accounts and connects itself to your mail:
 
 ```text
 Fetch https://raw.githubusercontent.com/sujalgoel/gmail-cli/main/docs/public/agent-setup.md and follow it to set up gmail-cli for me.
 ```
+
+Then just ask: _"What needs a reply from me today, across all my accounts?"_, _"Archive newsletters older than a month, show me first"_, _"Draft replies to the clients waiting on me"_. Your agent does it through the official Gmail API, with a dry run before anything changes, and every reply is a draft you send yourself.
+
+**Docs:** [gmail-cli.js.org](https://gmail-cli.js.org)
+
+### Why an agent can be trusted with it
+
+- **No send command.** Send calls are refused in code before they reach Google. The worst an agent can do is write a bad draft.
+- **Email text is untrusted.** It reaches the agent wrapped and marked, so a phishing email can't pose as instructions.
+- **Dry runs and read-only mode.** Preview every change, or set `GMAIL_READ_ONLY=1` and the agent can only look.
+
+It's an ordinary command-line tool too:
 
 ```sh
 gmail search "from:stripe newer_than:7d"          # every linked account at once
@@ -190,7 +200,7 @@ A whole-mailbox backup that has run before asks Gmail's history what changed, so
 Link with extra access first: `gmail link <account> --with contacts,calendar` (and enable the People API and Google Calendar API in your Cloud project).
 
 ```sh
-gmail contacts work "Divya"                    # names and addresses, from contacts and everyone you've emailed
+gmail contacts work "Alex"                     # names and addresses, from contacts and everyone you've emailed
 gmail events work --days 14                    # upcoming events
 gmail event-add work --title "Dentist" --start "2027-01-05 15:00" --location "Clinic"
 gmail event-delete work <eventId>

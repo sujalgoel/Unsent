@@ -1,7 +1,7 @@
 {
 	"name": "@sujalgoel/gmail-cli",
 	"version": "1.2.0",
-	"description": "Read and draft email across all your Gmail accounts from one command. The tool has no send command: you send each draft yourself in Gmail.",
+	"description": "Give your AI agent your Gmail: it reads, organizes and drafts across all your accounts, and can never send. CLI and MCP server.",
 	"type": "module",
 	"bin": {
 		"gmail": "dist/bin/gmail.js"
@@ -28,10 +28,15 @@
 		"access": "public",
 		"provenance": false
 	},
-	"homepage": "https://github.com/sujalgoel/gmail-cli#readme",
+	"homepage": "https://gmail-cli.js.org",
 	"bugs": "https://github.com/sujalgoel/gmail-cli/issues",
 	"keywords": [
 		"gmail",
+		"mcp",
+		"mcp-server",
+		"ai-agent",
+		"claude-code",
+		"cursor",
 		"email",
 		"cli",
 		"gmail-api",

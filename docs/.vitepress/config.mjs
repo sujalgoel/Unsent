@@ -26,7 +26,7 @@ const commands = [
 export default defineConfig({
 	title: 'gmail-cli',
 	description:
-		'Every Gmail account from your terminal and your AI agent. It never sends.',
+		'Give your AI agent your Gmail. It reads, organizes and drafts across all your accounts. It can never send.',
 	cleanUrls: true,
 	// public/ is copied as-is: agent-setup.md must stay a raw file agents fetch
 	srcExclude: ['public/**', 'node_modules/**'],
@@ -47,7 +47,7 @@ export default defineConfig({
 			{
 				property: 'og:description',
 				content:
-					'Every Gmail account from your terminal and your AI agent. It never sends.',
+					'Give your AI agent your Gmail. It reads, organizes and drafts. It can never send.',
 			},
 		],
 	],
