@@ -26,7 +26,7 @@ const commands = [
 export default defineConfig({
 	title: 'gmail-cli',
 	description:
-		'Give your AI agent your Gmail. It reads, organizes and drafts across all your accounts. It can never send.',
+		'Give your AI agent your Gmail. It reads, organizes and drafts across all your accounts. You press Send.',
 	cleanUrls: true,
 	// public/ is copied as-is: agent-setup.md must stay a raw file agents fetch
 	srcExclude: ['public/**', 'node_modules/**'],
@@ -38,7 +38,7 @@ export default defineConfig({
 			'link',
 			{
 				rel: 'stylesheet',
-				href: 'https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap',
+				href: 'https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap',
 			},
 		],
 		['meta', { property: 'og:title', content: 'gmail-cli' }],
@@ -47,7 +47,7 @@ export default defineConfig({
 			{
 				property: 'og:description',
 				content:
-					'Give your AI agent your Gmail. It reads, organizes and drafts. It can never send.',
+					'Give your AI agent your Gmail. It reads, organizes and drafts. You press Send.',
 			},
 		],
 	],
@@ -79,7 +79,7 @@ export default defineConfig({
 			text: 'Edit this page on GitHub',
 		},
 		footer: {
-			message: 'MIT licensed. It never sends.',
+			message: 'MIT licensed. No send command.',
 		},
 		outline: { level: [2, 3] },
 	},

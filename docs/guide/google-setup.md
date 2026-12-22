@@ -1,6 +1,6 @@
 # Google setup
 
-gmail-cli signs in through **your own** Google Cloud app, so your mail never passes through anyone else's server. You do this once, in about 5 minutes.
+gmail-cli signs in through **your own** Google Cloud app, so your mail never passes through anyone else's server. You do this once, and it's most of the 10-minute setup.
 
 1. [Create a project](https://console.cloud.google.com/projectcreate) and [enable the Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com) in it.
 2. On the [OAuth consent screen](https://console.cloud.google.com/auth/overview), choose **External**, then on the Audience page press **Publish app**.

@@ -1,111 +1,64 @@
 <script setup>
-import { ref } from 'vue';
+import CopyButton from './CopyButton.vue';
+import { SETUP_LINE } from './setup-line.js';
 
-// The one-line setup, in the hero: what people came for, with a copy button.
-const line =
-	'Fetch https://raw.githubusercontent.com/sujalgoel/gmail-cli/main/docs/public/agent-setup.md and follow it to set up gmail-cli for me.';
-const copied = ref(false);
-
-async function copy() {
-	await navigator.clipboard.writeText(line);
-	copied.value = true;
-	setTimeout(() => {
-		copied.value = false;
-	}, 1800);
-}
+// The setup line in the hero: what people came for, with its one red button.
+// Every other part, split at the backticks, is a command.
+const parts = SETUP_LINE.split('`');
 </script>
 
 <template>
-	<div class="hero-line">
-		<p class="label">
-			Paste this one line into Claude Code, Cursor or Codex:
-		</p>
-		<div class="airmail">
-			<div class="inner">
-				<code>{{ line }}</code>
-				<button
-					type="button"
-					:aria-label="copied ? 'Copied' : 'Copy the setup line'"
-					@click="copy"
+	<div class="agent-setup">
+		<p class="label">Paste this into Claude Code, Cursor or Codex</p>
+		<div class="row">
+			<p class="line">
+				<component
+					:is="i % 2 ? 'code' : 'span'"
+					v-for="(part, i) in parts"
+					:key="i"
+					>{{ part }}</component
 				>
-					{{ copied ? 'Copied' : 'Copy' }}
-				</button>
-			</div>
+			</p>
+			<CopyButton :text="SETUP_LINE" />
 		</div>
 	</div>
 </template>
 
 <style scoped>
-.hero-line {
-	margin-top: 28px;
-	max-width: 560px;
+.agent-setup {
+	max-width: 600px;
+	margin-top: 30px;
+	padding: 20px 22px 22px;
+	border-radius: 10px;
+	color: var(--card-ink);
+	background: var(--card);
+	box-shadow: 0 16px 0 -7px var(--drop);
 }
 
 .label {
-	margin: 0 0 10px;
-	font-size: 15px;
-	font-weight: 500;
-	color: var(--vp-c-text-1);
+	font-weight: 600;
 }
 
-.airmail {
-	padding: 6px;
-	border-radius: 8px;
-	background: repeating-linear-gradient(
-		-45deg,
-		#c8102e 0 12px,
-		var(--vp-c-bg) 12px 20px,
-		#1f4fa8 20px 32px,
-		var(--vp-c-bg) 32px 40px
-	);
-}
-
-.inner {
+.row {
 	display: flex;
-	align-items: center;
-	gap: 14px;
-	padding: 14px 16px;
-	border-radius: 4px;
-	background: var(--vp-c-bg-soft);
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 16px 20px;
+	margin-top: 10px;
+}
+
+.line {
+	flex: 1 1 280px;
+	min-width: 0;
+	font-family: var(--vp-font-family-mono);
+	font-size: 15px;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
 }
 
 code {
-	flex: 1;
-	font-family: var(--vp-font-family-mono);
-	font-size: 13px;
-	line-height: 1.55;
-	color: var(--vp-c-text-1);
-	word-break: break-word;
-	background: none;
-	padding: 0;
-}
-
-button {
-	flex: none;
-	min-width: 88px; /* fits "Copied" too, so the text beside it never moves */
-	text-align: center;
-	padding: 8px 16px;
-	border-radius: 999px;
-	font-size: 14px;
+	font-family: inherit;
 	font-weight: 600;
-	color: var(--vp-button-brand-text);
-	background: var(--vp-button-brand-bg);
-	cursor: pointer;
-}
-
-button:hover {
-	background: var(--vp-button-brand-hover-bg);
-}
-
-@media (max-width: 959px) {
-	.hero-line {
-		margin-left: auto;
-		margin-right: auto;
-		text-align: left;
-	}
-
-	.label {
-		text-align: center;
-	}
+	color: var(--command);
 }
 </style>

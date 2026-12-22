@@ -17,7 +17,7 @@ The details are in [how "never sends" works](/guide/never-sends).
 
 ## Where to start
 
-1. [Set it up with your AI agent](/guide/agent-setup): paste one line, about 10 minutes.
+1. [Set it up with your AI agent](/guide/agent-setup): paste a line, about 10 minutes.
 2. Or do it yourself: [install](/guide/install), [Google setup](/guide/google-setup), [link accounts](/guide/accounts), [connect your agent](/guide/mcp).
 3. Browse the [command reference](/commands/reading) to see everything your agent can do.
 

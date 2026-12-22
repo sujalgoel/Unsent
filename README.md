@@ -4,7 +4,7 @@
 		<a href="https://gmail-cli.js.org"><img src="https://raw.githubusercontent.com/sujalgoel/gmail-cli/main/docs/public/favicon.svg" width="96" alt="gmail-cli" /></a>
 	</p>
 	<h1>gmail-cli</h1>
-	<p><strong>Give your AI agent your Gmail. It can never send.</strong></p>
+    <p><strong>Give your AI agent your Gmail. Keep the Send button.</strong></p>
 	<p>
 		<a href="https://www.npmjs.com/package/@sujalgoel/gmail-cli"><img src="https://img.shields.io/npm/v/@sujalgoel/gmail-cli.svg?maxAge=3600" alt="npm version" /></a>
 		<a href="https://www.npmjs.com/package/@sujalgoel/gmail-cli"><img src="https://img.shields.io/npm/dt/@sujalgoel/gmail-cli.svg?maxAge=3600" alt="npm downloads" /></a>
@@ -15,7 +15,7 @@
 
 ## About
 
-gmail-cli lets your AI agent (Claude Code, Cursor, Codex, anything with MCP) work across all your Gmail accounts: search, read, organize, manage filters, watch for replies, back up and draft. It has no send command, so the worst an agent can do is write a bad draft.
+gmail-cli lets your AI agent (Claude Code, Cursor, Codex, anything with MCP) work across all your Gmail accounts: search, read, organize, manage filters, watch for replies, back up and draft. It has no send command: replies wait in Gmail as drafts until you press Send. [What that promise covers](https://gmail-cli.js.org/guide/never-sends).
 
 - Every account at once, through the official Gmail API
 - Replies are drafts inside the right thread; you press Send
@@ -24,10 +24,10 @@ gmail-cli lets your AI agent (Claude Code, Cursor, Codex, anything with MCP) wor
 
 ## Setup
 
-Paste this one line into your AI agent:
+Paste this line into your AI agent:
 
 ```text
-Fetch https://raw.githubusercontent.com/sujalgoel/gmail-cli/main/docs/public/agent-setup.md and follow it to set up gmail-cli for me.
+Install gmail-cli with `npm install -g @sujalgoel/gmail-cli`, run `gmail setup` and walk me through what's left. Then connect `gmail mcp` as an MCP server and show me my 3 newest emails.
 ```
 
 Or install it yourself:

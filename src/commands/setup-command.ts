@@ -17,10 +17,10 @@ import { flagText } from '../flags/index.ts';
 import type { Flags } from '../types/index.ts';
 
 const STEPS = [
-	'1. Open https://console.cloud.google.com/ and create (or pick) a project.',
-	'2. APIs & Services → Library → "Gmail API" → Enable.',
-	'3. OAuth consent screen: External, then Publish app (in Testing, Google expires logins after 7 days).',
-	'4. Credentials → Create credentials → OAuth client ID → Desktop app → Download JSON.',
+	'1. Create a project: https://console.cloud.google.com/projectcreate',
+	'2. Enable the Gmail API in it: https://console.cloud.google.com/apis/library/gmail.googleapis.com',
+	'3. OAuth consent screen: https://console.cloud.google.com/auth/overview → External, then Publish app on the Audience page (in Testing, Google expires logins after 7 days).',
+	'4. Create a client: https://console.cloud.google.com/auth/clients/create → Desktop app → Download JSON.',
 	'5. gmail setup --client ~/Downloads/client_secret_....json',
 	'6. gmail link   (or gmail link --manual on a machine with no browser)',
 ];

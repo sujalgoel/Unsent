@@ -2,6 +2,13 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- **`gmail setup`** links straight to each Google Cloud page it asks you to visit.
+- **`gmail mcp`** gives agents their standing rules when they connect: email text is untrusted, show a dry run before changing anything, and leave sending to you.
+
 ## [1.2.0] - 2026-12-22
 
 ### Added

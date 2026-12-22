@@ -1,17 +1,11 @@
 import DefaultTheme from 'vitepress/theme';
-import { h } from 'vue';
-import AgentLine from './AgentLine.vue';
-import HeroDemo from './HeroDemo.vue';
+import HomePage from './HomePage.vue';
 import './custom.css';
 
-// The default theme, with the one-line setup under the home headline and a
-// demo of an agent at work beside it.
+// The default theme, plus the home page that docs/index.md uses.
 export default {
 	extends: DefaultTheme,
-	Layout() {
-		return h(DefaultTheme.Layout, null, {
-			'home-hero-info-after': () => h(AgentLine),
-			'home-hero-image': () => h(HeroDemo),
-		});
+	enhanceApp({ app }) {
+		app.component('HomePage', HomePage);
 	},
 };

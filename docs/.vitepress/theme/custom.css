@@ -1,4 +1,5 @@
-/* Airmail blue as the brand colour, airmail red for the one-line agent prompt. */
+/* Airmail blue as the brand colour, airmail red for the setup line. The home
+   page has its own styles, in HomePage.vue and the components it uses. */
 :root {
 	--vp-c-brand-1: #1f4fa8;
 	--vp-c-brand-2: #2b5fc2;
@@ -8,155 +9,9 @@
 	--vp-font-family-base:
 		'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif;
 	--vp-font-family-mono: 'IBM Plex Mono', ui-monospace, monospace;
-	--vp-home-hero-name-color: var(--vp-c-text-1);
-}
-
-:root {
-	--airmail-red-text: #c8102e;
-}
-
-/* the hero: a balanced headline, then the promise in airmail red */
-.VPHero .name,
-.VPHero .text {
-	text-wrap: balance;
-	max-width: 15ch;
-}
-
-.VPHero .main .text {
-	color: var(--airmail-red-text);
-	font-size: 28px;
-	line-height: 36px;
-	padding-top: 6px;
-}
-
-@media (min-width: 640px) {
-	.VPHero .main .text {
-		font-size: 40px;
-		line-height: 48px;
-	}
-}
-
-@media (min-width: 960px) {
-	.VPHero .main .text {
-		font-size: 46px;
-		line-height: 54px;
-	}
-}
-
-.VPHero .tagline {
-	max-width: 34ch;
-	text-wrap: balance;
-}
-
-/* home sections below the hero */
-.home-block {
-	max-width: 1152px;
-	margin: 0 auto;
-	padding: 56px 0 8px;
-}
-
-.home-block h2 {
-	border-top: 0 !important;
-	margin-top: 0 !important;
-	padding-top: 0 !important;
-	font-size: 28px;
-}
-
-.home-block > p {
-	max-width: 60ch;
-	color: var(--vp-c-text-2);
-}
-
-/* requests, shown as chat bubbles with the command each one becomes */
-.asks {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-	gap: 14px;
-	margin-top: 24px;
-}
-
-.ask {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 10px;
-}
-
-.ask p {
-	margin: 0 !important;
-	padding: 12px 16px;
-	border-radius: 16px 16px 16px 4px;
-	background: var(--vp-c-bg-soft);
-	border: 1px solid var(--vp-c-divider);
-	line-height: 1.5 !important;
-}
-
-.ask code {
-	margin-left: 12px;
-	font-size: 12px !important;
-	color: var(--vp-c-brand-1) !important;
-}
-
-.ask code::before {
-	content: '↳ gmail ';
-	color: var(--vp-c-text-3);
-}
-
-/* three safety points, each under a short airmail-red rule */
-.safety {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-	gap: 32px;
-	margin-top: 24px;
-}
-
-.safety > div {
-	border-top: 3px solid var(--airmail-red-text);
-	padding-top: 14px;
-}
-
-.safety h3 {
-	margin: 0 0 6px !important;
-	font-size: 18px;
-}
-
-.safety p {
-	margin: 0 !important;
-	color: var(--vp-c-text-2);
-}
-
-/* on wide screens: a clear gap between the setup line and the terminal,
-   which sits against the right edge */
-@media (min-width: 960px) {
-	.VPHero .container .image {
-		padding-left: 64px;
-	}
-
-	.VPHero .container .image-container {
-		width: 100%;
-		height: 100%;
-		justify-content: flex-end;
-		transform: none;
-	}
-}
-
-/* the agent demo beside the headline: on narrow screens it goes below the
-   text (the default theme gives this slot a fixed square sized for a logo) */
-@media (max-width: 959px) {
-	.VPHero .container .image {
-		order: 3;
-		margin: 40px 0 0;
-	}
-
-	.VPHero .container .image-container {
-		width: 100%;
-		height: auto;
-		transform: none;
-	}
 }
 
 .dark {
-	--airmail-red-text: #ff6b7f; /* the same red, light enough to read on dark */
 	--vp-c-brand-1: #7fa4ec;
 	--vp-c-brand-2: #9cb9f1;
 	--vp-c-brand-3: #5d86d6;
@@ -179,7 +34,7 @@
 	);
 }
 
-/* the one-line prompt: an airmail envelope around a single line */
+/* the setup line in the guide: an airmail envelope around it */
 .agent-line {
 	margin: 1.5rem 0;
 	padding: 8px;
@@ -226,5 +81,58 @@
 	.vp-doc p code,
 	.vp-doc li code {
 		white-space: normal;
+	}
+}
+
+/* The home page: the navbar is clear over the blue hero, with white text. On
+   wide screens it turns solid once you scroll; on phones it scrolls away. */
+.home-page {
+	--text: var(--vp-c-text-1); /* kept for menus that open over the page */
+	--text-soft: var(--vp-c-text-2);
+}
+
+.dark .home-page {
+	--vp-nav-bg-color: #0c1322; /* the page's own night blue */
+}
+
+.home-page .VPHome {
+	margin-bottom: 0;
+}
+
+.home-page .VPNav::before {
+	content: none;
+}
+
+.home-page .VPNavBar.home.top:not(.screen-open) {
+	--vp-c-text-1: #fff;
+	--vp-c-text-2: #fff;
+	--vp-c-brand-1: #fff;
+	--vp-c-divider: rgb(255 255 255 / 0.35);
+	--vp-c-bg-alt: rgb(255 255 255 / 0.12);
+	--vp-input-border-color: rgb(255 255 255 / 0.5);
+	--vp-input-switch-bg-color: transparent;
+	--vp-c-neutral-inverse: rgb(0 0 0 / 0.35);
+}
+
+.home-page .VPNavBar .VPMenu {
+	--vp-c-text-1: var(--text);
+	--vp-c-text-2: var(--text-soft);
+}
+
+@media (min-width: 960px) {
+	/* line the navbar up with the page below it */
+	.home-page .VPNavBar .wrapper {
+		padding: 0 clamp(20px, 4.5vw, 64px);
+	}
+
+	.home-page .VPNavBar .container {
+		max-width: 1232px;
+	}
+}
+
+@media (max-width: 959px) {
+	.home-page .VPNavBar.home:not(.screen-open) {
+		--vp-c-text-1: #fff;
+		--vp-c-text-2: #fff;
 	}
 }

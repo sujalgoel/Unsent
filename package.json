@@ -1,7 +1,7 @@
 {
 	"name": "@sujalgoel/gmail-cli",
 	"version": "1.2.0",
-	"description": "Give your AI agent your Gmail: it reads, organizes and drafts across all your accounts, and can never send. CLI and MCP server.",
+	"description": "Give your AI agent your Gmail: it reads, organizes and drafts across all your accounts, and you press Send. CLI and MCP server.",
 	"type": "module",
 	"bin": {
 		"gmail": "dist/bin/gmail.js"
