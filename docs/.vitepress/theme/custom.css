@@ -125,6 +125,21 @@
 	color: var(--vp-c-text-2);
 }
 
+/* on wide screens: a clear gap between the setup line and the terminal,
+   which sits against the right edge */
+@media (min-width: 960px) {
+	.VPHero .container .image {
+		padding-left: 64px;
+	}
+
+	.VPHero .container .image-container {
+		width: 100%;
+		height: 100%;
+		justify-content: flex-end;
+		transform: none;
+	}
+}
+
 /* the agent demo beside the headline: on narrow screens it goes below the
    text (the default theme gives this slot a fixed square sized for a logo) */
 @media (max-width: 959px) {
