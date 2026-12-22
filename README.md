@@ -1,7 +1,7 @@
 <div align="center">
 	<br />
 	<p>
-		<a href="https://gmail-cli.js.org"><img src="https://raw.githubusercontent.com/sujalgoel/gmail-cli/main/docs/public/favicon.svg" width="96" alt="gmail-cli" /></a>
+		<a href="https://gmail-cli.js.org"><img src="https://raw.githubusercontent.com/sujalgoel/gmail-cli/main/docs/public/favicon.svg?v=2" width="96" alt="gmail-cli" /></a>
 	</p>
 	<h1>gmail-cli</h1>
     <p><strong>Give your AI agent your Gmail. Keep the Send button.</strong></p>
