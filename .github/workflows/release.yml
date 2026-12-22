@@ -75,10 +75,12 @@ jobs:
                   gh release upload "$GITHUB_REF_NAME" release/unsent-* --clobber
             # npm trusted publishing needs npm 11.5.1+ on Node 22.14+, on a
             # GitHub-hosted runner, with id-token: write (set above).
+            # No registry-url here: with it, setup-node writes an .npmrc and a
+            # placeholder NODE_AUTH_TOKEN, and npm then uses that fake token
+            # instead of trusted publishing (the publish fails with a 404).
             - uses: actions/setup-node@v4
               with:
                   node-version: 24
-                  registry-url: https://registry.npmjs.org
             - run: npm install -g npm@latest
             - run: npm ci
             - name: Publish to npm (skipped if this version is already there)
