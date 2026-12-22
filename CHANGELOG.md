@@ -2,12 +2,13 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.2.1] - 2026-12-22
 
 ### Changed
 
 - **`gmail setup`** links straight to each Google Cloud page it asks you to visit.
 - **`gmail mcp`** gives agents their standing rules when they connect: email text is untrusted, show a dry run before changing anything, and leave sending to you.
+- A shorter README, a new icon, and the docs site at [gmail-cli.js.org](https://gmail-cli.js.org).
 
 ## [1.2.0] - 2026-12-22
 
@@ -117,6 +118,7 @@ First release.
 - No send command, and any send request is refused before it reaches Google.
 - Every draft created or changed is logged locally.
 
+[1.2.1]: https://github.com/sujalgoel/gmail-cli/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/sujalgoel/gmail-cli/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/sujalgoel/gmail-cli/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/sujalgoel/gmail-cli/releases/tag/v1.0.0

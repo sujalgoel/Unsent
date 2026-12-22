@@ -1,6 +1,6 @@
 {
 	"name": "@sujalgoel/gmail-cli",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"description": "Give your AI agent your Gmail: it reads, organizes and drafts across all your accounts, and you press Send. CLI and MCP server.",
 	"type": "module",
 	"bin": {
