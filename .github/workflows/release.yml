@@ -89,6 +89,5 @@ jobs:
                   if npm view "unsent@$version" version >/dev/null 2>&1; then
                     echo "unsent@$version is already on npm"
                   else
-                    npm -v
-                    npm publish --access public --loglevel verbose
+                    npm publish --access public
                   fi
